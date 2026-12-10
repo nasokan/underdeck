@@ -56,6 +56,9 @@ All three faces ship inside the build through `@fontsource` (see `src/main.ts`),
 - **Popups**: rubber stamps (New Rocker, boxed, tilted a few degrees), red for harm, blue for Glory, ochre for gold.
 - **Modals**: a sheet of card stock on a dimmed map, with no blur and no glow.
 
+## One screen on desktop
+On a window at least 1040px wide and 540px tall (`src/onescreen.css`) a turn never needs scrolling. The play screen is a table beside a margin: ledger header, character sheet with the support line, the room, and the action bar on the left; the route, hints, relics, ledger and options in the margin, which scrolls on its own if it runs long. The room takes the height that is left and the cards size themselves to it. The action bar keeps one height whether or not a card is picked, so the room does not jump. The shop puts the shelf, the curio case and the goods on one sheet with the way down pinned to the bottom edge; only the relics you own can fall below the fold. Phones and narrow windows keep the stacked page.
+
 ## Ruled out
 Dark mode with a single bright accent, gradient progress bars, glows, a radial vignette,
 emoji or star icons, a uniform corner radius on every block, tracked uppercase labels,
