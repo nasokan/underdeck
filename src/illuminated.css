@@ -189,8 +189,6 @@ h1:focus, h2:focus { outline: none; }
 .relic .r-state, .r-state { font-size: 13px; color: var(--ink-soft); font-style: italic; }
 .tags { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 3px; }
 .relic .tags i, .tags i { font-style: normal; font-size: 12px; color: var(--ink-soft); border-bottom: 1.5px dotted var(--ink-soft); line-height: 1.3; }
-.t-rare .r-icon, .r-icon.t-rare { border: 3px double var(--grid); }
-.t-legendary .r-icon, .r-icon.t-legendary { border: 2px solid var(--rubric); box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--ochre); margin: 3px; }
 .relic.fired .r-icon { outline: 2px solid var(--grid); outline-offset: 2px; }
 
 .offer.relic-offer .r-icon { grid-row: auto; }
@@ -302,7 +300,6 @@ h1:focus, h2:focus { outline: none; }
 .shopgrid .parch:nth-child(3n)::before, .starter-grid .parch:nth-child(3)::before { scale: 1 -1; }
 .starter-grid .parch:nth-child(1) { rotate: -.5deg; }
 .starter-grid .parch:nth-child(3) { rotate: .5deg; }
-.parch .r-icon { background: rgba(246, 239, 220, .7); }
 .parch.sold { filter: none; }
 .offer.parch.t-rare, .offer.parch.t-legendary { border: 0; box-shadow: none; }
 .parch.t-rare::before { box-shadow: inset 0 0 0 1px rgba(121, 80, 12, .45), inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--grid), inset 0 0 18px rgba(121, 80, 12, .28); }
@@ -382,3 +379,46 @@ h1:focus, h2:focus { outline: none; }
   .shopgrid .parch, .starter-grid .parch, .gf-bounty { rotate: none; }
   .starter-offer.parch { padding: 18px 16px 16px; }
 }
+
+/* ---------- the page is a dungeon wall: faint inked masonry, no graph grid ---------- */
+:root { --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='144'%3E%3Cg fill='none' stroke='%2324211c' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-opacity='.13' stroke-width='1.3'%3E%3Cpath d='M0 1 C40 0 80 2.4 120 1 S200 0 240 1'/%3E%3Cpath d='M0 49 C30 50.4 70 47.8 118 49 S210 50.2 240 49'/%3E%3Cpath d='M0 97 C50 95.8 90 98.2 130 97 S205 96 240 97'/%3E%3Cpath d='M71 1 C70 16 72.4 32 71 49'/%3E%3Cpath d='M152 1 C153.2 18 150.8 34 152 49'/%3E%3Cpath d='M31 49 C32 64 29.8 82 31 97'/%3E%3Cpath d='M111 49 C110 66 112.2 80 111 97'/%3E%3Cpath d='M199 49 C200.2 62 198 84 199 97'/%3E%3Cpath d='M89 97 C90 112 87.8 130 89 145'/%3E%3Cpath d='M171 97 C170 114 172.2 128 171 145'/%3E%3C/g%3E%3Cg stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M18 12 l9 7 l-3 8 l7 6'/%3E%3Cpath d='M176 60 l-8 9 l5 7'/%3E%3Cpath d='M124 110 l10 5 l-2 9'/%3E%3Cpath d='M222 20 l-6 10'/%3E%3Cpath d='M52 122 l8 -6 l7 4'/%3E%3Cpath d='M96 14 h10 M99 18 h9 M102 22 h6'/%3E%3Cpath d='M206 118 h11 M209 122 h10 M213 126 h6'/%3E%3Cpath d='M60 64 h8 M63 68 h8'/%3E%3Cpath d='M140 80 l5 5 M146 78 l5 5'/%3E%3Cpath d='M12 136 l5 -5 M18 138 l5 -5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+body {
+  background-image: var(--fiber), var(--stain), var(--stones);
+  background-size: 260px 260px, 900px 900px, 240px 144px;
+}
+
+/* ---------- relic icons: struck plaques ---------- */
+.r-icon {
+  --frame: var(--ink); --stud: var(--ink); --plaque: var(--card);
+  position: relative; width: 44px; height: 44px; padding: 7px; border: 2px solid var(--frame); border-radius: 3px;
+  background:
+    radial-gradient(circle at 5px 5px, var(--stud) 1.3px, transparent 1.9px),
+    radial-gradient(circle at calc(100% - 5px) 5px, var(--stud) 1.3px, transparent 1.9px),
+    radial-gradient(circle at 5px calc(100% - 5px), var(--stud) 1.3px, transparent 1.9px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--stud) 1.3px, transparent 1.9px),
+    repeating-linear-gradient(135deg, rgba(36, 33, 28, .1) 0 1px, transparent 1px 4px),
+    var(--plaque);
+  box-shadow: inset 0 0 0 2px var(--plaque), inset 0 0 0 3px var(--ink-faint), 2px 2px 0 var(--frame);
+}
+.r-icon svg { position: relative; filter: drop-shadow(0 0 0 var(--plaque)) drop-shadow(1px 0 0 var(--plaque)) drop-shadow(-1px 0 0 var(--plaque)) drop-shadow(0 1px 0 var(--plaque)) drop-shadow(0 -1px 0 var(--plaque)); }
+.r-icon.big { width: 64px; height: 64px; padding: 10px; }
+.t-rare .r-icon, .r-icon.t-rare {
+  --frame: var(--grid); --stud: var(--grid); --plaque: #eef0e6; border: 2px solid var(--grid); border-radius: 50% 50% 4px 4px / 38% 38% 4px 4px;
+  box-shadow: inset 0 0 0 2px var(--plaque), inset 0 0 0 3.5px var(--grid), 2px 2px 0 var(--grid);
+}
+.t-legendary .r-icon, .r-icon.t-legendary {
+  --frame: var(--rubric); --stud: var(--ochre); --plaque: #fbf0d2; margin: 3px; border: 2px solid var(--rubric); border-radius: 3px;
+  background:
+    radial-gradient(circle at 5px 5px, var(--stud) 1.6px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 5px) 5px, var(--stud) 1.6px, transparent 2.2px),
+    radial-gradient(circle at 5px calc(100% - 5px), var(--stud) 1.6px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--stud) 1.6px, transparent 2.2px),
+    radial-gradient(circle, var(--plaque) 34%, transparent 35%),
+    repeating-conic-gradient(rgba(154, 104, 20, .42) 0 7deg, transparent 7deg 18deg),
+    var(--plaque);
+  box-shadow: inset 0 0 0 2px var(--plaque), inset 0 0 0 3.5px var(--ochre), 0 0 0 2px var(--card), 0 0 0 3.5px var(--ochre), 3px 3px 0 3px rgba(36, 33, 28, .3);
+}
+.parch .r-icon { background-color: var(--plaque); }
+.relic.fired .r-icon { outline-offset: 3px; }
+.codex .relic.unfound .r-icon { box-shadow: none; }
+@media (max-width: 700px) { .r-icon.big { width: 56px; height: 56px; padding: 8px; } }

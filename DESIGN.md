@@ -1,7 +1,7 @@
 # Underdeck — visual design
 
 ## Concept: the delver's map
-The game is played on a page from a pen-and-paper dungeon module. The page is aged graph paper.
+The game is played on a page from a pen-and-paper dungeon module. The page is aged paper with a faint inked masonry pattern, like a dungeon wall (`--stones` in `src/illuminated.css`). Only the room floor keeps the graph grid.
 The current room is drawn on it the way old dungeon maps draw rooms: a heavy inked wall,
 cross-hatched rock outside it, a gridded floor inside. Cards are pieces of card stock laid on the map.
 Everything else (health, gold, the log, the shop) reads like the margins of a character sheet:
@@ -46,6 +46,7 @@ All three faces ship inside the build through `@fontsource` (see `src/main.ts`),
 - **The page ages**: `html[data-depth]` darkens the paper and raises the stain layer from Depth 3 down. Lairs rule the room in red.
 - **Relics**: common relics have a plain icon frame, rare a blue double rule with a Rare stamp, legendary a red and ochre frame with a Legendary stamp. Curses are written in red. Tags are dotted-underline words.
 - **Marks**: a badge in the card's top-right strip plus a border treatment per mark (ochre Gilded, blue Honed, double blue Keen, green Hallowed, red Marked, a stacked shadow for Echo).
+- **Relic icons**: struck plaques with corner studs, a hatched ground and a hard shadow. Rare plaques are blue with an arched top; legendary ones are red and ochre with a sunburst behind the icon.
 - **Relic offers**: scraps of parchment (`.parch`) with an uneven edge, foxed corners and a pinhole. Rare scraps carry a blue rule, legendary ones a red edge and a wax seal.
 - **Goods**: each is a different object on the stall. Scrolls sit between two rollers, crates are nailed slats, the tonic is an arched apothecary label, a sigil is a dark stamped tile, the bounty is a notice torn off the board. Emblems are in `GOOD_ART` (`src/glyphs.ts`).
 - **Curio case**: a glass-fronted cabinet in the shop for the one rare or legendary relic.
