@@ -21,3 +21,17 @@ export const GLYPH = {
   quill: g(f('M21 2.6 C13.6 3 8.6 7.6 7 14.6 L9.2 16.8 C16.2 15.4 20.8 10.4 21 2.6Z') + s('M7.4 16.4 L3 21', 2)),
 } as const;
 export type GlyphKey = keyof typeof GLYPH;
+
+// Larger emblems for shop goods, on the same 24-unit grid.
+const scroll = (mark: string) => g(f('M3 3.4 H21 V6.6 H3Z M3 17.4 H21 V20.6 H3Z') + s('M5.4 6.6 V17.4 M18.6 6.6 V17.4', 1.6) + mark);
+export const GOOD_ART: Record<string, string> = {
+  tonic: g(f('M9.4 1.6 H14.6 V4.4 H13.8 V7.4 C17 8.4 18.6 11 18.6 14.4 V20 C18.6 21.2 17.8 22 16.6 22 H7.4 C6.2 22 5.4 21.2 5.4 20 V14.4 C5.4 11 7 8.4 10.2 7.4 V4.4 H9.4Z') + `<path d="M12 11.6 V18.4 M8.6 15 H15.4" fill="none" stroke="var(--glyph-cut)" stroke-width="2.2"/>`),
+  sigil: g(s('M12 2.4 L21.6 12 L12 21.6 L2.4 12Z', 1.8) + s('M12 6.4 L17.6 12 L12 17.6 L6.4 12Z', 1.2)),
+  purge: GLYPH.flame,
+  gild: scroll(f('M12 9 A3 3 0 1 0 12.01 9Z')),
+  hone: scroll(s('M8.6 15 L15.4 9 M13.4 9 H15.4 V11', 1.6)),
+  hallow: scroll(s('M12 8.6 V15.6 M9.4 11 H14.6', 1.8)),
+  armory: g(f('M2.6 6 H21.4 V9 H2.6Z M2.6 18 H21.4 V21 H2.6Z') + s('M4.6 9 V18 M9.6 9 V18 M14.4 9 V18 M19.4 9 V18', 1.6) + s('M8 3 L16 3', 2)),
+  apoth: g(f('M2.6 6 H21.4 V9 H2.6Z M2.6 18 H21.4 V21 H2.6Z') + s('M4.6 9 V18 M19.4 9 V18', 1.6) + s('M12 10.6 V16.4 M9.2 13.5 H14.8', 2) + s('M8 3 L16 3', 2)),
+  bounty: g(f('M12 2.6 C7 2.6 4 6 4 10.4 C4 13 5.2 14.8 7 16 V19.4 H17 V16 C18.8 14.8 20 13 20 10.4 C20 6 17 2.6 12 2.6Z') + `<path d="M8.9 9.2 A1.7 1.9 0 1 0 8.91 9.2Z M15.1 9.2 A1.7 1.9 0 1 0 15.11 9.2Z M12 13.2 L13 15.2 H11Z M10 17 V19.4 M12 17 V19.4 M14 17 V19.4" fill="var(--glyph-cut)" stroke="var(--glyph-cut)" stroke-width=".8"/>` + s('M7 21.6 H17', 1.6)),
+};

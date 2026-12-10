@@ -273,3 +273,112 @@ h1:focus, h2:focus { outline: none; }
 
 .r-name .tier-stamp { margin-left: 9px; align-self: center; }
 .hud-where .label, .starter-screen > .label { margin-bottom: 3px; }
+
+/* ---------- relic offers: scraps of parchment ---------- */
+.parch {
+  position: relative; isolation: isolate; background: none; border: 0; box-shadow: none; padding: 20px 18px 18px;
+  filter: drop-shadow(2px 4px 0 rgba(36, 33, 28, .28));
+}
+.parch::before { /* the skin: uneven edge, darker towards the rim, foxed in two corners */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 8% 6%, rgba(121, 80, 12, .26), transparent 34%),
+    radial-gradient(ellipse at 96% 94%, rgba(121, 80, 12, .3), transparent 38%),
+    radial-gradient(ellipse at 88% 8%, rgba(121, 80, 12, .12), transparent 30%),
+    radial-gradient(ellipse at 50% 50%, #f8efd6 40%, #ecdcb4 82%, #d9c08a 100%);
+  box-shadow: inset 0 0 0 1px rgba(121, 80, 12, .45), inset 0 0 18px rgba(121, 80, 12, .28);
+  clip-path: polygon(0 2.2%, 3% .6%, 9% 1.6%, 17% 0, 26% 1.3%, 38% .3%, 49% 1.5%, 61% 0, 72% 1.2%, 84% .2%, 93% 1.4%, 100% .4%,
+    99.2% 9%, 100% 21%, 98.8% 34%, 100% 47%, 99% 61%, 100% 74%, 98.9% 88%, 100% 97.6%,
+    95% 99%, 86% 100%, 75% 98.7%, 63% 100%, 51% 98.9%, 39% 100%, 27% 98.6%, 15% 100%, 6% 98.8%, 0 100%,
+    1.1% 90%, 0 78%, 1.2% 64%, 0 51%, .9% 37%, 0 24%, 1.1% 12%);
+}
+.parch::after { /* two pinholes where it hung */
+  content: ''; position: absolute; left: 50%; top: 7px; width: 5px; height: 5px; border-radius: 50%; translate: -50% 0;
+  background: var(--page); box-shadow: inset 1px 1px 0 rgba(36, 33, 28, .5); z-index: -1;
+}
+.shopgrid .parch:nth-child(3n + 1) { rotate: -.6deg; }
+.shopgrid .parch:nth-child(3n + 2) { rotate: .4deg; }
+.shopgrid .parch:nth-child(3n + 2)::before, .starter-grid .parch:nth-child(2)::before { scale: -1 1; }
+.shopgrid .parch:nth-child(3n)::before, .starter-grid .parch:nth-child(3)::before { scale: 1 -1; }
+.starter-grid .parch:nth-child(1) { rotate: -.5deg; }
+.starter-grid .parch:nth-child(3) { rotate: .5deg; }
+.parch .r-icon { background: rgba(246, 239, 220, .7); }
+.parch.sold { filter: none; }
+.offer.parch.t-rare, .offer.parch.t-legendary { border: 0; box-shadow: none; }
+.parch.t-rare::before { box-shadow: inset 0 0 0 1px rgba(121, 80, 12, .45), inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--grid), inset 0 0 18px rgba(121, 80, 12, .28); }
+.parch.t-legendary::before { box-shadow: inset 0 0 0 1px rgba(121, 80, 12, .45), inset 0 0 0 5px transparent, inset 0 0 0 7px var(--rubric), inset 0 0 0 9px transparent, inset 0 0 0 10px var(--ochre), inset 0 0 22px rgba(121, 80, 12, .34); }
+.parch.t-legendary::after { /* a wax seal instead of a pinhole */
+  left: auto; right: 12px; top: -7px; translate: none; width: 26px; height: 26px; z-index: 1;
+  background: radial-gradient(circle at 38% 34%, #c8473a, var(--rubric) 62%, #7d1f18);
+  box-shadow: inset 0 0 0 3px rgba(125, 31, 24, .55), 1px 2px 0 rgba(36, 33, 28, .35);
+  border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%;
+}
+.curio .parch { padding: 22px 20px 18px; }
+
+/* ---------- goods: each a different thing on the stall ---------- */
+.offer.good { position: relative; isolation: isolate; align-items: stretch; box-shadow: none; padding: 16px 14px 14px; filter: drop-shadow(2px 3px 0 rgba(36, 33, 28, .28)); }
+.offer.good.sold { filter: none; }
+.offer.good h3 { font-size: 22px; padding-right: 50px; }
+.good-art { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; display: grid; place-items: center; color: var(--ink); --glyph-cut: var(--card); }
+.good-art i { position: absolute; font-style: normal; font-size: 17px; line-height: 1; }
+.good-art.suit-D i, .good-art.suit-H i { color: var(--rubric); }
+.offer.good .btn { align-self: flex-end; }
+
+/* scrolls: a strip of vellum between two rollers */
+.offer.gf-scroll { border: 0; margin-block: 9px; padding-block: 14px 12px; background: linear-gradient(90deg, #e3d2a6 0, #f8efd6 9%, #f8efd6 91%, #e3d2a6 100%); border-inline: 1px solid rgba(121, 80, 12, .5); }
+.gf-scroll::before, .gf-scroll::after {
+  content: ''; position: absolute; left: -7px; right: -7px; height: 13px; border-radius: 7px; border: 1.5px solid var(--ink);
+  background: linear-gradient(180deg, #f8efd6 0 22%, #d9c08a 22% 58%, #a98a4c 58%);
+}
+.gf-scroll::before { top: -8px; }
+.gf-scroll::after { bottom: -8px; }
+.g-gild .good-art { color: var(--ochre); }
+.g-hone .good-art { color: var(--grid); }
+.g-hallow .good-art { color: var(--green); }
+.offer.g-purge { background: linear-gradient(90deg, #cdb98c 0, #f1e6c9 12%, #f1e6c9 88%, #cdb98c 100%); }
+.g-purge .good-art { color: var(--rubric); }
+
+/* crates: nailed slats, stencilled name */
+.offer.gf-crate {
+  border: 2px solid var(--ink); padding: 18px 16px 14px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 7px / 100% 1.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 7px) / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, #e2cd9c 0 46px, #c9b07a 46px 47.5px, #ead8ab 47.5px 94px, #c9b07a 94px 95.5px);
+}
+.gf-crate::before { /* nail heads */
+  content: ''; position: absolute; inset: 2px 8px; pointer-events: none;
+  background: radial-gradient(circle, var(--ink) 1.3px, transparent 1.8px) 0 0 / 47.5px 100%;
+  -webkit-mask: linear-gradient(#000 0 5px, transparent 5px calc(100% - 5px), #000 calc(100% - 5px)); mask: linear-gradient(#000 0 5px, transparent 5px calc(100% - 5px), #000 calc(100% - 5px));
+  background-size: 47.5px 5px; background-repeat: repeat;
+}
+.gf-crate h3 { letter-spacing: .03em; }
+.gf-crate p { color: var(--ink); }
+
+/* tonic: an apothecary's label */
+.offer.gf-tonic { border: 1.5px solid var(--green); outline: 1.5px solid var(--green); outline-offset: -6px; border-radius: 46px 46px 4px 4px; background: #f3f0d8; padding: 26px 18px 16px; }
+.gf-tonic .good-art { color: var(--green); position: static; align-self: center; margin-bottom: -2px; --glyph-cut: #f3f0d8; }
+.offer.gf-tonic h3 { padding-right: 0; text-align: center; }
+.gf-tonic p { text-align: center; }
+.gf-tonic .btn { align-self: center; }
+
+/* sigil: a stamped slate tile */
+.offer.gf-sigil { border: 0; background: var(--ink); color: var(--card); padding: 16px 14px 14px; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5.5px rgba(246, 239, 220, .55); }
+.gf-sigil p { color: #d6cbb2; }
+.gf-sigil .good-art { color: var(--card); }
+.gf-sigil .good-art.suit-D i, .gf-sigil .good-art.suit-H i { color: #e8776a; }
+.gf-sigil .good-art i { color: var(--card); }
+
+/* bounty: a notice torn off the board */
+.offer.gf-bounty {
+  background: #fbf5e3; border: 1.5px solid var(--ink); border-bottom: 0; rotate: 1.2deg; padding-bottom: 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 93% 100%, 85% 95.5%, 76% 100%, 66% 96%, 57% 100%, 47% 95.5%, 38% 100%, 28% 96%, 19% 100%, 9% 95.5%, 0 100%);
+}
+.gf-bounty::before { content: ''; position: absolute; left: 50%; top: 5px; width: 11px; height: 11px; translate: -50% 0; border-radius: 50%; background: var(--rubric); border: 1.5px solid var(--ink); }
+.gf-bounty h3 { color: var(--rubric); margin-top: 8px; }
+.gf-bounty .good-art { top: 20px; }
+
+@media (max-width: 700px) {
+  .shopgrid .parch, .starter-grid .parch, .gf-bounty { rotate: none; }
+  .starter-offer.parch { padding: 18px 16px 16px; }
+}

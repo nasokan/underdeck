@@ -3,7 +3,7 @@ import { anim, center, countUp, fly, popup, pulse, shake, slash, wait } from './
 import {
   BOSSES, CURIO_DEPTH, DEPTHS, FAMILY, FLOORS, HALLOW_WARD, JOKER_EFFECTS, MARKS, MAX_RELICS, Mark, RELICS, RelicKey, SYM, TIER_NAME, Tier, bestiary, floorTarget, rankName,
 } from './data';
-import { GLYPH, GlyphKey } from './glyphs';
+import { GLYPH, GlyphKey, GOOD_ART } from './glyphs';
 import { play, setSound, soundOn } from './sound';
 import {
   Card, Ev, Game, Mode, PICKERS, Score, allyScore, allyUses, buyGood, buyRelic, canAlly, canWeapon, carry, courtEffect, flee, fleeState, gildPay, has, healAmount, healRoom, hpCap, isCourt, isJoker, isMon, isPotion, isWeapon,
@@ -340,7 +340,7 @@ function starterHTML() {
   const g = G!;
   return `<div class="screen starter-screen">${routeHTML()}<div class="label">Seed ${esc(g.seed)}${g.daily ? ' · Daily dungeon' : ''}</div><h1 class="illum">Choose your first relic</h1>
     <p>One free relic for the journey. Your choice shapes the same eight-depth dungeon, and uses one of your five relic slots.</p>
-    <div class="starter-grid">${starterChoices(g.seed).map(k => `<article class="starter-offer"><span class="r-icon big">${relicIcon(k)}</span><div class="r-body">${relicText(k, 'h2')}</div>${btn({ act: 'starter', arg: k, cls: 'primary', title: `Take ${RELICS[k].name}`, sub: 'Free · one relic slot' })}</article>`).join('')}</div>
+    <div class="starter-grid">${starterChoices(g.seed).map(k => `<article class="starter-offer parch"><span class="r-icon big">${relicIcon(k)}</span><div class="r-body">${relicText(k, 'h2')}</div>${btn({ act: 'starter', arg: k, cls: 'primary', title: `Take ${RELICS[k].name}`, sub: 'Free · one relic slot' })}</article>`).join('')}</div>
     <p class="muted">Same seed, same three offers. Choose the same relic and moves to replay a friend’s run.</p>${seedBox()}</div>`;
 }
 
@@ -385,7 +385,7 @@ function shopHTML() {
   const full = g.relics.length >= MAX_RELICS;
   const offer = (o: typeof sh.relics[number], i: number) => {
     const r = RELICS[o.k], ok = !o.sold && g.gold >= r.cost && !full;
-    return `<div class="offer relic-offer t-${r.tier} ${o.sold ? 'sold' : ''}"><span class="r-icon big">${relicIcon(o.k)}</span><div class="r-body">${relicText(o.k, 'h3')}</div>
+    return `<div class="offer relic-offer parch t-${r.tier} ${o.sold ? 'sold' : ''}"><span class="r-icon big">${relicIcon(o.k)}</span><div class="r-body">${relicText(o.k, 'h3')}</div>
       ${btn({ act: 'buyr', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: o.sold ? 'Sold' : full ? 'Slots full' : g.gold < r.cost ? `Need ${r.cost - g.gold} more gold` : 'Buy', price: o.sold ? undefined : r.cost })}</div>`;
   };
   const shelf = sh.relics.map((o, i) => (o.curio ? '' : offer(o, i))).join('');
@@ -401,7 +401,9 @@ function shopHTML() {
   <div class="section-h"><h2>Goods</h2>${btn({ act: 'reroll', cls: 'small', kind: 'tag', glyph: 'dice', title: 'Reroll', price: sh.reroll, disabled: g.gold < sh.reroll })}</div>
   <div class="shopgrid">${sh.goods.map((gd, i) => {
     const ok = !gd.sold && g.gold >= gd.cost;
-    return `<div class="offer ${gd.sold ? 'sold' : ''}"><h3>${gd.name}</h3><p>${gd.desc}</p>
+    const family = ['gild', 'hone', 'hallow', 'purge'].includes(gd.k) ? 'scroll' : ['armory', 'apoth'].includes(gd.k) ? 'crate' : gd.k;
+    const emblem = gd.k === 'sigil' && gd.suit ? `<span class="good-art suit-${gd.suit}">${GOOD_ART.sigil}<i>${SYM[gd.suit]}</i></span>` : `<span class="good-art">${GOOD_ART[gd.k]}</span>`;
+    return `<div class="offer good gf-${family} g-${gd.k} ${gd.sold ? 'sold' : ''}">${emblem}<h3>${gd.name}</h3><p>${gd.desc}</p>
       ${btn({ act: 'buyg', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: gd.sold ? 'Sold' : 'Buy', price: gd.sold ? undefined : gd.cost })}</div>`;
   }).join('')}</div>
   <div class="section-h"><h2>Your relics</h2><button class="link" data-act="deck">View deck</button></div>
