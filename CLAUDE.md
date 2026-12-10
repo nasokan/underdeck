@@ -15,6 +15,7 @@ npm test        # vitest rules, UI dispatch, modal policy and save tests
 npm run playtest -- 100 --out /tmp/underdeck-playtest # visible-room planning and legal starter cohorts
 npm run sim     # greedy bot plays 3000 seeded runs; prints clear rates per Depth
 npm run build   # tsc --noEmit + vite build into dist/
+npm run build:artifact # single-file dist-artifact/index.html for the Claude artifact; seed links use VITE_SHARE_BASE
 ```
 Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 

@@ -28,6 +28,7 @@ npm run sim      # bot plays 3000 seeded runs for a balance check
 npm run sim -- 500 --starter # same cohort with the first offered starter
 npm run playtest -- 100 --out /tmp/underdeck-playtest # visible-room search, legal starter cohorts and public action trace
 npm run build    # production build into dist/
+npm run build:artifact # one self-contained dist-artifact/index.html for the Claude artifact
 ```
 
 Pushing to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`.

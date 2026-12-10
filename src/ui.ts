@@ -301,6 +301,7 @@ function titleHTML() {
     </div>
     ${st.runs ? `<p class="muted">Runs ${st.runs} · Wins ${st.wins}${st.best ? ` · Best: Depth ${st.best.depth} ${FLOORS[st.best.fi]}, ${st.best.glory} Glory (seed ${st.best.seed})` : ''}</p>` : ''}
     <div class="run-options">${motionHTML()}</div>${rulesHTML(!st.runs)}
+    <p class="muted credit">Built on the rules of Scoundrel, the solo card game by Zach Gage and Kurt Bieg. An unofficial fan project.</p>
   </div>`;
 }
 
@@ -629,10 +630,14 @@ function startRun(seed: string, daily = false) {
   persist(); render();
   window.scrollTo(0, 0);
 }
+/** Where a seed link points. A hosted copy that runs in a frame sets VITE_SHARE_BASE, because its own address is not the page people open. */
+function shareBase() {
+  return import.meta.env.VITE_SHARE_BASE || `${location.origin}${location.pathname}`;
+}
 async function share() {
   if (!G) return;
   const run = G;
-  const url = `${location.origin}${location.pathname}#seed-${run.seed}`;
+  const url = `${shareBase()}#seed-${run.seed}`;
   clearTimeout(toastTimer);
   let copied = false;
   try { await navigator.clipboard.writeText(url); copied = true; } catch { /* Display a selectable link below. */ }
