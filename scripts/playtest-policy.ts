@@ -88,7 +88,9 @@ export function chooseMove(real: Game): Choice {
     return found.choice;
   return { type: 'resolve', id: real.f.room[0].c.id, mode: 'brawl' };
 }
-const rank: Record<RelicKey, number> = { irongut: 10, whetstone: 9, packrat: 10, exec: 9, trophy: 8, hoarder: 7, scavenger: 6, tooth: 4, bloodletter: 4, duelist: 3, cloak: 5, glass: 0, blood: -10 };
+const rank: Record<RelicKey, number> = { irongut: 10, whetstone: 9, packrat: 10, exec: 9, trophy: 8, hoarder: 7, scavenger: 6, tooth: 4, bloodletter: 4, duelist: 3, cloak: 5, glass: 0, blood: -10,
+  nail: 12, seal: 9, quarter: 9, midas: 9, burin: 8, censer: 6, scribe: 6, tithe: 5,
+  thorns: 2, phylactery: 12, kingsbane: 9, brand: 10, reliquary: 9, die: 7 };
 export type ShopChoice = {
   type: 'buyRelic';
   index: number;

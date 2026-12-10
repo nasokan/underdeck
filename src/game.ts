@@ -1,14 +1,14 @@
 // Pure game rules. No DOM here: functions mutate a Game and return events the UI animates.
 import {
-  BOSSES, BossKey, DEPTHS, MAX_RELICS, HOARDER_CAP, RELICS, RelicKey, START_GOLD, START_HP, SIGIL_DESC, SYM, Suit, StandardSuit, JOKER_EFFECTS,
+  BOSSES, BossKey, CURIO_DEPTH, DEPTHS, HALLOW_WARD, LEGENDARY_ODDS, MAX_RELICS, HOARDER_CAP, Mark, RELICS, RelicKey, START_GOLD, START_HP, SIGIL_DESC, SYM, Suit, StandardSuit, JOKER_EFFECTS,
   floorTarget, rankName, FLOORS,
 } from './data';
 import { Rng, int, mkRng, next, pickN, shuffle } from './rng';
 
-export interface Card { id: number; suit: Suit; v: number; gild?: boolean; serr?: boolean; risen?: boolean }
+export interface Card { id: number; suit: Suit; v: number; gild?: boolean; serr?: boolean; mark?: Mark; risen?: boolean }
 export interface Slot { c: Card; hidden: boolean }
-export interface Weapon { card: Card; last: number | null; chain: number; kills: number; trail: number[] }
-export interface Ally { card: Card; power: number }
+export interface Weapon { card: Card; last: number | null; chain: number; kills: number; trail: number[]; keenUsed?: boolean }
+export interface Ally { card: Card; power: number; uses?: number }
 export interface Floor {
   boss: BossKey | null; target: number; glory: number;
   draw: Card[]; room: Slot[]; risenQueue: Card[];
@@ -16,22 +16,29 @@ export interface Floor {
   weapon: Weapon | null; kills: number; bonusFury: number;
   potionUsed: boolean; resolved: number; fleesLeft: number; fledLast: boolean; roomNo: number;
   cleared: boolean; bonusRooms: number; rng: Rng;
+  /** Per-floor relic and mark bookkeeping. Optional so older saves load. */
+  echoed?: number[]; midasDone?: boolean; nailUsed?: boolean;
 }
-export type GoodKey = 'tonic' | 'sigil' | 'purge' | 'gild' | 'hone' | 'armory' | 'apoth' | 'bounty';
+export type GoodKey = 'tonic' | 'sigil' | 'purge' | 'gild' | 'hone' | 'hallow' | 'armory' | 'apoth' | 'bounty';
 export interface Good { k: GoodKey; name: string; desc: string; cost: number; suit?: StandardSuit; sold: boolean }
-export interface Shop { relics: { k: RelicKey; sold: boolean }[]; goods: Good[]; reroll: number; rng: Rng }
+export interface Shop { relics: { k: RelicKey; sold: boolean; curio?: boolean }[]; goods: Good[]; reroll: number; rng: Rng }
 export interface Summary { lines: [string, number][]; total: number; glory: number; target: number }
 export type Screen = 'starter' | 'play' | 'cleared' | 'shop' | 'dead' | 'victory';
 export interface Game {
-  version: 1; rulesVersion?: 2; seed: string; daily: boolean; screen: Screen;
+  version: 1; rulesVersion?: 2 | 3; seed: string; daily: boolean; screen: Screen;
   depth: number; fi: number; gold: number; hp: number; maxHp: number;
   relics: RelicKey[]; sigils: Record<StandardSuit, number>; deck: Card[]; bosses: BossKey[];
   totalGlory: number; f: Floor; shop: Shop | null; summary: Summary | null;
   log: string[]; cause: string; uid: number; bossSeen: boolean;
+  /** Depth on which the Lich's Phylactery last saved you. */
+  phylUsed?: number;
 }
 
 export type Ev =
   | { t: 'kill'; id: number; weapon: boolean; ally?: boolean; dmg: number; glory: number; dbl: boolean }
+  | { t: 'mark'; id: number; mark: Mark }
+  | { t: 'relic'; k: RelicKey }
+  | { t: 'echo'; id: number }
   | { t: 'heal'; id: number; n: number }
   | { t: 'gold'; n: number }
   | { t: 'fury'; id: number; n: number }
@@ -53,8 +60,23 @@ export const isJoker = (c: Card) => c.suit === 'J';
 export const isWeapon = (c: Card) => c.suit === 'D' && c.v <= 10;
 export const isPotion = (c: Card) => c.suit === 'H' && c.v <= 10;
 export const has = (G: Game, k: RelicKey) => G.relics.includes(k);
+/** The one mark a card carries, if any. */
+export const markOf = (c: Card): Mark | null => (c.gild ? 'gild' : c.serr ? 'hone' : c.mark ?? null);
+export const gildPay = (G: Game) => (has(G, 'die') ? 5 : 3);
+/** Crown of Thorns: healing stops at half of max HP. */
+export const hpCap = (G: Game) => (has(G, 'thorns') ? Math.ceil(G.maxHp / 2) : G.maxHp);
+/** How much HP a heal can still restore. */
+export const healRoom = (G: Game) => Math.max(0, hpCap(G) - G.hp);
+function heal(G: Game, n: number) { const h = Math.min(Math.max(0, n), healRoom(G)); G.hp += h; return h; }
+/** Mark the deck card and every copy of it on the current floor, so the mark survives save and load. */
+function setMark(G: Game, id: number, mark: Mark) {
+  const f = G.f as Floor | null;
+  const copies = [...G.deck, ...(f ? [...f.draw, ...f.room.map(s => s.c), ...(f.weapon ? [f.weapon.card] : []), ...(f.ally ? [f.ally.card] : [])] : [])];
+  for (const c of copies) if (c.id === id) { if (mark === 'gild') c.gild = true; else if (mark === 'hone') c.serr = true; else c.mark = mark; }
+}
 const BOSS_KEYS = Object.keys(BOSSES) as BossKey[];
 const RELIC_KEYS = Object.keys(RELICS) as RelicKey[];
+const COMMONS = RELIC_KEYS.filter(k => RELICS[k].tier === 'common');
 const STARTERS: RelicKey[] = ['whetstone', 'irongut', 'cloak', 'exec', 'scavenger'];
 
 /** Starter offers have their own stream, so they cannot change the dungeon or bosses. */
@@ -78,7 +100,7 @@ export function newGame(seed: string, daily = false, chooseStarter = false): Gam
   const bosses: BossKey[] = [];
   while (bosses.length < DEPTHS) bosses.push(...shuffle(br, [...BOSS_KEYS]));
   const G = {
-    version: 1, rulesVersion: 2, seed, daily, screen: 'play', depth: 1, fi: 0, gold: START_GOLD, hp: START_HP, maxHp: START_HP,
+    version: 1, rulesVersion: 3, seed, daily, screen: 'play', depth: 1, fi: 0, gold: START_GOLD, hp: START_HP, maxHp: START_HP,
     relics: [], sigils: { S: 0, C: 0, D: 0, H: 0 }, deck: [], bosses: bosses.slice(0, DEPTHS),
     totalGlory: 0, f: null as unknown as Floor, shop: null, summary: null, log: [], cause: '', uid: 1, bossSeen: false,
   } as Game;
@@ -99,19 +121,41 @@ export function chooseStarter(G: Game, k: RelicKey): boolean {
   return true;
 }
 
+/** Relics that enchant deck cards before a floor is shuffled. Each uses its own seeded stream. */
+function floorStartRelics(G: Game): string[] {
+  const notes: string[] = [];
+  const free = (ok: (c: Card) => boolean) => G.deck.filter(c => ok(c) && !markOf(c));
+  if (has(G, 'burin')) {
+    const pool = free(isWeapon);
+    if (pool.length) { const c = pool[int(mkRng(G.seed, 'burin', G.depth, G.fi), 0, pool.length - 1)]; c.mark = 'keen'; notes.push(`Engraver's Burin: ${cardName(c)} is now Keen.`); }
+  }
+  if (has(G, 'reliquary')) {
+    const pool = free(c => isWeapon(c) || isPotion(c));
+    if (pool.length) { const c = pool[int(mkRng(G.seed, 'reliquary', G.depth, G.fi), 0, pool.length - 1)]; c.mark = 'echo'; notes.push(`Reliquary of Echoes: ${cardName(c)} gains Echo.`); }
+  }
+  if (has(G, 'brand')) {
+    const pool = free(isMon).sort((a, b) => b.v - a.v || a.id - b.id).slice(0, 2);
+    for (const c of pool) c.mark = 'marked';
+    if (pool.length) notes.push(`Hunter's Brand: ${pool.map(cardName).join(' and ')} ${pool.length > 1 ? 'are' : 'is'} now Marked.`);
+  }
+  return notes;
+}
+
 export function startFloor(G: Game) {
   const boss = G.fi === 2 ? G.bosses[G.depth - 1] : null;
   const rng = mkRng(G.seed, 'floor', G.depth, G.fi);
+  const notes = floorStartRelics(G);
   G.f = {
     boss, target: floorTarget(G.depth, G.fi), glory: 0, draw: shuffle(rng, [...G.deck]), room: [], risenQueue: [],
     ally: null, ward: 0, weapon: null, kills: 0, bonusFury: 0, potionUsed: false, resolved: 0,
-    fleesLeft: boss === 'warden' ? 0 : 1 + (has(G, 'cloak') ? 1 : 0), fledLast: false, roomNo: 0,
-    cleared: false, bonusRooms: 0, rng,
+    fleesLeft: boss === 'warden' ? 0 : Math.max(0, 1 + (has(G, 'cloak') ? 1 : 0) - (has(G, 'kingsbane') ? 1 : 0)), fledLast: false, roomNo: 0,
+    cleared: false, bonusRooms: 0, rng, echoed: [], midasDone: false, nailUsed: false,
   };
   G.screen = 'play';
   G.bossSeen = !boss;
   log(G, `Entered Depth ${G.depth} ${FLOORS[G.fi]}. Target: ${G.f.target} Glory.`);
   if (boss) log(G, `${BOSSES[boss].name}: ${BOSSES[boss].desc}`);
+  for (const n of notes) log(G, n);
   dealRoom(G);
 }
 
@@ -168,12 +212,20 @@ export const strength = (G: Game, c: Card) => baseValue(G, c) + packBonus(G, c);
 export function canWeapon(G: Game, c: Card) {
   const w = G.f.weapon;
   if (!w || !isMon(c)) return false;
+  return withinLimit(G, c) || keenReady(G);
+}
+/** True if the weapon's last kill still allows this monster. */
+export function withinLimit(G: Game, c: Card) {
+  const w = G.f.weapon;
+  if (!w) return false;
   if (w.last == null) return true;
   const s = strength(G, c);
   return has(G, 'whetstone') ? s <= w.last : s < w.last;
 }
+/** A Keen weapon may ignore its limit once per floor. */
+export const keenReady = (G: Game) => !!G.f.weapon && markOf(G.f.weapon.card) === 'keen' && !G.f.weapon.keenUsed;
 
-export interface Score { str: number; valor: number; fury: number; dmg: number; blocked: number; glory: number; dbl: boolean }
+export interface Score { str: number; valor: number; fury: number; dmg: number; blocked: number; glory: number; dbl: boolean; bane?: boolean; nail?: boolean; saved?: boolean }
 function combatScore(G: Game, c: Card, mode: 'weapon' | 'brawl' | 'ally'): Score {
   const f = G.f, w = f.weapon, str = strength(G, c), useW = mode === 'weapon';
   let valor = str + (G.sigils[c.suit as StandardSuit] ?? 0) * 3;
@@ -182,16 +234,24 @@ function combatScore(G: Game, c: Card, mode: 'weapon' | 'brawl' | 'ally'): Score
   if (useW && w) { fury += w.chain; if (has(G, 'glass')) fury += 3; }
   else if (mode === 'brawl' && w && has(G, 'bloodletter')) fury += w.chain;
   const raw = mode === 'ally' ? 0 : useW ? Math.max(0, str - weaponPower(G)) : str;
-  const blocked = Math.min(raw, f.ward ?? 0), dmg = raw - blocked;
+  if (has(G, 'thorns')) fury += 2;
+  if (markOf(c) === 'marked') fury += 2;
+  const blocked = Math.min(raw, f.ward ?? 0);
+  let dmg = raw - blocked, nail = false, saved = false;
+  if (has(G, 'nail') && !f.nailUsed && dmg >= 6) { dmg = Math.floor(dmg / 2); nail = true; }
+  if (dmg >= G.hp && has(G, 'phylactery') && G.phylUsed !== G.depth) { dmg = G.hp - 1; saved = true; }
   // A ward does not turn a damaging weapon into an Executioner strike.
   if (useW && raw === 0 && has(G, 'exec')) valor += weaponPower(G);
   let glory = valor * fury, dbl = false;
   const after = G.hp - dmg;
   if (has(G, 'duelist') && after > 0 && after <= 5) { glory *= 2; dbl = true; }
-  return { str, valor, fury, dmg, blocked, glory, dbl };
+  const bane = has(G, 'kingsbane') && str > 10;
+  if (bane) glory *= 2;
+  return { str, valor, fury, dmg, blocked, glory, dbl, bane, nail, saved };
 }
 export const killScore = (G: Game, c: Card, useW: boolean): Score => combatScore(G, c, useW ? 'weapon' : 'brawl');
 export const canAlly = (G: Game, c: Card) => isMon(c) && !!G.f.ally && strength(G, c) <= G.f.ally.power;
+export const allyUses = (G: Game) => (G.f.ally ? G.f.ally.uses ?? 1 : 0);
 export const allyScore = (G: Game, c: Card): Score => combatScore(G, c, 'ally');
 
 export function courtEffect(G: Game, c: Card): { kind: 'fighter' | 'heal' | 'ward' | 'fury'; n: number } {
@@ -204,12 +264,15 @@ export function courtEffect(G: Game, c: Card): { kind: 'fighter' | 'heal' | 'war
 
 /** Add the new deck cards once, without changing an ongoing legacy room or shuffle. */
 export function migrateGame(G: Game): Game {
-  if (G.rulesVersion !== 2) {
+  if (G.rulesVersion !== 2 && G.rulesVersion !== 3) {
     for (let v = 11; v <= 13; v++) G.deck.push({ id: G.uid++, suit: 'D', v }, { id: G.uid++, suit: 'H', v });
     G.deck.push({ id: G.uid++, suit: 'J', v: 0 }, { id: G.uid++, suit: 'J', v: 0 });
     G.rulesVersion = 2;
   }
   G.f.ally ??= null; G.f.ward ??= 0;
+  // Version 3 adds relic tiers and marks. Nothing in an older save needs rewriting.
+  G.rulesVersion = 3;
+  G.f.echoed ??= [];
   return G;
 }
 
@@ -243,13 +306,21 @@ export function resolve(G: Game, id: number, mode?: Mode): Ev[] {
   const useW = isMon(c) && mode === 'weapon' && canWeapon(G, c);
   const useAlly = isMon(c) && mode === 'ally';
   const score = isMon(c) ? useAlly ? allyScore(G, c) : killScore(G, c, useW) : null;
+  const usedKeen = useW && !withinLimit(G, c);
   f.room.splice(idx, 1);
   f.resolved++;
-  if (c.gild) { G.gold += 3; ev.push({ t: 'gold', n: 3 }); }
+  if (c.gild) { const n = gildPay(G); G.gold += n; ev.push({ t: 'gold', n }); }
+  else if (has(G, 'midas') && !f.midasDone && !markOf(c) && G.deck.some(x => x.id === c.id)) {
+    f.midasDone = true; setMark(G, c.id, 'gild'); c.gild = true;
+    ev.push({ t: 'relic', k: 'midas' }, { t: 'mark', id, mark: 'gild' });
+    log(G, `Midas Thumb: ${cardName(c)} is Gilded for good.`);
+  }
 
   if (score) {
     G.f.ward = Math.max(0, (G.f.ward ?? 0) - score.blocked);
-    if (useAlly) G.f.ally = null;
+    if (useAlly) { const a = f.ally!; a.uses = (a.uses ?? 1) - 1; if (a.uses <= 0) f.ally = null; }
+    if (score.nail) { f.nailUsed = true; ev.push({ t: 'relic', k: 'nail' }); log(G, "Martyr's Nail halves the blow."); }
+    if (score.saved) { G.phylUsed = G.depth; ev.push({ t: 'relic', k: 'phylactery' }); log(G, "The Lich's Phylactery cracks. You cling to 1 HP."); }
     G.hp -= score.dmg;
     if (G.hp <= 0) {
       G.hp = 0;
@@ -263,29 +334,32 @@ export function resolve(G: Game, id: number, mode?: Mode): Ev[] {
     if (has(G, 'tooth') && score.str > 10) { G.gold++; ev.push({ t: 'gold', n: 1 }); }
     if (useW) {
       const w = f.weapon!;
+      if (usedKeen) { w.keenUsed = true; log(G, 'Your Keen edge ignores the chain limit this once.'); }
       w.last = score.str; w.chain++; w.kills++; w.trail.push(score.str);
       log(G, `Slew ${cardName(c)} with ♦${weaponPower(G)}: took ${score.dmg}, ${score.valor} × ${score.fury} = ${score.glory} Glory.`);
       if (f.boss === 'rust' && w.kills >= 3) { log(G, `Your ♦${w.card.v} rusts through and breaks.`); f.weapon = null; ev.push({ t: 'break' }); }
     } else if (useAlly) {
-      log(G, `Your ally slew ${cardName(c)}: no damage, ${score.glory} Glory. Your weapon chain is unchanged.`);
+      log(G, `Your ally slew ${cardName(c)}: no damage, ${score.glory} Glory. Your weapon chain is unchanged.${f.ally ? ' The fighter stays for one more strike.' : ''}`);
     } else {
       log(G, `Brawled ${cardName(c)}: took ${score.dmg}, ${score.valor} × ${score.fury} = ${score.glory} Glory.`);
     }
     if (c.suit === 'S' && c.v >= 11 && !c.risen) {
-      const risen: Card = { id: G.uid++, suit: 'S', v: Math.floor(baseValue(G, c) / 2), risen: true };
+      const risen: Card = { id: G.uid++, suit: 'S', v: has(G, 'phylactery') ? baseValue(G, c) : Math.floor(baseValue(G, c) / 2), risen: true };
+      if (has(G, 'scribe')) { risen.mark = 'marked'; ev.push({ t: 'relic', k: 'scribe' }); }
       f.risenQueue.push(risen);
       ev.push({ t: 'rise', card: risen });
-      log(G, `The ${cardName(c)} will rise again as a ${risen.v}.`);
+      log(G, `The ${cardName(c)} will rise again as a ${risen.v}${risen.mark ? ', Marked' : ''}.`);
+      if (has(G, 'tithe')) { G.gold += 2; ev.push({ t: 'relic', k: 'tithe' }, { t: 'gold', n: 2 }); }
     }
   } else if (isCourt(c)) {
     const effect = courtEffect(G, c);
     if (effect.kind === 'fighter') {
-      f.ally = { card: c, power: effect.n };
+      f.ally = { card: c, power: effect.n, uses: has(G, 'seal') ? 2 : 1 };
       ev.push({ t: 'ally', id, power: effect.n });
-      log(G, `Recruited ${cardName(c)}: defeats one monster of strength ${effect.n} or less this floor.`);
+      log(G, `Recruited ${cardName(c)}: defeats ${has(G, 'seal') ? 'two monsters' : 'one monster'} of strength ${effect.n} or less this floor.`);
     } else if (effect.kind === 'heal') {
-      const n = Math.min(effect.n, G.maxHp - G.hp);
-      G.hp += n; ev.push({ t: 'heal', id, n });
+      const n = heal(G, effect.n);
+      ev.push({ t: 'heal', id, n });
       log(G, `The Field Medic healed ${n} HP. Your room potion is still ${f.potionUsed ? 'used' : 'ready'}.`);
     } else if (effect.kind === 'ward') {
       f.ward = (f.ward ?? 0) + effect.n;
@@ -298,11 +372,12 @@ export function resolve(G: Game, id: number, mode?: Mode): Ev[] {
   } else if (isJoker(c)) {
     if (mode === 'discard') log(G, 'Dismissed the Joker. No bargain, no surprise.');
     else {
-      const roll = int(mkRng(G.seed, 'joker', G.depth, G.fi, c.id), 0, JOKER_EFFECTS.length - 1);
+      let roll = int(mkRng(G.seed, 'joker', G.depth, G.fi, c.id), 0, JOKER_EFFECTS.length - 1);
+      if (has(G, 'die') && !JOKER_EFFECTS[roll].good) { roll %= 3; ev.push({ t: 'relic', k: 'die' }); }
       const effect = JOKER_EFFECTS[roll];
       let text: string;
       if (roll === 0) { G.gold += 4; text = '+4 gold'; }
-      else if (roll === 1) { const n = Math.min(5, G.maxHp - G.hp); G.hp += n; text = `Healed ${n} HP`; }
+      else if (roll === 1) { const n = heal(G, 5); text = `Healed ${n} HP`; }
       else if (roll === 2) { f.bonusFury++; text = '+1 Fury this floor'; }
       else if (roll === 3) { const n = Math.min(3, G.gold); G.gold -= n; text = `Lost ${n} gold`; }
       else if (roll === 4) { const n = Math.min(3, Math.max(0, G.hp - 1)); G.hp -= n; text = `Lost ${n} HP`; }
@@ -314,7 +389,9 @@ export function resolve(G: Game, id: number, mode?: Mode): Ev[] {
   } else if (isWeapon(c)) {
     const old = f.weapon;
     if (old && has(G, 'scavenger') && old.chain) { G.gold += old.chain; ev.push({ t: 'gold', n: old.chain }); }
-    f.weapon = { card: c, last: null, chain: c.serr ? 1 : 0, kills: 0, trail: [] };
+    const kept = old && has(G, 'quarter') ? Math.floor(old.chain / 2) : 0;
+    if (kept) ev.push({ t: 'relic', k: 'quarter' });
+    f.weapon = { card: c, last: null, chain: (c.serr ? 1 : 0) + kept, kills: 0, trail: [] };
     ev.push({ t: 'equip', id });
     log(G, `Equipped ♦${c.v}${old ? ` (dropped ♦${old.card.v}, chain ${old.chain})` : ''}.`);
   } else {
@@ -322,13 +399,24 @@ export function resolve(G: Game, id: number, mode?: Mode): Ev[] {
       f.bonusFury += 2; ev.push({ t: 'fury', id, n: 2 });
       log(G, `Drank ♥${c.v} for blood: +2 Fury this floor.`);
     } else if (!f.potionUsed) {
-      const h = Math.min(healAmount(G, c), G.maxHp - G.hp);
-      G.hp += h; f.potionUsed = true; ev.push({ t: 'heal', id, n: h });
+      const h = heal(G, healAmount(G, c));
+      f.potionUsed = true; ev.push({ t: 'heal', id, n: h });
       log(G, `Drank ♥${c.v}: healed ${h}.`);
+    } else if (has(G, 'censer')) {
+      f.ward = (f.ward ?? 0) + 4; ev.push({ t: 'relic', k: 'censer' }, { t: 'ward', id, n: 4 });
+      log(G, `Burned the spare ♥${c.v} in the censer: +4 ward.`);
     } else {
       G.gold += 2; ev.push({ t: 'gold', n: 2 });
       log(G, `Sold the spare ♥${c.v} for 2 gold.`);
     }
+    if (markOf(c) === 'hallow') {
+      f.ward = (f.ward ?? 0) + HALLOW_WARD; ev.push({ t: 'ward', id, n: HALLOW_WARD });
+      log(G, `Hallowed: +${HALLOW_WARD} ward.`);
+    }
+  }
+  if (markOf(c) === 'echo' && !c.risen && !(f.echoed ??= []).includes(c.id)) {
+    f.echoed.push(c.id); f.draw.push(c); ev.push({ t: 'echo', id });
+    log(G, `${cardName(c)} echoes to the bottom of the dungeon.`);
   }
 
   checkTarget(G, ev);
@@ -371,8 +459,8 @@ export function leaveFloor(G: Game) {
   const total = lines.reduce((a, l) => a + l[1], 0);
   G.gold += total;
   G.summary = { lines, total, glory: f.glory, target: f.target };
-  if (G.fi === 2) G.hp = G.maxHp;
-  else G.hp += Math.ceil((G.maxHp - G.hp) / 2);
+  if (G.fi === 2) heal(G, G.maxHp);
+  else heal(G, Math.ceil(healRoom(G) / 2));
   G.screen = G.depth === DEPTHS && G.fi === 2 ? 'victory' : 'cleared';
 }
 
@@ -387,7 +475,8 @@ function goodsPool(G: Game, r: Rng): Good[] {
     g('sigil', `Sigil of ${SYM[suit]}`, `${SIGIL_DESC[suit]} Now level ${G.sigils[suit]}.`, 4 + G.sigils[suit] * 2, { suit }),
     g('purge', 'Purge', 'Remove one card from your deck.', 4),
     g('gild', 'Gilding Scroll', 'Gild a card: +3 gold each time you resolve it.', 3),
-    g('hone', 'Honing Scroll', 'Make a ♦ Serrated: its chain starts at 1.', 3),
+    g('hone', 'Honing Scroll', 'Hone a ♦ weapon: its chain starts at 1.', 3),
+    g('hallow', 'Hallowing Scroll', `Hallow a ♥ potion: it also grants ${HALLOW_WARD} ward.`, 3),
     g('armory', 'Armory Crate', 'Add a random ♦8–10 to your deck.', 4),
     g('apoth', 'Apothecary Crate', 'Add a random ♥7–10 to your deck.', 3),
     g('bounty', 'Bounty Notice', 'Add a random ♠/♣ J–A. More danger, more Valor.', 1),
@@ -395,7 +484,14 @@ function goodsPool(G: Game, r: Rng): Good[] {
 }
 function stock(G: Game, shop: Shop) {
   const owned = new Set(G.relics);
-  shop.relics = pickN(shop.rng, RELIC_KEYS.filter(k => !owned.has(k)), 3).map(k => ({ k, sold: false }));
+  shop.relics = pickN(shop.rng, COMMONS.filter(k => !owned.has(k)), 3).map(k => ({ k, sold: false }));
+  if (G.depth >= CURIO_DEPTH) {
+    // The curio case holds one rare or legendary relic.
+    const want = next(shop.rng) < LEGENDARY_ODDS ? 'legendary' : 'rare';
+    const pool = (t: string) => RELIC_KEYS.filter(k => RELICS[k].tier === t && !owned.has(k));
+    const from = pool(want).length ? pool(want) : pool(want === 'rare' ? 'legendary' : 'rare');
+    if (from.length) shop.relics.push({ k: pickN(shop.rng, from, 1)[0], sold: false, curio: true });
+  }
   shop.goods = pickN(shop.rng, goodsPool(G, shop.rng), 4);
 }
 export function openShop(G: Game) {
@@ -410,7 +506,7 @@ export function reroll(G: Game) {
   stock(G, s);
 }
 function applyRelic(G: Game, k: RelicKey, sign: 1 | -1) {
-  if (k === 'irongut') { G.maxHp += 6 * sign; if (sign > 0) G.hp += 6; }
+  if (k === 'irongut') { G.maxHp += 6 * sign; if (sign > 0) heal(G, 6); }
   if (k === 'glass') G.maxHp -= 6 * sign;
   G.hp = Math.max(1, Math.min(G.hp, G.maxHp));
 }
@@ -428,8 +524,9 @@ export function sellRelic(G: Game, k: RelicKey) {
 }
 export const PICKERS = {
   purge: { title: 'Purge a card', ok: (_c: Card) => true },
-  gild: { title: 'Gild a card', ok: (c: Card) => !c.gild },
-  hone: { title: 'Hone a weapon', ok: (c: Card) => isWeapon(c) && !c.serr },
+  gild: { title: 'Gild a card', ok: (c: Card) => !markOf(c) },
+  hone: { title: 'Hone a weapon', ok: (c: Card) => isWeapon(c) && !markOf(c) },
+  hallow: { title: 'Hallow a potion', ok: (c: Card) => isPotion(c) && !markOf(c) },
 };
 export type PickerKey = keyof typeof PICKERS;
 export const needsPick = (g: Good): g is Good & { k: PickerKey } => g.k in PICKERS;
@@ -441,7 +538,7 @@ export function buyGood(G: Game, i: number): boolean {
   if (needsPick(g)) return false;
   const r = G.shop!.rng;
   G.gold -= g.cost; g.sold = true;
-  if (g.k === 'tonic') G.hp = Math.min(G.maxHp, G.hp + 8);
+  if (g.k === 'tonic') heal(G, 8);
   if (g.k === 'sigil' && g.suit) G.sigils[g.suit]++;
   if (g.k === 'armory') G.deck.push({ id: G.uid++, suit: 'D', v: int(r, 8, 10) });
   if (g.k === 'apoth') G.deck.push({ id: G.uid++, suit: 'H', v: int(r, 7, 10) });
@@ -456,6 +553,7 @@ export function pickGood(G: Game, i: number, cardId: number) {
   if (g.k === 'purge') G.deck = G.deck.filter(x => x.id !== cardId);
   if (g.k === 'gild') c.gild = true;
   if (g.k === 'hone') c.serr = true;
+  if (g.k === 'hallow') c.mark = 'hallow';
 }
 export function leaveShop(G: Game) {
   G.fi++;

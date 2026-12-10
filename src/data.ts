@@ -3,7 +3,13 @@ export type Suit = StandardSuit | 'J';
 export type BossKey = 'warden' | 'leech' | 'rust' | 'crown' | 'mimic' | 'swarm';
 export type RelicKey =
   | 'whetstone' | 'trophy' | 'cloak' | 'blood' | 'packrat' | 'duelist' | 'exec'
-  | 'hoarder' | 'irongut' | 'scavenger' | 'glass' | 'bloodletter' | 'tooth';
+  | 'hoarder' | 'irongut' | 'scavenger' | 'glass' | 'bloodletter' | 'tooth'
+  | 'midas' | 'burin' | 'scribe' | 'censer' | 'seal' | 'tithe' | 'quarter' | 'nail'
+  | 'reliquary' | 'thorns' | 'die' | 'phylactery' | 'kingsbane' | 'brand';
+export type Tier = 'common' | 'rare' | 'legendary';
+export type Tag = 'Blade' | 'Blood' | 'Coin' | 'Court' | 'Grave';
+/** A card holds at most one mark. Gilded and Honed are stored in the legacy `gild` and `serr` fields. */
+export type Mark = 'gild' | 'hone' | 'hallow' | 'keen' | 'marked' | 'echo';
 
 export const SYM: Record<Suit, string> = { S: '♠', C: '♣', D: '♦', H: '♥', J: '✦' };
 export const rankName = (v: number) => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' } as Record<number, string>)[v] ?? String(v);
@@ -14,6 +20,10 @@ export const BASE_TARGETS = [35, 60, 90];
 export const GROWTH = 1.45;
 // A gentle extra scoring demand starts only after the opening four Depths.
 export const LATE_GROWTH = 1.05;
+// Curio cases with rare and legendary relics open from this Depth.
+export const CURIO_DEPTH = 3;
+export const LEGENDARY_ODDS = 0.35;
+export const HALLOW_WARD = 3;
 export const DEPTHS = 8;
 export const MAX_RELICS = 5;
 export const HOARDER_CAP = 20;
@@ -21,21 +31,48 @@ export const START_HP = 20;
 export const START_GOLD = 4;
 export const floorTarget = (depth: number, fi: number) => Math.round((BASE_TARGETS[fi] * Math.pow(GROWTH, depth - 1) * Math.pow(LATE_GROWTH, Math.max(0, depth - 4))) / 5) * 5;
 
-export interface RelicDef { name: string; desc: string; cost: number }
+export interface RelicDef { name: string; desc: string; cost: number; tier: Tier; tags: Tag[]; curse?: string }
 export const RELICS: Record<RelicKey, RelicDef> = {
-  whetstone: { name: 'Whetstone', desc: 'Your weapon can also hit monsters equal to its last kill.', cost: 6 },
-  trophy: { name: 'Trophy Rack', desc: '+1 Fury for every 4 kills this floor.', cost: 7 },
-  cloak: { name: "Coward's Cloak", desc: '+1 flee per floor.', cost: 5 },
-  blood: { name: 'Blood Price', desc: 'Potions stop healing. Each one gives +2 Fury for the rest of the floor.', cost: 6 },
-  packrat: { name: 'Pack Rat', desc: 'Rooms advance after you resolve 2 cards instead of 3.', cost: 7 },
-  duelist: { name: 'Duelist', desc: '×2 Glory on a kill that leaves you at 5 HP or less.', cost: 6 },
-  exec: { name: 'Executioner', desc: 'If your weapon alone prevents all damage, add its power to Valor.', cost: 6 },
-  hoarder: { name: 'Hoarder', desc: 'When a room is completed, gain Glory equal to your gold, up to 20.', cost: 7 },
-  irongut: { name: 'Iron Gut', desc: '+6 max HP.', cost: 5 },
-  scavenger: { name: 'Scavenger', desc: 'Replacing a weapon pays gold equal to its chain.', cost: 4 },
-  glass: { name: 'Glass Blade', desc: '+3 Fury on weapon kills. −6 max HP.', cost: 6 },
-  bloodletter: { name: 'Bloodletter', desc: 'Brawl kills use your weapon’s chain for Fury.', cost: 6 },
-  tooth: { name: 'Gilded Tooth', desc: '+1 gold for each monster above 10 you kill.', cost: 5 },
+  whetstone: { name: 'Whetstone', desc: 'Your weapon can also hit monsters equal to its last kill.', cost: 6, tier: 'common', tags: ['Blade'] },
+  trophy: { name: 'Trophy Rack', desc: '+1 Fury for every 4 kills this floor.', cost: 7, tier: 'common', tags: ['Blade', 'Grave'] },
+  cloak: { name: "Coward's Cloak", desc: '+1 flee per floor.', cost: 5, tier: 'common', tags: ['Court'] },
+  blood: { name: 'Blood Price', desc: 'Potions stop healing. Each one gives +2 Fury for the rest of the floor.', cost: 6, tier: 'common', tags: ['Blood'] },
+  packrat: { name: 'Pack Rat', desc: 'Rooms advance after you resolve 2 cards instead of 3.', cost: 7, tier: 'common', tags: ['Grave'] },
+  duelist: { name: 'Duelist', desc: '×2 Glory on a kill that leaves you at 5 HP or less.', cost: 6, tier: 'common', tags: ['Blood'] },
+  exec: { name: 'Executioner', desc: 'If your weapon alone prevents all damage, add its power to Valor.', cost: 6, tier: 'common', tags: ['Blade'] },
+  hoarder: { name: 'Hoarder', desc: 'When a room is completed, gain Glory equal to your gold, up to 20.', cost: 7, tier: 'common', tags: ['Coin'] },
+  irongut: { name: 'Iron Gut', desc: '+6 max HP.', cost: 5, tier: 'common', tags: ['Blood'] },
+  scavenger: { name: 'Scavenger', desc: 'Replacing a weapon pays gold equal to its chain.', cost: 4, tier: 'common', tags: ['Coin', 'Blade'] },
+  glass: { name: 'Glass Blade', desc: '+3 Fury on weapon kills. −6 max HP.', cost: 6, tier: 'common', tags: ['Blade', 'Blood'] },
+  bloodletter: { name: 'Bloodletter', desc: 'Brawl kills use your weapon’s chain for Fury.', cost: 6, tier: 'common', tags: ['Blood', 'Blade'] },
+  tooth: { name: 'Gilded Tooth', desc: '+1 gold for each monster above 10 you kill.', cost: 5, tier: 'common', tags: ['Coin', 'Grave'] },
+
+  midas: { name: 'Midas Thumb', desc: 'The first unmarked card you resolve on each floor becomes Gilded for good.', cost: 12, tier: 'rare', tags: ['Coin'] },
+  burin: { name: "Engraver's Burin", desc: 'At the start of each floor, a random unmarked weapon in your deck becomes Keen for good.', cost: 11, tier: 'rare', tags: ['Blade'] },
+  scribe: { name: 'Bone Scribe', desc: 'Risen undead come back Marked: +2 Fury when you kill them.', cost: 10, tier: 'rare', tags: ['Grave'] },
+  censer: { name: 'Hallowed Censer', desc: 'A spare potion grants 4 ward instead of 2 gold.', cost: 10, tier: 'rare', tags: ['Court'] },
+  seal: { name: "Kingmaker's Seal", desc: 'Fighters you recruit strike twice before they leave.', cost: 12, tier: 'rare', tags: ['Court'] },
+  tithe: { name: 'Grave Tithe', desc: '+2 gold each time an Undead rises.', cost: 10, tier: 'rare', tags: ['Grave', 'Coin'] },
+  quarter: { name: 'Quartermaster', desc: 'A new weapon keeps half of the old weapon’s chain.', cost: 11, tier: 'rare', tags: ['Blade'] },
+  nail: { name: "Martyr's Nail", desc: 'Once per floor, a hit of 6 or more deals half damage.', cost: 12, tier: 'rare', tags: ['Blood'] },
+
+  reliquary: { name: 'Reliquary of Echoes', desc: 'At the start of each floor, a random unmarked potion or weapon gains Echo for good.', cost: 20, tier: 'legendary', tags: ['Court', 'Blade'] },
+  die: { name: "Philosopher's Die", desc: 'Jokers always roll a good outcome. Gilded cards pay 5 gold instead of 3.', cost: 22, tier: 'legendary', tags: ['Coin'] },
+  brand: { name: "Hunter's Brand", desc: 'At the start of each floor, the two strongest unmarked monsters in your deck become Marked for good.', cost: 18, tier: 'legendary', tags: ['Grave'] },
+  thorns: { name: 'Crown of Thorns', desc: '+2 Fury on every kill.', curse: 'You cannot heal above half your max HP.', cost: 18, tier: 'legendary', tags: ['Blood'] },
+  phylactery: { name: "Lich's Phylactery", desc: 'Once per Depth, a killing blow leaves you at 1 HP instead.', curse: 'Undead rise at full value.', cost: 24, tier: 'legendary', tags: ['Grave', 'Blood'] },
+  kingsbane: { name: 'Kingsbane', desc: '×2 Glory on kills of monsters stronger than 10.', curse: 'You have 1 fewer flee on each floor.', cost: 20, tier: 'legendary', tags: ['Blade', 'Grave'] },
+};
+export const TIER_NAME: Record<Tier, string> = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
+
+export interface MarkDef { name: string; desc: string; on: string; source: string }
+export const MARKS: Record<Mark, MarkDef> = {
+  gild: { name: 'Gilded', desc: 'Pays 3 gold each time you resolve it.', on: 'Any card', source: 'Gilding Scroll, Midas Thumb' },
+  hone: { name: 'Honed', desc: 'Its chain starts at 1.', on: 'Weapons', source: 'Honing Scroll' },
+  hallow: { name: 'Hallowed', desc: `Also grants ${HALLOW_WARD} ward when you resolve it.`, on: 'Potions', source: 'Hallowing Scroll' },
+  keen: { name: 'Keen', desc: 'Once per floor it can strike a monster its chain limit would forbid.', on: 'Weapons', source: "Engraver's Burin" },
+  marked: { name: 'Marked', desc: '+2 Fury when you kill it.', on: 'Monsters', source: "Bone Scribe, Hunter's Brand" },
+  echo: { name: 'Echo', desc: 'Once per floor it returns to the bottom of the dungeon after you resolve it.', on: 'Potions and weapons', source: 'Reliquary of Echoes' },
 };
 
 export interface BossDef { name: string; desc: string; caption: string }
