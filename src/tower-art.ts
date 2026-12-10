@@ -374,6 +374,40 @@ const HONOURS: Record<string, string> = {
   // A sealed oath: a medal with a raised hand.
   oath: medal(P('ink', 'M9.6 19 V13.6 Q9.6 12.8 10.3 12.8 Q11 12.8 11 13.6 V11.2 Q11 10.4 11.7 10.4 Q12.4 10.4 12.4 11.2 V11.6 Q12.4 10.8 13.1 10.8 Q13.8 10.8 13.8 11.6 V15 L15 14 Q15.8 13.6 16 14.4 L14.4 18 Q13.6 19.4 12.4 19.4Z')),
 };
+// The design's eighteen honours. Some share a drawing with an earlier key.
+Object.assign(HONOURS, {
+  whetstone: HONOURS.whet,
+  // A blade with one drop on it.
+  firstblood: ln('M3 21 L7.4 16.6', 2.8) + ln('M4.6 13.4 L10.6 19.4', 2.2) + P('pi', 'M7.6 14.4 L19.6 2.4 L22 2 L21.6 4.4 L9.6 16.4Z', sw(1.2)) +
+    P('acc', 'M18 12 C19.8 14.6 21 16 21 18 C21 19.8 19.6 21 18 21 C16.4 21 15 19.8 15 18 C15 16 16.2 14.6 18 12Z'),
+  // A horn that cracks the wall.
+  breach: P('ink', 'M1.6 10 L12 7.4 L17 4.4 V17.6 L12 14.6 L1.6 13Z') + cut('M12 8.6 V13.4', 0.9) + acl('M19.4 6 L22.6 3.6 M20 11 H23.4 M19.4 16 L22.6 18.4', 1.7) + ln('M5 14 L6.4 21.6 H10 L9 14.4', 1.6),
+  // A tall shield with a battlement top.
+  towershield: P('ink', 'M4 2 H8 V4.6 H10.4 V2 H13.6 V4.6 H16 V2 H20 V17 Q20 20.6 12 22.6 Q4 20.6 4 17Z') + P('paper', 'M6.4 7.6 H17.6 V16.4 Q17.6 18.6 12 20 Q6.4 18.6 6.4 16.4Z') + P('acc', 'M10.4 7.6 H13.6 V19.6 L12 20 L10.4 19.6Z'),
+  // A blow turned back off a shield.
+  riposte: P('ink', 'M2 3 L12 5 V13 C12 17.4 9.4 20.6 7 22 C4.6 20.6 2 17.4 2 13Z') + cut('M4.4 7 V13.6 C4.4 15.6 5.4 17.4 7 18.8', 1) + acl('M12.6 13 L21 4.6', 2) + P('acc', 'M22.6 2 L22 8 L17 3Z') + ln('M14 16 L18 20 M17 14.6 L21 17', 1.2),
+  standing: HONOURS.oath,
+  // A field tent with a cross.
+  hospital: P('ink', 'M12 3 L23 21.6 H1Z') + P('paper', 'M12 8.6 L18.6 20 H5.4Z') + P('acc', 'M11 11.6 H13 V14 H15.4 V16 H13 V18.6 H11 V16 H8.6 V14 H11Z') + ln('M12 3 V0.8', 1.4),
+  litany: HONOURS.hymnal,
+  // A candle kept burning.
+  vigil: P('pi', 'M9 10 H15 V20 H9Z', sw(1.5)) + P('ink', 'M5.4 20 H18.6 V22.6 H5.4Z') + ln('M12 10 V8', 1.1) + P('acc', 'M12 1 C14.6 3.8 14.6 6.4 12 7.8 C9.4 6.4 9.4 3.8 12 1Z') + ln('M10.4 13 V16', 0.8) + ln('M4 4 L6 5.4 M20 4 L18 5.4 M3 9 H5.4 M21 9 H18.6', 1),
+  marching: HONOURS.drums,
+  // Three voices: three notes on one beam.
+  chorus: ln('M6.4 17 V5.4 L19.4 3 V15', 1.6) + ln('M6.4 8.4 L19.4 6', 1.6) + ln('M12.9 16 V5', 1.6) + E('ink', 4.4, 17.6, 2.6, 2) + E('acc', 10.9, 16.6, 2.6, 2) + E('ink', 17.4, 15.6, 2.6, 2),
+  // A ruled ledger with a ribbon marker.
+  ledger: P('ink', 'M4 2 H18.6 C19.8 2 20.6 2.8 20.6 4 V22 H6 C4.8 22 4 21.2 4 20Z') + P('paper', 'M7.4 4.6 H18 V19.4 H7.4Z') + ln('M9 8 H16.4 M9 11 H16.4 M9 14 H14', 1) + P('acc', 'M14.6 13 H17.6 V23.4 L16.1 21.6 L14.6 23.4Z'),
+  // Two pennants on one staff.
+  colour: ln('M4.4 23 V1.4', 2.2) + P('acc', 'M5.8 2.4 H20 L16.6 6 L20 9.6 H5.8Z') + ln('M5.8 2.4 H20 L16.6 6 L20 9.6 H5.8', 0.9) + P('ink', 'M5.8 11.6 H17 L14 14.8 L17 18 H5.8Z'),
+  // A charter quartered for the four orders.
+  charter: P('pi', 'M3 2.6 H21 V13 C21 17.6 17.4 20.8 12 22.6 C6.6 20.8 3 17.6 3 13Z', sw(1.7)) + P('acc', 'M12 3.4 H20.2 V11.6 H12Z M3.8 11.6 H12 V21.6 C7.4 20 3.8 17 3.8 13Z') + ln('M12 3 V22.4 M3 11.6 H21', 1.2),
+  // A long-service ribbon with two bars.
+  ribbon: P('acc', 'M7 1.4 H17 V15 L12 12 L7 15Z') + ln('M7 1.4 H17 V15 L12 12 L7 15Z', 1.1) + cut('M9 5 H15 M9 8 H15', 1.3) + C('pi', 12, 18.4, 4.4, 1.4) + C('ink', 12, 18.4, 1.6),
+  // A shard of the lantern's glass with light in it.
+  dawnshard: P('pi', 'M9 3 L17 6 L15 21.6 L7 14Z', sw(1.7)) + P('acc', 'M10.6 6.4 L14.6 8 L13.6 15.6 L9.4 12Z') + ln('M9 3 L13.6 15.6 M17 6 L7 14', 0.8) + ln('M3 4 L5.6 6 M2 10 H5 M20 2 L18.4 4 M21.6 12 L19 11.6 M20 19 L17.8 17.6', 1.2),
+  // A second breath: two gusts and a leaf.
+  secondwind: ln('M2 8 H13 C16.6 8 16.6 3 13.4 3 C11.6 3 10.8 4.4 11 5.6 M2 13 H18 C22 13 22 19 18.4 19 C16.6 19 15.8 17.6 16 16.4 M2 18 H10', 1.9) + P('acc', 'M4 2 C7 1.4 9 3 9 5.4 C6.4 6 4.4 4.6 4 2Z'),
+});
 /** An honour's icon by key. Unknown keys get a plain medal, so a new honour never breaks the page. */
 export const honourArt = (key: string): string => icon(HONOURS[key] ?? medal(C('acc', 12, 15, 3) + C('line', 12, 15, 3, 0.9)));
 export const honourKeys = (): string[] => Object.keys(HONOURS);

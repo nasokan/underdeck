@@ -41,7 +41,7 @@ Underdeck is ink on parchment, read downward: a map of a place you dig into. Ove
 **Sky.** `data-stage="1|2|3"` on the `.tower` root picks dawn rose, noon blue or dusk gold under the first stars. It is printed in flat bands, not a smooth gradient.
 
 ## Files
-- `src/tower-art.ts`: all drawings. `orderArt(order, v)`, `orderRank(order, v)`, `orderEmblem(order)`, `captainArt(order)`, `towerBossArt(key, phase)`, `honourArt(key)`, `TOWER_ICON`, `towerBackArt()`, `campArt()`, `orderWindowArt(order)`. Boss and honour lookups fall back to a neutral drawing for unknown keys.
+- `src/tower-art.ts`: all drawings. `orderArt(order, v)`, `orderRank(order, v)`, `orderEmblem(order)`, `captainArt(order)`, `towerBossArt(key, phase)`, `honourArt(key)` (the eighteen honours), `TOWER_ICON`, `towerBackArt()`, `campArt()`, `orderWindowArt(order)`. Boss and honour lookups fall back to a neutral drawing for unknown keys.
 - `src/tower.css`: the look. Scoped to `.tower`, `.t-*` and `#app[data-screen^="tower"]`.
 - `tower-gallery.html`: dev-only sheet of every drawing (`?size=180`, `?only=orders|bosses|caps|misc`).
 
