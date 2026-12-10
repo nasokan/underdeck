@@ -76,6 +76,6 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 - The planner's curio ranks are deliberately below the common Glory engines; see docs/PLAYTEST.md before changing them or `LATE_GROWTH`.
 
 ## Overdeck, the tower mode (December 2026)
-- A second mode in the same build, opened from the title screen. It has its own rules module, save key (`overdeck-save-v1`) and action guard (`towerActionAllowed`). Do not let it touch `Game`, Underdeck saves or Underdeck seed streams.
+- A second mode in the same build, opened from the title screen. It has its own rules module, save key (`overdeck-save-v2`) and action guard (`towerActionAllowed`). Do not let it touch `Game`, Underdeck saves or Underdeck seed streams.
 - It is an original boss gauntlet inspired by Regicide's hand-as-health idea. Do not copy Regicide's enemies, numbers, suit effects or terms.
 - Rules, bosses, sim results and what is not built yet: [docs/OVERDECK.md](docs/OVERDECK.md).

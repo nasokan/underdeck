@@ -26,6 +26,7 @@ export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action
 /** The same boundary for the tower mode. Phases decide what the hand does; dialogs block everything behind them. */
 export function towerActionAllowed(screen: TowerScreen, phase: Phase, overlay: TowerOverlay, action: string, busy: boolean): boolean {
   if (busy) return false;
+  if (screen === 'camp') return overlay === 'pile' ? action === 'tclose' : ['tcamp', 'tleave', 'tpile', 'tquit', 'sound'].includes(action);
   if (screen !== 'climb') return ['tower', 'towerseed', 'tquit'].includes(action) && !overlay;
   if (overlay === 'pile') return action === 'tclose';
   if (overlay === 'rest') return action === 'trestpick' || action === 'tclose';

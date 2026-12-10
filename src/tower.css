@@ -46,7 +46,33 @@
 .t-orders { margin: 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
 .t-orders dt { font-weight: 700; }
 .t-orders dd { margin: 0; font-size: 14px; color: var(--ink-soft); }
-.t-route ol { flex: 0 1 140px; }
+.t-route { align-items: center; }
+.t-route .t-acts-route { flex: 0 1 auto; display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.t-route .t-act > ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.t-glory { margin-left: auto; white-space: nowrap; }
+.t-glory b { font-family: var(--f-num); font-weight: 400; font-size: 22px; color: var(--rubric); }
+.t-hp .ruler { position: relative; }
+.t-hp .ruler .t-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.t-piles.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+/* ---------- honours: what the company has won on the way up ---------- */
+.t-honours { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.t-honour { border: 1px solid var(--ink); background: var(--card); padding: 1px 8px; font-size: 13px; cursor: help; }
+.t-honour b { font-weight: 700; }
+.t-hand .roomhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.t-card.cap { outline: 2px solid var(--rubric); outline-offset: -5px; }
+
+/* ---------- camp ---------- */
+.t-camp-head { border-bottom: 3px double var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.t-camp-head h1 { font-size: clamp(28px, 5vw, 40px); color: var(--rubric); }
+.t-camp-head .t-pile { min-height: 0; padding: 0; }
+.t-camp-group { margin-bottom: 14px; }
+.t-camp-group h2 { font-size: 24px; }
+.t-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.t-offers .btn { height: 100%; align-items: flex-start; text-align: left; }
+.t-offers .btn small { white-space: normal; }
+.t-offers .btn.taken { outline: 3px solid var(--rubric); outline-offset: 2px; opacity: 1; }
+.t-camp .t-honours { justify-content: flex-start; }
 
 @media (max-width: 700px) {
   .t-boss { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; }
@@ -60,6 +86,9 @@
   /* Seven cards do not fit one phone row: two rows of four. */
   .t-hand .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .t-acts .btn { flex: 1 1 130px; }
+  .t-piles.six { grid-template-columns: repeat(6, auto); }
+  .t-offers { grid-template-columns: 1fr; }
+  .t-route .t-acts-route { gap: 8px; }
 }
 
 /* Desktop: keep the boss, the hand and the action bar on one screen, including short laptop windows. */

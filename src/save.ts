@@ -77,10 +77,10 @@ export const loadSound = (): boolean => read<unknown>(SOUND) === 'on';
 export const saveSound = (on: boolean) => write(SOUND, on ? 'on' : 'off');
 
 /* ---------- Overdeck: the tower mode keeps its own save, so a climb never disturbs a dungeon run ---------- */
-const TOWER = 'overdeck-save-v1';
+const TOWER = 'overdeck-save-v2';
 export const loadTower = (): Tower | null => {
   const t = read<Tower>(TOWER);
-  if (!t || t.version !== 1 || t.screen !== 'climb' || !Array.isArray(t.hand) || !Array.isArray(t.deck)) return null;
+  if (!t || t.version !== 2 || (t.screen !== 'climb' && t.screen !== 'camp') || !Array.isArray(t.hand) || !Array.isArray(t.deck)) return null;
   return t;
 };
 export const saveTower = (T: Tower) => write(TOWER, T);

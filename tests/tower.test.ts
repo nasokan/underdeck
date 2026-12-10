@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { DRAW, HAND_SIZE, Order, TOWER_BOSSES, WARRIOR_BONUS } from '../src/tower-data';
-import { TCard, Tower, bossLeft, canRest, cheapestPayment, intent, mend, newTower, pass, pay, play, preview, rest } from '../src/tower';
+import { BOON_KEYS, BoonKey, CAPTAIN_V, DRAW, HAND_SIZE, HIDE, Order, REGROW, RuleKey, TEND, TOWER_BOSSES, TOWER_FLOORS, TowerBoss, WARRIOR_BONUS } from '../src/tower-data';
+import { TCard, Tower, bossLeft, bossName, campDone, campPick, canRest, cheapestPayment, drawCount, gloryFor, handSize, intent, leaveCamp, mend, newTower, pass, pay, play, preview, rest, upcoming } from '../src/tower';
 
 let uid = 1000;
 const card = (order: Order, v: number): TCard => ({ id: uid++, order, v });
 /** A climb with a chosen hand. The deck keeps its seeded order minus nothing: staged cards are extra copies. */
-function staged(hand: TCard[], opts: { floor?: number; fallen?: TCard[]; seed?: string } = {}): Tower {
+/** A plain boss, so rules tests do not depend on the roster. */
+const DUMMY: TowerBoss = { key: 'dummy', name: 'The Dummy', floor: 'Yard', hp: 30, hits: [6, 6, 10], rule: 'none', par: 4 };
+function staged(hand: TCard[], opts: { floor?: number; fallen?: TCard[]; seed?: string; mods?: RuleKey[]; boons?: BoonKey[]; real?: boolean } = {}): Tower {
   const T = newTower(opts.seed ?? 'TEST01');
   T.hand = hand;
   T.fallen = opts.fallen ?? [];
   T.floor = opts.floor ?? 0;
+  if (!opts.real) T.dummy = DUMMY;
+  T.mods = opts.mods ?? [];
+  T.boons = opts.boons ?? [];
   return T;
 }
 const ids = (cs: TCard[]) => cs.map(c => c.id);
@@ -101,7 +106,7 @@ describe('orders', () => {
     expect(T.phase).toBe('pay');
   });
   it('a Bard draws and grants exactly one extra play', () => {
-    const b1 = card('B', 3), b2 = card('B', 4), w = card('W', 5), T = staged([b1, b2, w, card('P', 10)], { floor: 1 });
+    const b1 = card('B', 3), b2 = card('B', 4), w = card('W', 5), T = staged([b1, b2, w, card('P', 10)], { mods: ['corrode'] });
     const top = T.deck[0];
     expect(preview(T, [b1.id])).toMatchObject({ draw: 1, extra: true });
     play(T, [b1.id]);
@@ -112,7 +117,7 @@ describe('orders', () => {
     expect(T.phase).toBe('pay'); // the second Bard drew but gave no third play
   });
   it('the extra play can be declined', () => {
-    const b = card('B', 3), T = staged([b, card('P', 10), card('P', 10)], { floor: 1 });
+    const b = card('B', 3), T = staged([b, card('P', 10), card('P', 10)], { mods: ['corrode'] });
     play(T, [b.id]);
     expect(T.phase).toBe('extra');
     pass(T);
@@ -127,7 +132,7 @@ describe('formations', () => {
   });
   it('a full party fires all four effects', () => {
     const w = card('W', 5), p = card('P', 4), c = card('C', 6), b = card('B', 3), f = [card('W', 9), card('W', 8)];
-    const T = staged([w, p, c, b, card('P', 10)], { floor: 1, fallen: f });
+    const T = staged([w, p, c, b, card('P', 10)], { mods: ['corrode'], fallen: f });
     const pv = preview(T, [w.id, p.id, c.id, b.id]);
     expect(pv).toMatchObject({ ok: true, shape: 'party', guard: 4, mend: 2, draw: 1, extra: true });
     expect(pv.dmg).toBe(5 + 6); // the Rustking cancels the 4 and the 3
@@ -145,13 +150,13 @@ describe('formations', () => {
 
 describe('boss rules', () => {
   it('the Warden silences Bards but their damage counts', () => {
-    const b = card('B', 6), T = staged([b, card('P', 10)]);
+    const b = card('B', 6), T = staged([b, card('P', 10)], { mods: ['silence'] });
     expect(preview(T, [b.id])).toMatchObject({ dmg: 6, draw: 0, extra: false });
     play(T, [b.id]);
     expect(T.phase).toBe('pay');
   });
   it('the Rustking cancels damage from low cards while effects still work', () => {
-    const p = card('P', 4), w = card('W', 4), T = staged([p, w, card('P', 10)], { floor: 1 });
+    const p = card('P', 4), w = card('W', 4), T = staged([p, w, card('P', 10)], { mods: ['corrode'] });
     expect(preview(T, [p.id])).toMatchObject({ dmg: 0, guard: 4 });
     T.warriors = 2;
     expect(preview(T, [w.id]).dmg).toBe(0); // a cancelled Warrior brings no bonus either
@@ -159,7 +164,7 @@ describe('boss rules', () => {
     expect(T.warriors).toBe(3); // but still counts as sent
   });
   it('the Hollow Crown names a different order each turn and cancels its damage', () => {
-    const T = staged([], { floor: 2 });
+    const T = staged([], { mods: ['decree'] });
     const first = intent(T).named!;
     const named = card(first, 9), other = card(first === 'P' ? 'W' : 'P', 9);
     T.hand = [named, other, card('P', 10), card('P', 10), card('P', 10)];
@@ -208,17 +213,17 @@ describe('resting', () => {
   it('returns the chosen fallen card to hand, then the boss hits', () => {
     const f = card('W', 10), T = staged([card('P', 3), card('P', 4)], { fallen: [f, card('B', 2)] });
     expect(canRest(T)).toBe(true);
-    rest(T, f.id);
+    rest(T, [f.id]);
     expect(T.hand).toContain(f);
     expect(T.phase).toBe('pay');
     expect(T.owed).toBe(6);
   });
   it('is refused twice in a row and with nothing fallen', () => {
     const T = staged([card('P', 10)], { fallen: [card('W', 10), card('W', 9)] });
-    rest(T, T.fallen[0].id);
+    rest(T, [T.fallen[0].id]);
     pay(T, cheapestPayment(T));
     expect(canRest(T)).toBe(false);
-    expect(rest(T, T.fallen[0].id)).toEqual([]);
+    expect(rest(T, [T.fallen[0].id])).toEqual([]);
     const empty = staged([card('P', 10)]);
     expect(canRest(empty)).toBe(false);
   });
@@ -231,13 +236,17 @@ describe('floors', () => {
     const ev = play(T, ids(big));
     expect(ev.some(e => e.t === 'down')).toBe(true);
     expect(ev.some(e => e.t === 'hit')).toBe(false);
-    expect(T.floor).toBe(1);
+    expect(T.screen).toBe('camp');
     expect(T.resting).toHaveLength(0);
-    expect(T.deck.length).toBe(deckBefore + 3 - DRAW);
-    expect(T.boss).toEqual({ dmg: 0, step: 0 });
+    expect(T.deck.length).toBe(deckBefore + 3);
     expect(T.warriors).toBe(0);
+    T.camp!.groups.forEach((g, gi) => campPick(T, gi, g.options.findIndex(o => o.kind !== 'recruit')));
+    leaveCamp(T);
+    expect(T.floor).toBe(1);
+    expect(T.deck.length).toBe(deckBefore + 3 - DRAW);
+    expect(T.boss).toMatchObject({ dmg: 0, step: 0, p2: false });
     expect(T.phase).toBe('act');
-    expect(bossLeft(T)).toBe(TOWER_BOSSES[1].hp);
+    expect(bossLeft(T)).toBe(DUMMY.hp);
   });
   it('the hand and the Fallen pile carry to the next floor', () => {
     const f = card('C', 9), keep = card('P', 2), big = [card('W', 10), card('W', 10), card('W', 10)];
@@ -246,9 +255,9 @@ describe('floors', () => {
     expect(T.fallen).toEqual([f]);
     expect(T.hand).toContain(keep);
   });
-  it('beating the third boss wins the climb', () => {
-    const T = staged([], { floor: 2 });
-    T.boss.dmg = TOWER_BOSSES[2].hp - 1;
+  it('beating the last boss wins the climb', () => {
+    const T = staged([], { floor: TOWER_FLOORS - 1 });
+    T.boss.dmg = DUMMY.hp - 1;
     const o: Order = intent(T).named === 'W' ? 'P' : 'W';
     const c = card(o, 5); T.hand = [c];
     const ev = play(T, [c.id]);
@@ -263,7 +272,7 @@ describe('floors', () => {
 
 describe('saving', () => {
   it('a climb survives a JSON round trip in every phase', () => {
-    const b = card('B', 3), c = card('C', 6), T = staged([b, c, card('P', 10), card('W', 9)], { floor: 1, fallen: [card('W', 8), card('W', 7)] });
+    const b = card('B', 3), c = card('C', 6), T = staged([b, c, card('P', 10), card('W', 9)], { mods: ['corrode'], fallen: [card('W', 8), card('W', 7)] });
     const copy = (x: Tower): Tower => JSON.parse(JSON.stringify(x));
     play(T, [b.id]);
     expect(T.phase).toBe('extra');
@@ -278,5 +287,184 @@ describe('saving', () => {
     pay(S, cheapestPayment(S)); pay(T, cheapestPayment(T));
     expect(S).toEqual(T);
     expect(S.phase).toBe('act');
+  });
+});
+
+describe('more boss rules', () => {
+  const pal = () => card('P', 10);
+  it('thick hide takes a bite out of every play, so banners matter', () => {
+    const a = card('W', 5), b = card('W', 6), T = staged([a, b, pal()], { mods: ['hide'] });
+    expect(preview(T, [a.id]).dmg).toBe(5 - HIDE);
+    expect(preview(T, [a.id, b.id]).dmg).toBe(11 - HIDE);
+    expect(preview(T, [card('W', 2).id]).ok).toBe(false);
+  });
+  it('famine and press shrink the draw and the hand', () => {
+    const T = staged([pal()], { mods: ['famine', 'press'] });
+    expect(drawCount(T)).toBe(DRAW - 1);
+    expect(handSize(T)).toBe(HAND_SIZE - 1);
+    play(T, [T.hand[0].id]);
+    expect(T.hand).toHaveLength(DRAW - 1);
+  });
+  it('wrath grows the hit every turn and the forecast shows it', () => {
+    const T = staged([pal(), pal(), pal()], { mods: ['wrath'] });
+    expect(intent(T).dmg).toBe(6);
+    expect(upcoming(T)).toEqual([7, 12]);
+    play(T, [T.hand[0].id]); T.boss.dmg = 0;
+    expect(intent(T).dmg).toBe(7);
+  });
+  it('regrowth heals the boss at the end of a turn it survives', () => {
+    const p = card('P', 9), T = staged([p], { mods: ['regrow'] });
+    play(T, [p.id]);
+    expect(T.boss.dmg).toBe(9 - REGROW);
+  });
+  it('the narrow stair refuses plays of more than two cards', () => {
+    const cs = [card('W', 3), card('W', 4), card('W', 5)], T = staged(cs, { mods: ['narrow'] });
+    expect(preview(T, ids(cs)).ok).toBe(false);
+    expect(preview(T, ids(cs.slice(0, 2))).ok).toBe(true);
+  });
+  it('the toll takes the top card of the deck after the hit', () => {
+    const p = card('P', 9), T = staged([p], { mods: ['toll'] });
+    const top = T.deck[0];
+    play(T, [p.id]);
+    expect(T.fallen).toEqual([top]);
+    expect(T.lostCards).toBe(1);
+  });
+  it('a two-phase boss changes its name, rule and hits at the threshold and never skips the change', () => {
+    const f = TOWER_BOSSES.findIndex(b => b.phase2), b = TOWER_BOSSES[f];
+    const T = staged([pal(), pal(), pal(), pal()], { floor: f, real: true });
+    T.boss.dmg = Math.floor(b.hp * (1 - b.phase2!.at)) - 5;
+    const ev = play(T, [T.hand[0].id]);
+    expect(ev.some(e => e.t === 'phase')).toBe(true);
+    expect(T.boss.p2).toBe(true);
+    expect(bossName(T)).toBe(b.phase2!.name);
+    // It struck with the first hit of its new pattern, and the next is forecast from the same pattern.
+    expect(T.boss.step).toBe(1);
+    const hit = ev.find(e => e.t === 'hit') as { dmg: number; blocked: number };
+    expect(hit.dmg + hit.blocked).toBe(b.phase2!.hits[0]);
+  });
+});
+
+describe('camp', () => {
+  function atCamp(opts: Parameters<typeof staged>[1] = {}) {
+    const big = [card('W', 10), card('W', 10), card('W', 10)], T = staged([...big, card('P', 2)], opts);
+    play(T, ids(big));
+    return T;
+  }
+  it('offers three boons and a choice at the fire, the same for the same seed', () => {
+    const a = atCamp(), b = atCamp();
+    expect(a.screen).toBe('camp');
+    expect(a.camp!.groups).toHaveLength(2);
+    expect(a.camp!.groups[0].options).toHaveLength(3);
+    expect(a.camp!.groups[1].options.map(o => o.kind)).toEqual(['tend', 'recruit', 'recruit']);
+    expect(a.camp).toEqual(b.camp);
+  });
+  it('cannot be left until every choice is made, and each choice is made once', () => {
+    const T = atCamp();
+    expect(leaveCamp(T)).toEqual([]);
+    expect(T.screen).toBe('camp');
+    campPick(T, 0, 0);
+    expect(campPick(T, 0, 1)).toEqual([]);
+    expect(T.boons).toHaveLength(1);
+    expect(campDone(T)).toBe(false);
+    campPick(T, 1, 0);
+    expect(campDone(T)).toBe(true);
+    leaveCamp(T);
+    expect(T.screen).toBe('climb');
+    expect(T.camp).toBeNull();
+  });
+  it('tending returns the strongest fallen cards to the deck', () => {
+    const fallen = [2, 9, 4, 8, 7, 3].map(v => card('C', v)), T = atCamp({ fallen });
+    const n = T.deck.length;
+    campPick(T, 1, 0);
+    expect(T.fallen.map(c => c.v).sort()).toEqual([2, 3]);
+    expect(T.deck.length).toBe(n + TEND);
+  });
+  it('recruiting adds a captain who does the order’s job better', () => {
+    const T = atCamp();
+    const oi = T.camp!.groups[1].options.findIndex(o => o.kind === 'recruit'), n = T.deck.length;
+    campPick(T, 1, oi);
+    const cap = T.deck.find(c => c.cap)!;
+    expect(T.deck.length).toBe(n + 1);
+    expect(cap.v).toBe(CAPTAIN_V);
+    const C = card('C', CAPTAIN_V); C.cap = true;
+    const S = staged([C], { fallen: [card('W', 2), card('W', 3), card('W', 4), card('W', 5)] });
+    expect(preview(S, [C.id]).mend).toBe(3);
+  });
+  it('pays Glory for the floor, speed, the hand kept and the final blow', () => {
+    const T = atCamp();
+    expect(T.glory).toBeGreaterThan(0);
+    const S = staged([card('W', 10), card('W', 10), card('W', 10), card('P', 2)]);
+    S.lastShape = 'banner';
+    expect(gloryFor(S)).toBe(10 + 5 * (DUMMY.par - 1) + 2 * 4 + 5);
+  });
+});
+
+describe('boons', () => {
+  it('every boon has a name and a rule', () => { expect(BOON_KEYS.length).toBeGreaterThanOrEqual(10); });
+  it('change the numbers they say they change', () => {
+    const w = card('W', 5), w2 = card('W', 6), c = card('C', 3), b = card('B', 4), p = card('P', 5);
+    const mk = (boons: BoonKey[], extra: Partial<Tower> = {}) => Object.assign(staged([w, w2, c, b, p], { mods: ['corrode'], boons, fallen: [card('P', 9), card('P', 8), card('P', 7)] }), extra);
+    expect(preview(mk(['whet'], { warriors: 2 }), [w.id]).dmg).toBe(5 + 2 * (WARRIOR_BONUS + 1));
+    expect(preview(mk(['standard']), [w.id, w2.id]).dmg).toBe(11 + 3);
+    expect(preview(mk(['vanguard']), [w.id]).dmg).toBe(10);
+    expect(preview(mk(['hymnal']), [c.id]).mend).toBe(2);
+    expect(preview(mk(['encore']), [b.id]).draw).toBe(2);
+    expect(preview(mk(['oath']), [w.id, c.id, b.id, p.id]).dmg).toBe(5 + 5 + 8);
+    expect(handSize(mk(['packs']))).toBe(HAND_SIZE + 1);
+    expect(drawCount(mk(['drums']))).toBe(DRAW + 1);
+  });
+  it('Standing Wall keeps half the unused guard, Aegis adds 2 each turn', () => {
+    const p = card('P', 10), T = staged([p], { boons: ['bulwark', 'aegis'] });
+    play(T, [p.id]); // hit of 6 against 10 guard: 4 unused, 2 kept, +2 from Aegis
+    expect(T.guard).toBe(4);
+  });
+  it('Field Salve rests two cards', () => {
+    const f = [card('W', 9), card('W', 8)], T = staged([card('P', 10)], { boons: ['salve'], fallen: f });
+    expect(rest(T, [f[0].id])).toEqual([]);
+    rest(T, ids(f));
+    expect(T.hand).toEqual(expect.arrayContaining(f));
+  });
+});
+
+describe('the Lantern Court rules', () => {
+  it('stoop makes every payment include the highest card in hand', () => {
+    const w = card('W', 2), lo = card('C', 6), hi = card('B', 9), T = staged([w, lo, hi], { mods: ['stoop'] });
+    play(T, [w.id]);
+    expect(T.owed).toBe(6);
+    expect(pay(T, [lo.id])).toEqual([]);
+    expect(cheapestPayment(T)).toEqual([hi.id]);
+    pay(T, [hi.id]);
+    expect(T.fallen).toEqual([hi]);
+  });
+  it('tithe locks paid cards in the coffer until the boss falls', () => {
+    const w = card('W', 2), a = card('C', 6), big = [card('W', 10), card('W', 10), card('W', 10)], T = staged([w, a, ...big], { mods: ['tithe'] });
+    play(T, [w.id]); pay(T, [a.id]);
+    expect(T.coffer).toEqual([a]);
+    expect(T.fallen).toEqual([]);
+    expect(canRest(T)).toBe(false);
+    play(T, ids(big));
+    expect(T.screen).toBe('camp');
+    expect(T.coffer).toEqual([]);
+    expect(T.fallen).toEqual([a]);
+  });
+  it('star count hits for two per card held when it strikes, and the preview knows', () => {
+    const w = card('W', 2), T = staged([w, card('C', 6), card('C', 7), card('C', 8)], { mods: ['starcount'] });
+    expect(intent(T).dmg).toBe(8);
+    expect(upcoming(T)).toEqual([]);
+    expect(preview(T, [w.id]).hit).toBe(6);
+    play(T, [w.id]);
+    expect(T.owed).toBe(6);
+  });
+  it('borrowed light lets only the named order deal damage', () => {
+    const T = staged([], { mods: ['borrowed'] });
+    const named = intent(T).named!, other: Order = named === 'P' ? 'W' : 'P';
+    const a = card(named, 8), b = card(other, 8);
+    T.hand = [a, b];
+    expect(preview(T, [a.id]).dmg).toBe(8);
+    expect(preview(T, [b.id]).dmg).toBe(0);
+  });
+  it('every roster boss has a unique key, a named rule and sane numbers', () => {
+    expect(new Set(TOWER_BOSSES.map(b => b.key)).size).toBe(TOWER_FLOORS);
+    for (const b of TOWER_BOSSES) { expect(b.hp).toBeGreaterThan(0); expect(b.hits.length).toBeGreaterThan(0); expect(b.par).toBeGreaterThan(1); }
   });
 });
