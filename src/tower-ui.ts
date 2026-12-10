@@ -1,11 +1,10 @@
 // Overdeck: the tower mode's screens. ui.ts owns the page, focus and input; this module owns the climb.
-import { allyArt, bossArt, jokerArt, potionArt, weaponArt } from './art';
+import { TOWER_ICON, orderArt, orderEmblem, orderRank, towerBackArt, towerBossArt } from './tower-art';
 import { center, popup, shake } from './anim';
 import { play as cue } from './sound';
 import { randomSeed } from './rng';
 import { clearTower, loadTower, saveTower } from './save';
 import { TowerOverlay, towerActionAllowed } from './ui-policy';
-import type { BossKey } from './data';
 import { BOONS, ORDERS, ORDER_KEYS, RULES, TOWER_ACTS, TOWER_BOSSES, TOWER_FLOORS, actOf } from './tower-data';
 import { CampOption, TCard, TEv, Tower, bossLeft, bossName, bossOf, campDone, campPick, canRest, cancelled, cardLabel, cheapestPayment, drawCount, handSize, hasRule, intent, leaveCamp, mend, newTower, pass, pay, paymentAllowed, play, preview, rest, restCount, ruleOf, upcoming, warriorBonus } from './tower';
 import { btn, esc } from './ui';
@@ -30,25 +29,16 @@ export function startTower(seed = randomSeed()) { T = newTower(seed); reset(); p
 export function resumeTower(): boolean { const s = loadTower(); if (!s) return false; T = s; reset(); return true; }
 
 /* ---------------- cards ---------------- */
-function artFor(c: TCard) {
-  if (c.order === 'W') return weaponArt(c.v);
-  if (c.order === 'C') return potionArt(c.v);
-  if (c.order === 'P') return allyArt('D', c.v <= 4 ? 11 : c.v <= 7 ? 12 : 13);
-  return jokerArt();
-}
-// Stand-in portraits until the tower's own art lands.
-const STAND_IN: BossKey[] = ['warden', 'swarm', 'rust', 'leech', 'mimic', 'rust', 'leech', 'mimic', 'crown'];
-const portrait = (t: Tower) => bossArt(STAND_IN[TOWER_BOSSES.findIndex(b => b.key === bossOf(t).key)] ?? 'warden');
 interface CardOpts { act?: string; mini?: boolean; selected?: boolean; dim?: boolean; i?: number; badge?: string; disabled?: boolean }
 function cardHTML(c: TCard, o: CardOpts = {}) {
   const d = ORDERS[c.order], tag = o.act ? 'button' : 'div';
   const dead = !!T && T.screen === 'climb' && cancelled(T, c);
-  const cls = ['card', `s-${d.suit}`, 't-card', `o-${c.order}`, c.cap ? 'cap' : '', o.mini ? 'mini' : '', o.selected ? 'sel' : '', o.dim ? 'dim' : ''].filter(Boolean).join(' ');
+  const cls = ['card', `s-${d.suit}`, 't-card', `t-o-${c.order}`, c.cap ? 't-cap' : '', dead ? 't-void' : '', o.mini ? 'mini' : '', o.selected ? 'sel' : '', o.dim ? 'dim' : ''].filter(Boolean).join(' ');
   const badges = `${o.badge ? `<span class="badge t-pick">${o.badge}</span>` : ''}${dead && !o.mini ? '<span class="badge pack">No damage</span>' : ''}`;
   const label = `${cardLabel(c)}. ${d.job}.${dead ? ' Deals no damage this turn.' : ''}${o.badge ? ` Chosen ${o.badge}.` : ''}`;
   return `<${tag} class="${cls}" data-id="${c.id}" ${o.act ? `data-act="${o.act}" data-arg="${c.id}" aria-pressed="${!!o.selected}"` : ''} ${o.disabled ? 'disabled' : ''} style="--i:${o.i ?? 0}" aria-label="${esc(label)}">
-    <span class="c-rank">${c.v}<i>${d.sym}</i></span><span class="c-art">${artFor(c)}</span>
-    ${o.mini ? '' : `<span class="c-name">${c.cap ? d.captain : d.one}</span><span class="c-tip">${d.job}</span>`}
+    <span class="t-chief"><span class="c-rank">${c.v}</span><span class="t-em">${orderEmblem(c.order)}</span></span><span class="c-art">${orderArt(c.order, c.v)}</span>
+    ${o.mini ? '' : `<span class="c-name">${c.cap ? 'Captain' : orderRank(c.order, c.v)}</span><span class="c-tip">${d.one} · ${d.job}</span>`}
     <span class="c-badges">${badges}</span></${tag}>`;
 }
 const byOrder = (cs: TCard[]) => [...cs].sort((a, b) => ORDER_KEYS.indexOf(a.order) - ORDER_KEYS.indexOf(b.order) || b.v - a.v);
@@ -57,23 +47,27 @@ const byOrder = (cs: TCard[]) => [...cs].sort((a, b) => ORDER_KEYS.indexOf(a.ord
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const actName = (floor: number) => TOWER_ACTS[actOf(floor)].name;
 
+/** The climb drawn as a tower: one storey per floor, lowest first in the markup, stacked upward by the styles. */
 function routeHTML(t: Tower) {
   const at = t.screen === 'camp' ? t.floor + 1 : t.floor; // floors below `at` are cleared
-  const here = (i: number) => t.screen !== 'camp' && t.screen !== 'summit' && i === t.floor;
+  const done = (i: number) => i < at || t.screen === 'summit';
+  const here = (i: number) => (t.screen === 'climb' || t.screen === 'lost') && i === t.floor;
   const label = t.screen === 'summit' ? 'The tower is climbed' : t.screen === 'camp' ? `Camp above the ${bossOf(t).floor}` : `Floor ${t.floor + 1} of ${TOWER_FLOORS} · ${actName(t.floor)}`;
-  let i = 0;
-  const acts = TOWER_ACTS.map(a => `<li class="t-act"><ol>${a.bosses.map(b => { const k = i++, done = k < at || t.screen === 'summit'; return `<li class="${done ? 'complete' : here(k) ? 'current' : ''}" ${here(k) ? 'aria-current="step"' : ''}><span class="route-number">${k + 1}</span><span class="sr-only"> ${b.floor}${done ? ', cleared' : here(k) ? ', current floor' : ', ahead'}</span></li>`; }).join('')}</ol></li>`).join('');
-  return `<nav class="run-route t-route" aria-label="Climb progress"><span class="label">${label}</span><ol class="t-acts-route">${acts}</ol><span class="t-glory" title="Glory is your score for the climb."><span class="label">Glory</span> <b class="num" id="t-glory">${t.glory}</b></span></nav>`;
+  return `<nav class="t-spire" aria-label="Climb progress"><span class="label">${label}</span>
+    <ol style="--floors:${TOWER_FLOORS}">${TOWER_BOSSES.map((b, i) => `<li class="t-storey ${done(i) ? 'complete' : here(i) ? 'current' : ''} ${t.screen === 'camp' && i === t.floor ? 't-camped' : ''} ${i > 0 && actOf(i) !== actOf(i - 1) ? 't-act-start' : ''}" data-act-no="${actOf(i) + 1}" ${here(i) ? 'aria-current="step"' : ''}><span class="t-win route-number">${i + 1}</span><span class="t-storey-name" aria-hidden="true">${b.floor}</span><span class="sr-only"> ${b.floor}${done(i) ? ', cleared' : here(i) ? ', current floor' : ', ahead'}</span></li>`).join('')}</ol>
+    <span class="t-glory" title="Glory is your score for the climb."><span class="label">Glory</span> <b class="num" id="t-glory">${t.glory}</b></span></nav>`;
 }
+/** Which part of the tower the company is in, 1 to 3. The sky changes with it: dawn, noon, dusk. */
+const stage = (t: Tower) => actOf(t.screen === 'camp' ? t.floor + 1 : t.floor) + 1;
 
 function bossHTML(t: Tower) {
   const b = bossOf(t), it = intent(t), left = bossLeft(t), rule = ruleOf(t), next = upcoming(t);
   const p = t.phase === 'pay' ? null : preview(t, sel);
   const after = p?.ok && !p.kills ? p.hit : Math.max(0, it.dmg - t.guard);
-  const named = it.named ? (hasRule(t, 'borrowed') ? `Only ${ORDERS[it.named].name} ${ORDERS[it.named].sym} deal damage` : `${ORDERS[it.named].name} ${ORDERS[it.named].sym} deal no damage`) : '';
+  const named = it.named ? (hasRule(t, 'borrowed') ? `Only ${ORDERS[it.named].name} deal damage` : `${ORDERS[it.named].name} deal no damage`) : '';
   const turn = b.phase2 && !t.boss.p2 ? `<span class="t-turns muted">Changes at ${Math.ceil(b.hp * b.phase2.at)} health.</span>` : '';
   return `<section class="t-boss ${t.boss.p2 ? 'p2' : ''}" data-boss="${b.key}">
-    <div class="boss-art" id="t-boss-art">${portrait(t)}</div>
+    <div class="boss-art t-niche" id="t-boss-art">${towerBossArt(b.key)}</div>
     <div class="t-boss-body">
       <div class="label">Floor ${t.floor + 1} · ${b.floor}</div>
       <h1 class="illum">${bossName(t)}</h1>
@@ -82,32 +76,33 @@ function bossHTML(t: Tower) {
       <p class="t-rule"><b>${rule.name}.</b> ${rule.text} ${turn}</p>
     </div>
     <div class="t-intent" aria-live="polite">
+      <span class="t-intent-ico" aria-hidden="true">${TOWER_ICON.strike}</span>
       <span class="label">${t.phase === 'pay' ? 'It strikes for' : 'It will strike for'}</span>
       <b class="num">${t.phase === 'pay' ? t.owed : it.dmg}</b>
       ${t.phase !== 'pay' && (t.guard || (p?.ok && p.guard && !p.kills)) ? `<span class="t-after">${after} after your guard</span>` : ''}
-      ${named ? `<span class="t-decree">${named}</span>` : ''}
+      ${named ? `<span class="t-decree t-o-${it.named}"><span class="t-em" aria-hidden="true">${orderEmblem(it.named!)}</span>${named}</span>` : ''}
       ${next.length ? `<span class="muted">Then ${next.join(', ')}</span>` : '<span class="muted">It counts your hand</span>'}
     </div>
   </section>`;
 }
 
 function pilesHTML(t: Tower) {
-  const pile = (act: string | null, arg: string, name: string, n: number, sub: string) =>
-    `<div>${act && n ? `<button class="link t-pile" data-act="${act}" data-arg="${arg}">${name}</button>` : `<span class="label">${name}</span>`}<b class="num">${n}</b><small class="muted">${sub}</small></div>`;
-  const coffer = hasRule(t, 'tithe') || t.coffer.length;
+  const pile = (ico: string, act: string | null, arg: string, name: string, n: number, sub: string, cls = '') =>
+    `<div class="t-pile-cell ${cls}"><span class="t-pile-ico" aria-hidden="true">${ico}</span><span class="t-pile-txt">${act && n ? `<button class="link t-pile" data-act="${act}" data-arg="${arg}">${name}</button>` : `<span class="label">${name}</span>`}<small class="muted">${sub}</small></span><b class="num">${n}</b></div>`;
+  const coffer = hasRule(t, 'tithe') || t.coffer.length > 0;
   return `<section class="t-piles ${coffer ? 'six' : ''}" aria-label="Piles">
-    ${pile(null, '', 'Deck', t.deck.length, `draw ${drawCount(t)} a turn`)}
-    ${pile('tpile', 'resting', 'Resting', t.resting.length, 'return when the boss falls')}
-    ${pile('tpile', 'fallen', 'Fallen', t.fallen.length, 'Clerics and rests bring them back')}
-    ${coffer ? pile('tpile', 'coffer', 'Coffer', t.coffer.length, 'held until the boss falls') : ''}
-    ${pile(null, '', 'Guard', t.guard, 'against this hit')}
-    ${pile(null, '', 'Warriors sent', t.warriors, `+${warriorBonus(t) * t.warriors} to the next Warrior play`)}
+    ${pile(towerBackArt(), null, '', 'Deck', t.deck.length, `draw ${drawCount(t)} a turn`, 'is-deck')}
+    ${pile(TOWER_ICON.resting, 'tpile', 'resting', 'Resting', t.resting.length, 'return when the boss falls')}
+    ${pile(TOWER_ICON.fallen, 'tpile', 'fallen', 'Fallen', t.fallen.length, 'Clerics and rests bring them back')}
+    ${coffer ? pile(TOWER_ICON.fallen, 'tpile', 'coffer', 'Coffer', t.coffer.length, 'held until the boss falls', 'is-coffer') : ''}
+    ${pile(TOWER_ICON.guard, null, '', 'Guard', t.guard, 'against this hit', t.guard ? 't-o-P is-on' : 't-o-P')}
+    ${pile(orderEmblem('W'), null, '', 'Warriors sent', t.warriors, `+${warriorBonus(t) * t.warriors} to the next Warrior play`, t.warriors ? 't-o-W is-on' : 't-o-W')}
   </section>`;
 }
 
 function honoursHTML(t: Tower) {
   if (!t.boons.length) return '';
-  return `<ul class="t-honours" aria-label="Honours">${t.boons.map(k => `<li class="t-honour ${BOONS[k].order ? `o-${BOONS[k].order}` : ''}" data-honour="${k}" tabindex="0" title="${esc(BOONS[k].desc)}"><b>${BOONS[k].name}</b><span class="sr-only">. ${esc(BOONS[k].desc)}</span></li>`).join('')}</ul>`;
+  return `<ul class="t-honours" aria-label="Honours">${t.boons.map(k => `<li class="t-honour ${BOONS[k].order ? `t-o-${BOONS[k].order}` : ''}" data-honour="${k}" tabindex="0" title="${esc(BOONS[k].desc)}"><b>${BOONS[k].name}</b><span class="sr-only">. ${esc(BOONS[k].desc)}</span></li>`).join('')}</ul>`;
 }
 
 function previewLine(t: Tower): string {
@@ -137,15 +132,15 @@ function barHTML(t: Tower) {
     ${sel.length ? btn({ act: 'tclear', title: 'Clear' }) : ''}</div></section>`;
 }
 
-const ordersHTML = () => `<dl class="t-orders">${ORDER_KEYS.map(o => `<div class="o-${o}"><dt>${ORDERS[o].sym} ${ORDERS[o].name} · ${ORDERS[o].job}</dt><dd>${ORDERS[o].desc}</dd></div>`).join('')}</dl>`;
+const ordersHTML = () => `<dl class="t-orders">${ORDER_KEYS.map(o => `<div class="t-o-${o}"><span class="t-em" aria-hidden="true">${orderEmblem(o)}</span><dt>${ORDERS[o].name} · ${ORDERS[o].job}</dt><dd>${ORDERS[o].desc}</dd></div>`).join('')}</dl>`;
 
 function climbHTML(t: Tower) {
   const prompt = t.phase === 'pay' ? 'Choose who falls.' : t.phase === 'extra' ? 'One more play.' : `Turn ${t.boss.turns + 1}`;
   const hand = t.hand.map((c, i) => cardHTML(c, { act: 'tsel', selected: sel.includes(c.id), i })).join('');
-  return `<div class="tower" data-act-no="${actOf(t.floor) + 1}">${routeHTML(t)}${bossHTML(t)}${pilesHTML(t)}
+  return `<div class="tower" data-stage="${stage(t)}">${routeHTML(t)}<div class="t-wall">${bossHTML(t)}${pilesHTML(t)}
     <section class="room t-hand"><div class="roomhead"><div><h2>Your company</h2><span class="muted">${prompt} · ${t.hand.length} of ${handSize(t)} in hand</span></div>${honoursHTML(t)}</div>
       <div class="cards" style="--n:${Math.max(handSize(t), t.hand.length)}">${hand || '<p class="muted">Your hand is empty.</p>'}</div></section>
-    ${barHTML(t)}
+    ${barHTML(t)}</div>
     <section class="ledger">
       <div><h3>The four orders</h3>${ordersHTML()}
         <p class="muted">Every card deals its value. A banner is several cards of one order. A full party is one from each order. Damage you do not block is paid with cards from your hand.</p></div>
@@ -184,7 +179,7 @@ function dialogHTML(t: Tower) {
 
 /* ---------------- camp ---------------- */
 function offerHTML(t: Tower, gi: number, oi: number, o: CampOption, picked: number | null) {
-  const cls = `t-offer ${picked === oi ? 'taken' : ''} ${o.kind === 'boon' ? `honour ${BOONS[o.boon].order ? `o-${BOONS[o.boon].order}` : ''}` : o.kind === 'recruit' ? `recruit o-${o.order}` : 'tend'}`;
+  const cls = `t-offer ${picked === oi ? 'taken' : ''} ${o.kind === 'boon' ? `honour ${BOONS[o.boon].order ? `t-o-${BOONS[o.boon].order}` : ''}` : o.kind === 'recruit' ? `recruit t-o-${o.order}` : 'tend'}`;
   const [title, sub] = o.kind === 'boon' ? [BOONS[o.boon].name, BOONS[o.boon].desc]
     : o.kind === 'tend' ? ['Tend the wounded', o.n ? `Your strongest fallen, ${plural(o.n, 'card')}, rejoin the deck.` : 'No one has fallen.']
     : [`Recruit a ${ORDERS[o.order].captain}`, `A card worth 12 joins your deck. ${CAPTAIN_JOB[o.order]}`];
@@ -197,17 +192,17 @@ const CAPTAIN_JOB: Record<string, string> = {
 function campHTML(t: Tower) {
   const c = t.camp!, next = TOWER_BOSSES[t.floor + 1], newAct = actOf(t.floor + 1) !== actOf(t.floor);
   const rule = { name: next.ruleName ?? RULES[next.rule].name, text: RULES[next.rule].text };
-  return `<div class="tower t-camp" data-act-no="${actOf(t.floor) + 1}">${routeHTML(t)}
+  return `<div class="tower t-camp" data-stage="${stage(t)}">${routeHTML(t)}<div class="t-wall">
     <header class="t-camp-head"><p class="tagline">${bossOf(t).name} has fallen</p><h1 class="illum">Camp above the ${bossOf(t).floor}</h1>
       <p class="muted">${plural(t.deck.length + t.hand.length, 'card')} in your company, <button class="link t-pile" data-act="tpile" data-arg="fallen" ${t.fallen.length ? '' : 'disabled'}>${t.fallen.length} fallen</button>. Glory ${t.glory}.</p></header>
     ${c.groups.map((g, gi) => `<section class="t-camp-group" aria-label="${esc(g.title)}"><h2>${g.title}</h2><p class="muted">${g.note}</p>
-      <div class="t-offers">${g.options.map((o, oi) => offerHTML(t, gi, oi, o, g.picked)).join('')}</div></section>`).join('')}
+      <div class="t-offers" style="--n:${g.options.length}">${g.options.map((o, oi) => offerHTML(t, gi, oi, o, g.picked)).join('')}</div></section>`).join('')}
     ${honoursHTML(t) ? `<section class="t-camp-group"><h2>Honours you carry</h2>${honoursHTML(t)}</section>` : ''}
     <section class="detail t-bar t-next" aria-live="polite">
       <p class="t-line">${newAct ? `<b>${TOWER_ACTS[actOf(t.floor + 1)].name}.</b> ` : ''}Next, the ${next.floor}: <b>${next.name}</b>, ${next.hp} health. ${rule.name}: ${rule.text}${next.phase2 ? ' It changes at half health.' : ''}</p>
       <div class="t-acts">${btn({ act: 'tleave', cls: 'primary', glyph: 'stairs', title: 'Climb on', sub: campDone(t) ? `Floor ${t.floor + 2} of ${TOWER_FLOORS}` : 'Make your choices first', disabled: !campDone(t) })}
       ${btn({ act: 'tquit', kind: 'door', title: 'Main menu', sub: 'The climb is saved' })}</div></section>
-  </div>${dialogHTML(t)}`;
+  </div></div>${dialogHTML(t)}`;
 }
 
 function endHTML(t: Tower) {
@@ -220,7 +215,7 @@ function endHTML(t: Tower) {
     ['Cards fallen', String(t.lostCards)],
     ['Honours', t.boons.length ? t.boons.map(k => BOONS[k].name).join(', ') : 'None'],
   ];
-  return `<div class="screen end tower-end ${win ? 'charter' : 'obituary'}">${routeHTML(t)}
+  return `<div class="screen end t-end ${win ? 'charter' : 'obituary'}" data-stage="${win ? 3 : stage(t)}">${routeHTML(t)}
     <article class="notice-sheet">
       <span class="sheet-stamp" aria-hidden="true">${win ? 'Summit' : 'Routed'}</span>
       <p class="tagline">${win ? 'Charter of the tower' : 'Notice of a company lost'}</p>
