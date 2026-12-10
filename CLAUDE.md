@@ -32,6 +32,7 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 | `src/art.ts` / `src/art.css` | Woodcut SVG art for monsters, weapons, potions, bosses and relic icons. Colors come from CSS classes only (`.ink .paper .acc`…). |
 | `src/style.css` | The paper-map look. Tokens on `:root`; see DESIGN.md. |
 | `src/illuminated.css` | Loaded after style.css: button forms by `data-kind`, depth ageing, illuminated initials, relic tiers, marks, curio case, hints, end sheets, codex. |
+| `src/onescreen.css` | Loaded last: desktop layouts (1040px wide and up, 540px tall and up) that fit play, shop, starter and title in the window. Play is a table beside a margin; cards size to the room's height. Phones keep the stacked page. |
 | `src/glyphs.ts` / `src/sound.ts` | Inline SVG button glyphs; WebAudio cues (off by default, no audio files). |
 | `gallery.html` | Dev-only art gallery (`/gallery.html?grid=200&zones` outlines card-corner safe zones). Not in the production build. |
 | `prototype/underdeck-v0.html` | The original single-file prototype, kept for history. |
