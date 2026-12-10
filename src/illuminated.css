@@ -89,6 +89,8 @@ h1:focus, h2:focus { outline: none; }
 .btn[data-kind="tag"].primary:hover:not(:disabled) { background: #8d5e10; }
 .btn[data-kind="tag"]:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
 .btn[data-kind="tag"]:disabled { border-style: dashed; box-shadow: none; }
+/* A disabled tag still says why ("Need 3 more gold"), so it stays readable. */
+.btn[data-kind="tag"]:disabled { opacity: .72; }
 .btn[data-kind="tag"] .btn-g { width: 20px; height: 20px; }
 .btn[data-kind="tag"] .btn-t { align-items: flex-start; text-align: left; }
 .coin {
@@ -290,9 +292,9 @@ h1:focus, h2:focus { outline: none; }
     95% 99%, 86% 100%, 75% 98.7%, 63% 100%, 51% 98.9%, 39% 100%, 27% 98.6%, 15% 100%, 6% 98.8%, 0 100%,
     1.1% 90%, 0 78%, 1.2% 64%, 0 51%, .9% 37%, 0 24%, 1.1% 12%);
 }
-.parch::after { /* two pinholes where it hung */
-  content: ''; position: absolute; left: 50%; top: 7px; width: 5px; height: 5px; border-radius: 50%; translate: -50% 0;
-  background: var(--page); box-shadow: inset 1px 1px 0 rgba(36, 33, 28, .5); z-index: -1;
+.parch::after { /* the pinhole where it hung */
+  content: ''; position: absolute; left: 50%; top: 7px; width: 6px; height: 6px; border-radius: 50%; translate: -50% 0;
+  background: rgba(36, 33, 28, .62); box-shadow: 0 0 0 1.5px rgba(121, 80, 12, .3); z-index: -1;
 }
 .shopgrid .parch:nth-child(3n + 1) { rotate: -.6deg; }
 .shopgrid .parch:nth-child(3n + 2) { rotate: .4deg; }
@@ -374,6 +376,7 @@ h1:focus, h2:focus { outline: none; }
 .gf-bounty::before { content: ''; position: absolute; left: 50%; top: 5px; width: 11px; height: 11px; translate: -50% 0; border-radius: 50%; background: var(--rubric); border: 1.5px solid var(--ink); }
 .gf-bounty h3 { color: var(--rubric); margin-top: 8px; }
 .gf-bounty .good-art { top: 20px; }
+.gf-bounty p { padding-right: 46px; } /* the skull hangs lower than the other emblems */
 
 @media (max-width: 700px) {
   .shopgrid .parch, .starter-grid .parch, .gf-bounty { rotate: none; }

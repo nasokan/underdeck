@@ -405,9 +405,9 @@ function shopHTML() {
     const family = ['gild', 'hone', 'hallow', 'purge'].includes(gd.k) ? 'scroll' : ['armory', 'apoth'].includes(gd.k) ? 'crate' : gd.k;
     const emblem = gd.k === 'sigil' && gd.suit ? `<span class="good-art suit-${gd.suit}">${GOOD_ART.sigil}<i>${SYM[gd.suit]}</i></span>` : `<span class="good-art">${GOOD_ART[gd.k]}</span>`;
     return `<div class="offer good gf-${family} g-${gd.k} ${gd.sold ? 'sold' : ''}">${emblem}<h3>${gd.name}</h3><p>${gd.desc}</p>
-      ${btn({ act: 'buyg', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: gd.sold ? 'Sold' : hpFull ? 'Health is full' : 'Buy', price: gd.sold ? undefined : gd.cost })}</div>`;
+      ${btn({ act: 'buyg', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: gd.sold ? 'Sold' : hpFull ? 'Health is full' : g.gold < gd.cost ? `Need ${gd.cost - g.gold} more gold` : 'Buy', price: gd.sold ? undefined : gd.cost })}</div>`;
   }).join('')}</div>
-  <div class="section-h"><h2>Your relics</h2><button class="link" data-act="deck">View deck</button></div>
+  <div class="section-h"><h2>Your relics</h2><span><button class="link" data-act="deck">View deck</button> <button class="link" data-act="codex">Codex</button></span></div>
   ${relicList(true)}
   <div class="next">
     <div><div class="label">Next floor</div><h3>Depth ${nx.d} ${FLOORS[nx.fi]} · ${floorTarget(nx.d, nx.fi)} Glory</h3>
