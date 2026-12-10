@@ -1,0 +1,394 @@
+/* Overdeck, the tower mode. Loaded after illuminated.css. See docs/OVERDECK-ART.md.
+   Underdeck is ink on a parchment map, read downward. Overdeck is limewashed stone against open sky, read upward:
+   slate ink, four heraldic tinctures (one per order), cards hung as banners, the climb drawn as a tower.
+   Everything here is scoped to the tower screens, so the dungeon's look never changes. */
+
+/* ---------- tokens ---------- */
+html:has(#app[data-screen^="tower"]), #app[data-screen^="tower"] {
+  --page: #dde6ea; --card: #f6f4ec; --card-edge: #cfd3cf;
+  --ink: #1b2430; --ink-soft: #4a5766; --ink-faint: rgba(27, 36, 48, .16);
+  --grid: #2a5f92; --grid-faint: rgba(42, 95, 146, .12);
+  --rubric: #a8322a; --ochre: #8f6710;
+  --t-stone: #e6e3d9; --t-stone-dark: #c9c8bf; --t-or: #c2901c;
+  --t-sky-hi: #f0cfc6; --t-sky-mid: #f5e2d3; --t-sky-lo: #f3ecdf; --t-cloud: rgba(120, 70, 60, .22);
+  --t-ashlar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' fill='none' stroke='%231b2430' stroke-opacity='.13' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0 .6H120M0 32.6H120M30 .6V32M92 .6V32M0 32.6V64M61 32.6V64'/%3E%3Cpath d='M36 8h9M70 22h12M8 44h10M74 52h14M98 12h6' stroke-opacity='.08'/%3E%3C/svg%3E");
+  --t-clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='300' fill='none' stroke='%231b2430' stroke-opacity='.2' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M40 60q14-16 30-4q10-14 26-2q16-6 22 8H40M70 74h70M96 84h30M300 150q12-14 26-3q12-12 24 1q14-4 18 8h-68M318 166h60M430 40h50M444 50h24M180 230h64M196 240h30'/%3E%3C/svg%3E");
+}
+/* The sky follows the climb: dawn rose low down, noon blue in the middle, gold dusk under the first stars at the top. */
+html:has(#app [data-stage="2"]) { --t-sky-hi: #b9d3e6; --t-sky-mid: #d3e3ee; --t-sky-lo: #e9f0f1; --t-cloud: rgba(40, 80, 120, .2); }
+html:has(#app [data-stage="3"]) { --t-sky-hi: #2c3554; --t-sky-mid: #8d6f86; --t-sky-lo: #ecc17c; --t-cloud: rgba(255, 240, 210, .3); }
+html:has(#app[data-screen^="tower"]) body {
+  background-color: var(--t-sky-lo);
+  /* Printed in flat bands, like a woodcut sky. No smooth gradient. */
+  background-image: var(--t-clouds),
+    linear-gradient(var(--t-sky-hi) 0 22%, color-mix(in srgb, var(--t-sky-hi) 55%, var(--t-sky-mid)) 22% 38%, var(--t-sky-mid) 38% 58%, color-mix(in srgb, var(--t-sky-mid) 50%, var(--t-sky-lo)) 58% 76%, var(--t-sky-lo) 76%);
+  background-size: 520px 300px, 100% 100%; background-attachment: fixed;
+}
+html:has(#app [data-stage="3"]) body {
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 9%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 31% 15%, #fff 99%, transparent), radial-gradient(1.6px 1.6px at 58% 6%, #fff 99%, transparent),
+    radial-gradient(1.2px 1.2px at 77% 13%, #fff 99%, transparent), radial-gradient(1.4px 1.4px at 91% 5%, #fff 99%, transparent), radial-gradient(1.1px 1.1px at 44% 19%, #fff 99%, transparent),
+    linear-gradient(var(--t-sky-hi) 0 22%, color-mix(in srgb, var(--t-sky-hi) 55%, var(--t-sky-mid)) 22% 38%, var(--t-sky-mid) 38% 58%, color-mix(in srgb, var(--t-sky-mid) 50%, var(--t-sky-lo)) 58% 76%, var(--t-sky-lo) 76%);
+  background-size: auto; background-attachment: fixed;
+}
+html:has(#app[data-screen^="tower"]) body::before { display: none; }
+#app[data-screen="tower"], #app[data-screen="tower-camp"], #app[data-screen="tower-banner"] { max-width: 1140px; }
+
+/* ---------- tinctures: one per order. The art's accent prints in the order's color. ---------- */
+.t-o-W { --tinct: #a8322a; --blood: #a8322a; }
+.t-o-P { --tinct: #2a5f92; --blood: #2a5f92; }
+.t-o-C { --tinct: #a87a14; --blood: #c2901c; }
+.t-o-B { --tinct: #6d3f86; --blood: #6d3f86; }
+.t-back-art .t-lozenge { fill: var(--art-ink); opacity: .13; }
+.t-em { display: inline-grid; place-items: center; flex: 0 0 auto; }
+.t-em svg { width: 100%; height: 100%; }
+
+/* ---------- layout: the spire on the left, the wall you fight on beside it ---------- */
+.tower { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 0 20px; align-items: start; }
+.t-wall {
+  min-width: 0; display: flex; flex-direction: column;
+  background-color: var(--t-stone); background-image: var(--t-ashlar); border: 2px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--t-stone), 0 0 0 5.5px var(--ink), 8px 9px 0 4px rgba(27, 36, 48, .22);
+  padding: 14px 18px 14px; margin: 6px;
+}
+.tower > .ledger {
+  grid-column: 2; margin: 22px 6px 0; padding: 14px 18px; border: 2px solid var(--ink); background: var(--card);
+  box-shadow: 4px 5px 0 rgba(27, 36, 48, .22);
+}
+
+/* ---------- the spire: one storey per floor, climbed from the bottom ---------- */
+.t-spire { position: sticky; top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px; }
+.t-spire .label { order: 2; text-align: center; font-size: 13px; line-height: 1.25; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); padding: 3px 8px; }
+.t-spire ol { list-style: none; margin: 0; padding: 0; width: 112px; display: flex; flex-direction: column-reverse; filter: drop-shadow(5px 5px 0 rgba(27, 36, 48, .22)); }
+.t-spire ol::after { /* the roof and its banner */
+  content: ''; height: 70px; margin: 0 -8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 70'%3E%3Cpath d='M64 26V3' stroke='%231b2430' stroke-width='2.4'/%3E%3Cpath d='M65 3h26l-6 6 6 6H65z' fill='%23a8322a' stroke='%231b2430' stroke-width='1.2'/%3E%3Cpath d='M30 56 64 22l34 34z' fill='%231b2430'/%3E%3Cpath d='M46 50 64 31M58 52l8-12M72 52l4-6' stroke='%23f6f4ec' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3Cpath d='M2 70V54h14v7h12v-7h14v7h12v-7h20v7h12v-7h14v7h12v-7h14v16z' fill='%23e6e3d9' stroke='%231b2430' stroke-width='2'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+.t-spire ol::before { content: ''; height: 9px; margin: 0 -10px; background: var(--ink); }
+.t-storey {
+  position: relative; height: clamp(30px, calc((100vh - 240px) / var(--floors)), 78px); display: flex; align-items: center; gap: 7px; padding: 0 7px;
+  background-color: var(--t-stone); background-image: var(--t-ashlar); background-size: 60px 32px;
+  border-inline: 2px solid var(--ink); border-top: 2px solid var(--ink); color: var(--ink-soft);
+}
+.t-win {
+  flex: 0 0 auto; width: 26px; height: 32px; max-height: 84%; display: grid; place-items: end center; padding-bottom: 2px;
+  border: 2px solid var(--ink); border-radius: 13px 13px 0 0; background: var(--ink); color: var(--card);
+  font-family: var(--f-num); font-size: 15px; line-height: 1;
+}
+.t-storey-name { font-size: 12px; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; }
+.t-storey.complete .t-win { background: var(--t-or); color: var(--ink); }
+.t-storey.complete .t-storey-name { text-decoration: line-through; text-decoration-color: var(--ink-soft); }
+.t-storey.current { background-color: var(--card); color: var(--ink); }
+.t-storey.current .t-storey-name { font-weight: 700; }
+.t-storey.current .t-win { background: var(--rubric); color: var(--card); outline: 2px solid var(--t-or); outline-offset: 1px; }
+.t-storey.current::after { /* your banner hangs from the floor you are on */
+  content: ''; position: absolute; left: 100%; top: 18%; width: 20px; height: 15px; background: var(--rubric); border: 1.5px solid var(--ink); border-left-width: 2.5px;
+  clip-path: polygon(0 0, 100% 0, 76% 50%, 100% 100%, 0 100%);
+}
+
+/* ---------- the boss: a portrait in a niche, health, and the blow it is about to land ---------- */
+.t-boss { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.t-boss .t-niche {
+  width: clamp(100px, 15vw, 150px); aspect-ratio: 5 / 6; padding: 10px 8px 4px; outline: 0;
+  border: 3px solid var(--ink); border-radius: 50% 50% 0 0 / 40% 40% 0 0; background: var(--card);
+  box-shadow: 0 0 0 4px var(--t-stone-dark), 0 0 0 5.5px var(--ink); margin: 6px;
+}
+.t-boss-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.t-boss-body h1 { font-size: clamp(28px, 4.4vw, 42px); color: var(--ink); }
+.t-hp .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.t-hp b { font-family: var(--f-num); font-weight: 400; font-size: 30px; color: var(--rubric); line-height: 1; }
+.t-hp .ruler { height: 18px; background: var(--card); }
+.t-hp .ruler::after { display: none; }
+.t-hp .ruler i { /* a course of red brick that is knocked away */
+  background: repeating-linear-gradient(90deg, transparent 0 16px, rgba(246, 244, 236, .55) 16px 17.5px), linear-gradient(var(--rubric) 0 46%, rgba(246, 244, 236, .55) 46% 54%, var(--rubric) 54%);
+  background-color: var(--rubric); border-right: 2px solid var(--ink);
+}
+.t-rule { font-size: 15px; }
+.t-intent { /* a shield: the hit you have to answer */
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; width: 156px;
+  border: 2.5px solid var(--ink); border-radius: 4px 4px 50% 50% / 4px 4px 34% 34%; background: var(--card);
+  box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--rubric), 4px 5px 0 rgba(27, 36, 48, .25);
+  padding: 10px 14px 30px;
+}
+.t-intent-ico { width: 22px; height: 22px; --blood: var(--rubric); }
+.t-intent > b { font-family: var(--f-num); font-weight: 400; font-size: 46px; line-height: .95; color: var(--rubric); }
+.t-after { font-weight: 700; color: var(--grid); font-size: 13px; line-height: 1.15; }
+.t-decree { font-weight: 700; font-size: 13px; line-height: 1.15; color: var(--tinct); display: flex; align-items: center; gap: 4px; text-align: left; }
+.t-decree .t-em { width: 18px; height: 18px; }
+
+/* ---------- piles ---------- */
+.t-piles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+.t-pile-cell {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0;
+  background: var(--card); border: 1.5px solid var(--ink); padding: 4px 8px; box-shadow: 2px 2px 0 rgba(27, 36, 48, .2);
+}
+.t-pile-ico { width: 26px; height: 26px; display: grid; place-items: center; }
+.t-pile-ico svg { width: 100%; height: 100%; }
+.is-deck .t-pile-ico { width: 22px; height: 30px; border: 1.5px solid var(--ink); background: var(--card); box-shadow: 2px 2px 0 var(--ink); overflow: hidden; }
+.t-pile-txt { display: flex; flex-direction: column; min-width: 0; }
+.t-pile-txt .label, .t-pile-txt .t-pile { font-size: 13px; line-height: 1.15; color: var(--ink); font-weight: 700; }
+.t-piles .t-pile { min-height: 0; padding: 0; text-align: left; align-self: flex-start; color: var(--grid); }
+.t-piles small { font-size: 11.5px; line-height: 1.15; }
+.t-piles b { font-family: var(--f-num); font-weight: 400; font-size: 26px; line-height: 1; }
+.t-pile-cell.is-on { border-color: var(--tinct); box-shadow: 2px 2px 0 var(--tinct); }
+.t-pile-cell.is-on b { color: var(--tinct); }
+
+/* ---------- order cards: banners hung on a rod ---------- */
+.t-card {
+  overflow: visible; border-radius: 0; border: 1.5px solid var(--ink); background-color: var(--card); background-image: none;
+  box-shadow: 3px 4px 0 rgba(27, 36, 48, .28); aspect-ratio: 5 / 7;
+}
+.t-card::before { /* the rod */
+  content: ''; position: absolute; left: -5cqw; right: -5cqw; top: -6cqw; height: 5.5cqw; background: var(--ink); border-radius: 3cqw; z-index: 2;
+  box-shadow: inset 0 1cqw 0 rgba(246, 244, 236, .25);
+}
+.t-card::after { /* the dagged hem, in the order's color */
+  content: ''; position: absolute; inset: auto; left: -1.5px; right: -1.5px; top: 100%; height: 9cqw; border: 0; border-radius: 0; background: var(--tinct);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 87.5% 30%, 75% 100%, 62.5% 30%, 50% 100%, 37.5% 30%, 25% 100%, 12.5% 30%, 0 100%);
+}
+.t-chief {
+  position: absolute; inset: 0 0 auto 0; height: 23cqw; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 6cqw 0 7cqw;
+  background: var(--tinct); border-bottom: 1.5px solid var(--ink); color: var(--card);
+}
+.t-chief::after { content: ''; position: absolute; inset: auto 0 1.6cqw 0; border-top: 1px solid rgba(246, 244, 236, .55); }
+.t-card .c-rank { position: static; color: var(--card); font-family: var(--f-num); font-size: 21cqw; line-height: 1; display: block; text-shadow: 0 1.2cqw 0 rgba(27, 36, 48, .35); }
+.t-card.s-S .c-rank, .t-card.s-C .c-rank, .t-card.s-D .c-rank, .t-card.s-H .c-rank { color: var(--card); }
+.t-chief .t-em { width: 16cqw; height: 16cqw; padding: 2cqw; background: var(--card); border: 1px solid var(--ink); border-radius: 50%; }
+.t-card .c-art { inset: 18.5% 5% 29.5% 5%; }
+.t-card .c-name { bottom: 13.5cqw; font-size: max(11px, 12.5cqw); }
+.t-card .c-tip { bottom: 4cqw; color: var(--tinct); font-size: max(9.5px, 9cqw); }
+.t-card .c-badges { top: 26cqw; right: 3cqw; }
+.badge.t-pick { color: var(--ink); font-size: 13px; background: var(--t-or); }
+.t-card.t-void .t-chief { background-image: repeating-linear-gradient(-45deg, rgba(27, 36, 48, .5) 0 2px, transparent 2px 6px); }
+.t-card.t-void .c-art { opacity: .5; }
+.t-card.sel { transform: translateY(-12px) !important; box-shadow: 0 0 0 3px var(--t-or), 0 0 0 4.5px var(--ink), 5px 12px 0 rgba(27, 36, 48, .28); }
+@media (hover: hover) { .t-hand button.t-card:hover:not(.sel) { transform: translateY(-5px); box-shadow: 4px 8px 0 rgba(27, 36, 48, .28); } }
+.t-card.mini { box-shadow: 2px 2px 0 rgba(27, 36, 48, .28); margin: 5px 3px 8px; }
+.t-card.mini .c-art { inset: 28% 3% 3% 3%; }
+.t-card.mini .c-badges { top: auto; bottom: 3cqw; right: 3cqw; }
+.modal .grid .t-card.sel { transform: none !important; }
+.modal .grid button.t-card:disabled { opacity: .4; }
+.t-hand .card .a-body { animation: breathe 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.5s); }
+.t-hand .card .a-limb { animation: sway 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.4s); }
+
+/* ---------- the hand ---------- */
+.t-hand .roomhead { margin-bottom: 4px; }
+.t-hand .cards { max-width: none; gap: clamp(8px, 1.4vw, 16px); padding: 12px 6px 16px; }
+
+/* ---------- action bar ---------- */
+.t-bar { border: 2px solid var(--ink); background: var(--card); box-shadow: 3px 4px 0 rgba(27, 36, 48, .22); }
+.t-bar.has-sel { border-color: var(--ink); box-shadow: inset 0 3px 0 var(--t-or), 3px 4px 0 rgba(27, 36, 48, .22); }
+.t-line { min-height: 1.42em; }
+.t-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.t-acts .btn { flex: 1 1 170px; }
+.tower .btn[data-kind="plate"], .t-end .btn[data-kind="plate"], .tower .btn[data-kind="plate"]:hover:not(:disabled) { --plate: var(--ink); filter: drop-shadow(3px 3px 0 rgba(27, 36, 48, .3)); }
+.tower .btn[data-kind="plate"]::after { border-color: var(--t-or); opacity: .8; }
+.tower .btn[data-kind="plate"] small, .t-end .btn[data-kind="plate"] small { color: #c9d0d6; }
+.tower .btn[data-kind="plate"]:hover:not(:disabled) { --plate: #2b3848; }
+.tower .btn:hover:not(:disabled):not([data-kind="plate"]) { background: #fff; }
+
+/* ---------- the orders, explained ---------- */
+.t-orders { margin: 0 0 10px; display: flex; flex-direction: column; gap: 8px; }
+.t-orders > div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 8px; align-items: start; border-left: 4px solid var(--tinct); padding-left: 8px; }
+.t-orders .t-em { width: 26px; height: 26px; grid-row: span 2; }
+.t-orders dt { font-weight: 700; color: var(--tinct); }
+.t-orders dd { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- dialogs and end sheets ---------- */
+#app[data-screen^="tower"] .modal { background: rgba(27, 36, 48, .6); }
+#app[data-screen^="tower"] .modal .box { background-image: none; border-top: 8px solid var(--ink); box-shadow: 6px 7px 0 rgba(27, 36, 48, .5); }
+#app[data-screen^="tower"] .modal .grid { gap: 6px 8px; padding-top: 4px; }
+.t-end .t-spire { position: static; }
+.t-end .t-spire ol { flex-direction: row; width: 100%; max-width: 360px; filter: none; }
+.t-end .t-spire ol::before, .t-end .t-spire ol::after { display: none; }
+.t-end .t-storey { flex: 1; height: 40px; justify-content: center; border-bottom: 2px solid var(--ink); border-inline-width: 1px; }
+.t-end .t-storey:first-child { border-left-width: 2px; }
+.t-end .t-storey:last-child { border-right-width: 2px; }
+.t-end .t-storey-name, .t-end .t-storey.current::after { display: none; }
+.t-end .notice-sheet { background-image: none; }
+
+/* ---------- phones: the spire lies down as a strip, the hand takes two rows ---------- */
+@media (max-width: 860px) {
+  .tower { grid-template-columns: minmax(0, 1fr); }
+  .tower > .ledger { grid-column: 1; margin-inline: 0; }
+  .t-wall { margin: 6px; padding: 10px 10px 12px; }
+  .t-spire { position: static; flex-direction: row; align-items: center; gap: 10px; padding: 0 6px 4px; }
+  .t-spire .label { order: 0; flex: 1 1 auto; text-align: left; }
+  .t-spire ol { flex-direction: row; width: auto; flex: 0 1 300px; filter: none; }
+  .t-spire ol::before, .t-spire ol::after { display: none; }
+  .t-storey { flex: 1; height: 34px; justify-content: center; padding: 0 2px; border-bottom: 2px solid var(--ink); border-inline-width: 1px; }
+  .t-storey:first-child { border-left-width: 2px; }
+  .t-storey:last-child { border-right-width: 2px; }
+  .t-storey-name, .t-storey.current::after { display: none; }
+  .t-win { width: 20px; height: 24px; font-size: 13px; border-width: 1.5px; }
+}
+@media (max-width: 700px) {
+  .t-boss { grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; }
+  .t-boss .t-niche { width: 84px; padding: 6px 5px 2px; margin: 5px; }
+  .t-intent {
+    grid-column: 1 / -1; width: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 10px;
+    border-radius: 3px; padding: 8px 12px; box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 4px var(--rubric);
+  }
+  .t-intent-ico { align-self: center; }
+  .t-intent > b { font-size: 34px; }
+  .t-piles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .t-pile-cell { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1px; padding: 4px 2px; }
+  .t-pile-ico { display: none; }
+  .t-pile-txt { align-items: center; }
+  .t-pile-txt .label, .t-pile-txt .t-pile { font-size: 12px; align-self: center; text-align: center; }
+  .t-piles small { display: none; }
+  .t-piles b { font-size: 22px; }
+  /* Seven cards do not fit one phone row: two rows of four. */
+  .t-hand .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 10px; padding: 10px 6px 14px; }
+  .t-hand .t-card { aspect-ratio: 5 / 7.3; }
+  .t-card .c-name { font-size: max(10.5px, 12.5cqw); padding: 0 2cqw; }
+  .t-acts .btn { flex: 1 1 130px; }
+  .t-bar { box-shadow: none; }
+}
+
+/* Desktop: keep the boss, the hand and the action bar on one screen, including short laptop windows. */
+@media (min-width: 701px) {
+  .t-hand .cards { max-width: 900px; margin: 0 auto; }
+  .t-hand .roomhead h2 { font-size: 24px; }
+  .t-bar { margin-top: 6px; }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+  .t-wall { padding-block: 10px; }
+  .t-boss { padding-bottom: 8px; gap: 14px; }
+  .t-boss .t-niche { width: 96px; padding: 6px 5px 2px; }
+  .t-boss-body { gap: 3px; }
+  .t-boss-body h1 { font-size: 30px; }
+  .t-intent { width: 150px; padding: 6px 12px 22px; }
+  .t-intent > b { font-size: 36px; }
+  .t-intent-ico { display: none; }
+  .t-piles { margin: 8px 0; }
+  .t-piles small { display: none; }
+  .t-hand .cards { max-width: 900px; padding-bottom: 12px; }
+  .t-bar { padding: 8px 12px; gap: 6px; min-height: 0; }
+  .t-bar .btn { min-height: 42px; padding-block: 5px; }
+}
+@media (min-width: 701px) and (max-height: 700px) {
+  .t-hand .cards { max-width: 860px; }
+  .t-hand .roomhead h2 { font-size: 20px; }
+}
+.t-card.mini.sel { box-shadow: 0 0 0 2.5px var(--t-or), 0 0 0 4px var(--ink); }
+
+/* ---------- nine floors: act breaks on the spire, Glory, the half-health mark ---------- */
+.t-storey.t-act-start { border-top-width: 5px; }
+.t-storey.t-camped::after { /* the camp fire sits on the floor just cleared */
+  content: ''; position: absolute; left: 100%; bottom: 0; width: 14px; height: 14px; margin-left: 4px; background: var(--t-or); border: 1.5px solid var(--ink);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.t-glory { order: 3; text-align: center; background: var(--card); border: 1.5px solid var(--ink); padding: 2px 10px; white-space: nowrap; }
+.t-glory .label { font-size: 13px; }
+.t-glory b { font-family: var(--f-num); font-weight: 400; font-size: 22px; color: var(--t-or); }
+.t-hp .ruler { position: relative; }
+.t-hp .ruler .t-mark { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--ink); }
+.t-boss.p2 .t-niche { box-shadow: 0 0 0 4px var(--rubric), 0 0 0 5.5px var(--ink); }
+.t-piles.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.t-card.t-cap { box-shadow: 0 0 0 2.5px var(--t-or), 0 0 0 4px var(--ink), 3px 4px 0 4px rgba(27, 36, 48, .28); }
+
+/* ---------- honours: what the company has won on the way up ---------- */
+.t-honours { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.t-honour { border: 1.5px solid var(--ink); border-left: 5px solid var(--tinct, var(--t-or)); background: var(--card); padding: 1px 8px; font-size: 13px; cursor: help; }
+.t-hand .roomhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- camp ---------- */
+.t-camp-head { border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.t-camp-head h1 { font-size: clamp(28px, 4.4vw, 40px); }
+.t-camp-head .t-pile { min-height: 0; padding: 0; }
+.t-camp-group { margin-bottom: 14px; }
+.t-camp-group h2 { font-size: 24px; }
+.t-offers { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.t-offers .btn { height: 100%; align-items: flex-start; text-align: left; border-left: 6px solid var(--tinct, var(--t-or)); }
+.t-offers .btn small { white-space: normal; }
+.t-offers .btn.taken { box-shadow: 0 0 0 3px var(--t-or), 0 0 0 4.5px var(--ink); opacity: 1; }
+.t-camp .t-honours { justify-content: flex-start; }
+@media (max-width: 860px) { .t-glory { order: 0; } .t-storey.t-act-start { border-top-width: 2px; border-left-width: 4px; } .t-storey.t-camped::after { display: none; } }
+@media (max-width: 700px) { .t-piles.six { grid-template-columns: repeat(6, minmax(0, 1fr)); } .t-offers { grid-template-columns: 1fr; } }
+
+/* ---------- lead orders, honour icons, captains, camp offers ---------- */
+.t-honour { display: inline-flex; align-items: center; gap: 5px; }
+.t-honour .t-em { width: 18px; height: 18px; }
+.t-honour.t-lead { background: var(--tinct); color: var(--card); border-color: var(--ink); }
+.t-honour.t-lead .t-em { background: var(--card); border-radius: 50%; padding: 1px; }
+.t-worth b { font-family: var(--f-num); font-weight: 400; font-size: 17px; color: var(--ink); }
+.t-worth.short b { color: var(--rubric); }
+.t-camp-head { display: flex; gap: 16px; align-items: center; }
+.t-camp-art { flex: 0 0 auto; width: clamp(120px, 22vw, 220px); border: 2px solid var(--ink); background: var(--card); line-height: 0; }
+.t-camp-art svg { width: 100%; height: auto; }
+.t-offers + .t-offers { margin-top: 10px; }
+.t-offers .btn .t-em { display: inline-grid; width: 22px; height: 22px; vertical-align: -5px; margin-right: 6px; }
+.t-offer-art { flex: 0 0 auto; width: 54px; height: 62px; border: 1.5px solid var(--ink); background: var(--card); display: grid; place-items: center; }
+.t-offer-art svg { width: 100%; height: 100%; }
+.t-offers .btn:disabled:not(.taken) { opacity: .45; }
+.t-watches #t-watches { font-family: var(--f-num); font-weight: 400; font-size: 24px; color: var(--t-or); }
+.t-leads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.t-lead-pick { flex-direction: column; align-items: stretch; text-align: left; gap: 8px; height: 100%; border-top: 6px solid var(--tinct); }
+.t-lead-pick .btn-t { display: flex; flex-direction: column; gap: 4px; }
+.t-lead-pick small { white-space: normal; }
+.t-lead-pick b { font-size: 20px; color: var(--tinct); }
+.t-window { display: block; width: 64px; margin: 0 auto; }
+.t-window svg { width: 100%; height: auto; }
+.t-window .t-glass { fill: var(--ink); opacity: .82; }
+.lit .t-window .t-glass, .t-window.lit .t-glass { fill: var(--t-or); opacity: 1; }
+.t-lit { color: var(--ink-soft); }
+.t-windows { display: flex; justify-content: center; gap: 10px; margin: 8px 0; }
+.t-windows .t-window { width: 44px; margin: 0; }
+@media (max-width: 860px) { .t-leads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .t-camp-art { display: none; } .t-leads { grid-template-columns: 1fr; } .t-lead-pick { flex-direction: row; } .t-lead-pick .t-window { width: 48px; margin: 0; } }
+.t-raise-head { border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.t-raise-head h1 { font-size: clamp(28px, 4.4vw, 40px); }
+@media (max-width: 860px) {
+  .t-spire { flex-wrap: wrap; gap: 6px 10px; }
+  .t-spire .label { flex: 1 1 0; min-width: 0; font-size: 12px; border: 0; background: none; padding: 0; }
+  .t-spire ol { order: 5; flex: 1 1 100%; max-width: none; min-width: 0; }
+  .t-storey { min-width: 0; }
+  .t-glory { flex: 0 0 auto; padding: 0 8px; display: flex; align-items: baseline; gap: 6px; }
+  .t-glory b { font-size: 18px; }
+}
+.t-honours.many .t-honour:not(.t-lead) b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.t-honours.many .t-honour { padding: 2px 5px; }
+.t-honours.many .t-honour .t-em { width: 22px; height: 22px; }
+.t-carry { margin: 0 0 10px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.t-carry b { color: var(--tinct, var(--ink)); }
+
+/* ---------- art thread, final pass ---------- */
+@media (min-width: 701px) and (max-height: 660px) { .t-hand .cards { max-width: 770px; } }
+/* Raise a banner: the four windows of the title tower. */
+.t-lead-pick .t-window { width: 84px; }
+.t-window .t-glass { transition: fill .3s; }
+.t-lead-pick:hover:not(:disabled) .t-window .t-glass { fill: var(--tinct); opacity: .9; }
+.lit .t-window svg, .t-window.lit svg { filter: drop-shadow(0 0 0 var(--t-or)); }
+.t-lead-pick .t-lit { color: var(--ink-soft); font-style: italic; }
+.t-lead-pick.lit .t-lit { color: var(--ochre); font-style: normal; font-weight: 700; }
+/* Phase two: the niche is relit in red and the name turns. */
+.t-boss.p2 .t-niche { background: color-mix(in srgb, var(--rubric) 12%, var(--card)); }
+.t-boss.p2 .t-boss-body h1 { color: var(--rubric); }
+.t-hp .ruler .t-mark::after { content: ''; position: absolute; left: -3px; top: -5px; border: 4.5px solid transparent; border-top-color: var(--ink); }
+/* Captains: a gold rod and a gold thread under the chief. */
+.t-card.t-cap::before { background: var(--t-or); box-shadow: inset 0 0 0 1px var(--ink); }
+.t-card.t-cap { box-shadow: 0 0 0 1.5px var(--t-or), 0 0 0 3px var(--ink), 4px 5px 0 rgba(27, 36, 48, .28); }
+.t-card.t-cap .t-chief::after { border-top: 2px solid var(--t-or); }
+.t-card.t-cap .c-name { color: var(--ochre); }
+/* Camp: tighter on a laptop, offers as plaques. */
+.t-offer-art { background: var(--card); box-shadow: 2px 2px 0 var(--tinct, var(--ink)); }
+.t-offers .btn.taken::after { content: 'Taken'; position: absolute; top: -9px; right: 8px; font-family: var(--f-display); font-size: 14px; color: var(--ink); background: var(--t-or); border: 1.5px solid var(--ink); padding: 0 6px; rotate: 3deg; inset-inline-start: auto; inset-block-end: auto; }
+.t-offers .btn { position: relative; }
+@media (min-width: 861px) {
+  .t-camp .t-wall { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 22px; align-items: start; }
+  .t-camp .t-camp-head, .t-camp .t-next { grid-column: 1 / -1; }
+  .t-camp .t-camp-group { margin-bottom: 10px; }
+  .t-camp .t-camp-group:first-of-type .t-offers { grid-template-columns: 1fr; gap: 8px; }
+  .t-camp .t-watches { grid-row: span 2; }
+  .t-camp-head { padding-bottom: 8px; margin-bottom: 8px; }
+  .t-camp-art { width: 168px; }
+  .t-camp .btn { min-height: 0; padding-block: 6px; }
+}
+@media (min-width: 861px) {
+  .t-camp .t-recruit { flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+  .t-camp .t-recruit .btn-t { align-items: center; text-align: center; }
+  .t-camp .t-recruit small { font-size: 12px; }
+  .t-camp .t-recruit .t-offer-art { width: 60px; height: 64px; }
+}
+@media (max-width: 860px) { .t-spire .label { background: var(--card); border: 1.5px solid var(--ink); padding: 2px 6px; } }

@@ -27,3 +27,46 @@ describe('input boundary regressions', () => {
     expect(ownsKeyboardInput('BODY')).toBe(false);
   });
 });
+
+import { towerActionAllowed } from '../src/ui-policy';
+describe('tower input boundary', () => {
+  it('blocks the hand and the bar behind tower dialogs', () => {
+    for (const action of ['tsel', 'tplay', 'tpay', 'trest', 'tquit', 'tpile']) {
+      expect(towerActionAllowed('climb', 'act', 'pile', action, false)).toBe(false);
+      expect(towerActionAllowed('climb', 'act', 'rest', action, false)).toBe(false);
+      expect(towerActionAllowed('climb', 'mend', 'mend', action, false)).toBe(false);
+    }
+    expect(towerActionAllowed('climb', 'act', 'pile', 'tclose', false)).toBe(true);
+    expect(towerActionAllowed('climb', 'act', 'rest', 'trestpick', false)).toBe(true);
+    expect(towerActionAllowed('climb', 'mend', 'mend', 'tmendok', false)).toBe(true);
+  });
+  it('lets each phase do only its own thing', () => {
+    expect(towerActionAllowed('climb', 'act', null, 'tplay', false)).toBe(true);
+    expect(towerActionAllowed('climb', 'act', null, 'trest', false)).toBe(true);
+    expect(towerActionAllowed('climb', 'act', null, 'tpay', false)).toBe(false);
+    expect(towerActionAllowed('climb', 'act', null, 'tpass', false)).toBe(false);
+    expect(towerActionAllowed('climb', 'extra', null, 'tpass', false)).toBe(true);
+    expect(towerActionAllowed('climb', 'extra', null, 'trest', false)).toBe(false);
+    expect(towerActionAllowed('climb', 'pay', null, 'tpay', false)).toBe(true);
+    expect(towerActionAllowed('climb', 'pay', null, 'tplay', false)).toBe(false);
+    expect(towerActionAllowed('climb', 'act', null, 'tplay', true)).toBe(false);
+  });
+  it('ends a climb with only the end-sheet actions', () => {
+    for (const screen of ['lost', 'summit'] as const) {
+      expect(towerActionAllowed(screen, 'act', null, 'tplay', false)).toBe(false);
+      expect(towerActionAllowed(screen, 'act', null, 'tower', false)).toBe(true);
+      expect(towerActionAllowed(screen, 'act', null, 'tquit', false)).toBe(true);
+    }
+  });
+  it('guards the banner screen and the camp', () => {
+    expect(towerActionAllowed('banner', 'act', null, 'tlead', false)).toBe(true);
+    expect(towerActionAllowed('banner', 'act', null, 'tplay', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', null, 'thonour', false)).toBe(true);
+    expect(towerActionAllowed('camp', 'act', null, 'tplay', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', 'tend', 'tleave', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', 'tend', 'ttendok', false)).toBe(true);
+    expect(towerActionAllowed('camp', 'act', 'drill', 'tdrillpick', false)).toBe(true);
+    expect(towerActionAllowed('camp', 'act', 'drill', 'trecruit', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', 'pile', 'tclose', false)).toBe(true);
+  });
+});

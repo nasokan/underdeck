@@ -7,6 +7,7 @@ import '@fontsource/overlock/latin-900.css';
 import './art.css';
 import './style.css';
 import './illuminated.css';
+import './tower.css';
 import { boot } from './ui';
 
 boot();
