@@ -14,6 +14,7 @@ npm run dev     # http://localhost:5173
 npm test        # vitest rules, UI dispatch, modal policy and save tests
 npm run playtest -- 100 --out /tmp/underdeck-playtest # visible-room planning and legal starter cohorts
 npm run sim     # greedy bot plays 3000 seeded runs; prints clear rates per Depth
+npm run tower-sim -- 3000 # greedy bot climbs the Overdeck tower; prints clear rates per floor
 npm run build   # tsc --noEmit + vite build into dist/
 npm run build:artifact # single-file dist-artifact/index.html for the Claude artifact; seed links use VITE_SHARE_BASE
 ```
@@ -33,6 +34,7 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 | `src/style.css` | The paper-map look. Tokens on `:root`; see DESIGN.md. |
 | `src/illuminated.css` | Loaded after style.css: button forms by `data-kind`, depth ageing, illuminated initials, relic tiers, marks, curio case, hints, end sheets, codex. |
 | `src/glyphs.ts` / `src/sound.ts` | Inline SVG button glyphs; WebAudio cues (off by default, no audio files). |
+| `src/tower.ts` / `src/tower-data.ts` / `src/tower-ui.ts` / `src/tower.css` | Overdeck, the tower mode: pure rules, knobs, screens and styles. See docs/OVERDECK.md. |
 | `gallery.html` | Dev-only art gallery (`/gallery.html?grid=200&zones` outlines card-corner safe zones). Not in the production build. |
 | `prototype/underdeck-v0.html` | The original single-file prototype, kept for history. |
 
@@ -72,3 +74,8 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 - `rulesVersion` is 3; v2 saves must keep loading (`migrateGame`). Extra localStorage keys: `underdeck-codex-v1`, `underdeck-hints-v1`, `underdeck-sound-v1`.
 - Hints are one-line margin notes shown once each. Do not grow them into a tutorial mode.
 - The planner's curio ranks are deliberately below the common Glory engines; see docs/PLAYTEST.md before changing them or `LATE_GROWTH`.
+
+## Overdeck, the tower mode (December 2026)
+- A second mode in the same build, opened from the title screen. It has its own rules module, save key (`overdeck-save-v1`) and action guard (`towerActionAllowed`). Do not let it touch `Game`, Underdeck saves or Underdeck seed streams.
+- It is an original boss gauntlet inspired by Regicide's hand-as-health idea. Do not copy Regicide's enemies, numbers, suit effects or terms.
+- Rules, bosses, sim results and what is not built yet: [docs/OVERDECK.md](docs/OVERDECK.md).

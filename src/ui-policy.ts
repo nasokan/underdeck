@@ -1,6 +1,9 @@
 import type { Screen } from './game';
+import type { Phase, TowerScreen } from './tower';
 
-export type Overlay = 'picker' | 'deck' | 'codex' | 'boss' | null;
+export type Overlay = 'picker' | 'deck' | 'codex' | 'boss' | 'tower' | null;
+/** Tower dialogs: choosing cards to mend, choosing a card to rest with, or looking through a pile. */
+export type TowerOverlay = 'mend' | 'rest' | 'pile' | null;
 
 /** One dispatch boundary for clicks, keyboard activation and screen transitions. */
 export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action: string, busy: boolean): boolean {
@@ -9,7 +12,7 @@ export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action
   if (overlay === 'deck' || overlay === 'codex') return action === 'closemodal';
   if (overlay === 'boss') return action === 'facboss';
   const allowed: Record<Screen | 'title', readonly string[]> = {
-    title: ['continue', 'newrun', 'daily', 'seedrun', 'codex', 'sound'],
+    title: ['continue', 'newrun', 'daily', 'seedrun', 'codex', 'sound', 'tower', 'towercontinue'],
     starter: ['starter', 'deck', 'share', 'quit', 'codex', 'sound'],
     play: ['sel', 'desel', 'fight', 'brawl', 'ally', 'recruit', 'support', 'invoke', 'discard', 'equip', 'drink', 'flee', 'leave', 'deck', 'share', 'quit', 'codex', 'sound', 'hint', 'hintsoff'],
     cleared: ['shop'],
@@ -18,6 +21,22 @@ export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action
     victory: ['newrun', 'seedrun', 'share', 'copycard', 'codex'],
   };
   return allowed[screen].includes(action);
+}
+
+/** The same boundary for the tower mode. Phases decide what the hand does; dialogs block everything behind them. */
+export function towerActionAllowed(screen: TowerScreen, phase: Phase, overlay: TowerOverlay, action: string, busy: boolean): boolean {
+  if (busy) return false;
+  if (screen !== 'climb') return ['tower', 'towerseed', 'tquit'].includes(action) && !overlay;
+  if (overlay === 'pile') return action === 'tclose';
+  if (overlay === 'rest') return action === 'trestpick' || action === 'tclose';
+  if (overlay === 'mend' || phase === 'mend') return ['tmendpick', 'tmendundo', 'tmendok'].includes(action);
+  const always = ['tsel', 'tclear', 'tpile', 'tquit', 'sound'];
+  const byPhase: Record<Exclude<Phase, 'mend'>, readonly string[]> = {
+    act: ['tplay', 'trest'],
+    extra: ['tplay', 'tpass'],
+    pay: ['tpay', 'tsuggest'],
+  };
+  return always.includes(action) || byPhase[phase].includes(action);
 }
 
 /** Native controls keep their own Enter/Space behavior; shortcuts apply to the page. */

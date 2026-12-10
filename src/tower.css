@@ -1,0 +1,86 @@
+/* Overdeck, the tower mode. Loaded after illuminated.css. Reuses the map's tokens, cards, ruler and action bar. */
+.tower { display: flex; flex-direction: column; }
+
+/* ---------- the boss: portrait, health and the hit it is about to deal ---------- */
+.t-boss {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  border-bottom: 3px double var(--ink); padding-bottom: 14px; margin-bottom: 0;
+}
+.t-boss .boss-art { width: clamp(96px, 16vw, 150px); padding: 6px; outline-offset: 3px; }
+.t-boss-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.t-boss-body h1 { font-size: clamp(28px, 5vw, 40px); color: var(--rubric); }
+.t-hp .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.t-hp b { font-family: var(--f-num); font-weight: 400; font-size: 30px; color: var(--rubric); line-height: 1; }
+.t-hp .ruler i { background: repeating-linear-gradient(-45deg, var(--rubric) 0 2px, transparent 2px 5px); border-right-color: var(--rubric); }
+.t-rule { font-size: 15px; }
+.t-intent {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 132px;
+  border: 2px solid var(--rubric); background: var(--card); padding: 8px 12px; box-shadow: 3px 3px 0 var(--rubric);
+}
+.t-intent > b { font-family: var(--f-num); font-weight: 400; font-size: 46px; line-height: 1; color: var(--rubric); }
+.t-after { font-weight: 700; color: var(--grid); font-size: 14px; }
+.t-decree { font-weight: 700; font-size: 14px; border-top: 1px solid var(--ink-faint); padding-top: 3px; }
+
+/* ---------- piles ---------- */
+.t-piles {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--ink); margin-bottom: 14px;
+}
+.t-piles > div { padding: 6px 12px 8px; border-left: 1px solid var(--ink-faint); display: flex; flex-direction: column; min-width: 0; }
+.t-piles > div:first-child { border-left: 0; padding-left: 0; }
+.t-piles b { font-family: var(--f-num); font-weight: 400; font-size: 26px; line-height: 1.05; }
+.t-piles small { font-size: 12px; line-height: 1.2; }
+.t-piles .t-pile { min-height: 0; padding: 0; font-size: 13px; text-align: left; align-self: flex-start; }
+
+/* ---------- the hand ---------- */
+.t-hand .cards { max-width: none; gap: clamp(4px, 1.2vw, 12px); }
+.t-card .c-name { bottom: 15cqw; }
+.t-card.s-S .c-rank, .t-card.s-C .c-rank { color: var(--ink); }
+.badge.t-pick { color: var(--grid); font-size: 13px; }
+.modal .grid .t-card.sel { transform: none !important; }
+.modal .grid button.t-card:disabled { opacity: .4; }
+
+/* ---------- action bar ---------- */
+.t-line { min-height: 1.42em; }
+.t-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.t-acts .btn { flex: 1 1 170px; }
+.t-orders { margin: 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
+.t-orders dt { font-weight: 700; }
+.t-orders dd { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.t-route ol { flex: 0 1 140px; }
+
+@media (max-width: 700px) {
+  .t-boss { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; }
+  .t-boss .boss-art { width: 84px; }
+  .t-intent { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px; min-width: 0; }
+  .t-intent > b { font-size: 34px; }
+  .t-piles { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .t-piles > div { padding: 4px 6px 6px; }
+  .t-piles small { display: none; }
+  .t-piles b { font-size: 20px; }
+  /* Seven cards do not fit one phone row: two rows of four. */
+  .t-hand .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .t-acts .btn { flex: 1 1 130px; }
+}
+
+/* Desktop: keep the boss, the hand and the action bar on one screen, including short laptop windows. */
+@media (min-width: 701px) {
+  .t-hand .cards { max-width: 840px; margin: 0; }
+  .t-hand .roomhead { margin-bottom: 6px; }
+  .t-hand .roomhead h2 { font-size: 26px; }
+  .t-bar { margin-top: 12px; }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+  .tower .run-route { padding-bottom: 6px; margin-bottom: 8px; }
+  .t-boss { padding-bottom: 8px; gap: 14px; }
+  .t-boss .boss-art { width: 104px; padding: 4px; }
+  .t-boss-body { gap: 3px; }
+  .t-boss-body h1 { font-size: 30px; }
+  .t-intent > b { font-size: 38px; }
+  .t-piles { margin-bottom: 8px; }
+  .t-piles small { display: none; }
+  .t-piles > div { flex-direction: row; align-items: baseline; gap: 8px; padding-block: 4px; }
+  .t-piles b { font-size: 22px; }
+  .t-hand .cards { max-width: 720px; }
+  .t-bar { padding: 8px 12px; gap: 6px; min-height: 0; }
+  .t-bar .btn { min-height: 42px; padding-block: 5px; }
+}

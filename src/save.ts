@@ -1,5 +1,6 @@
 import type { Mark, RelicKey } from './data';
 import { Game, migrateGame } from './game';
+import type { Tower } from './tower';
 
 const SAVE = 'underdeck-save-v1';
 const STATS = 'underdeck-stats-v1';
@@ -74,3 +75,13 @@ export const saveHints = (h: HintState) => write(HINTS, h);
 const SOUND = 'underdeck-sound-v1';
 export const loadSound = (): boolean => read<unknown>(SOUND) === 'on';
 export const saveSound = (on: boolean) => write(SOUND, on ? 'on' : 'off');
+
+/* ---------- Overdeck: the tower mode keeps its own save, so a climb never disturbs a dungeon run ---------- */
+const TOWER = 'overdeck-save-v1';
+export const loadTower = (): Tower | null => {
+  const t = read<Tower>(TOWER);
+  if (!t || t.version !== 1 || t.screen !== 'climb' || !Array.isArray(t.hand) || !Array.isArray(t.deck)) return null;
+  return t;
+};
+export const saveTower = (T: Tower) => write(TOWER, T);
+export const clearTower = () => { try { localStorage.removeItem(TOWER); } catch { /* ignore */ } };
