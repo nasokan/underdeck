@@ -245,3 +245,11 @@ describe('saves from before the upgrade', () => {
     expect(loaded.f.resolved + loaded.f.roomNo).toBeGreaterThan(0);
   });
 });
+
+describe('curio case timing', () => {
+  it('opens in the shop that leads into the curio depth', () => {
+    const G = newGame('CURIO1'); G.depth = CURIO_DEPTH - 1; G.fi = 2;
+    openShop(G);
+    expect(G.shop!.relics.some(o => o.curio)).toBe(true);
+  });
+});

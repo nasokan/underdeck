@@ -397,14 +397,15 @@ function shopHTML() {
   <div class="section-h"><h2>Relics</h2><span class="label">${g.relics.length}/${MAX_RELICS} slots</span></div>
   <div class="shopgrid">${shelf || '<p class="muted">You own every common relic.</p>'}</div>
   ${curioAt >= 0 ? `<div class="curio"><div class="curio-h"><h2>The curio case</h2><span class="label">One rare or legendary relic, restocked with each shop and reroll</span></div>${offer(sh.relics[curioAt], curioAt)}</div>`
-    : g.depth < CURIO_DEPTH ? `<p class="muted curio-locked">The curio case is locked until Depth ${CURIO_DEPTH}. It holds rare and legendary relics.</p>` : ''}
+    : nx.d < CURIO_DEPTH ? `<p class="muted curio-locked">The curio case is locked until Depth ${CURIO_DEPTH}. It holds rare and legendary relics.</p>` : ''}
   <div class="section-h"><h2>Goods</h2>${btn({ act: 'reroll', cls: 'small', kind: 'tag', glyph: 'dice', title: 'Reroll', price: sh.reroll, disabled: g.gold < sh.reroll })}</div>
   <div class="shopgrid">${sh.goods.map((gd, i) => {
-    const ok = !gd.sold && g.gold >= gd.cost;
+    const hpFull = gd.k === 'tonic' && g.hp >= hpCap(g);
+    const ok = !gd.sold && g.gold >= gd.cost && !hpFull;
     const family = ['gild', 'hone', 'hallow', 'purge'].includes(gd.k) ? 'scroll' : ['armory', 'apoth'].includes(gd.k) ? 'crate' : gd.k;
     const emblem = gd.k === 'sigil' && gd.suit ? `<span class="good-art suit-${gd.suit}">${GOOD_ART.sigil}<i>${SYM[gd.suit]}</i></span>` : `<span class="good-art">${GOOD_ART[gd.k]}</span>`;
     return `<div class="offer good gf-${family} g-${gd.k} ${gd.sold ? 'sold' : ''}">${emblem}<h3>${gd.name}</h3><p>${gd.desc}</p>
-      ${btn({ act: 'buyg', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: gd.sold ? 'Sold' : 'Buy', price: gd.sold ? undefined : gd.cost })}</div>`;
+      ${btn({ act: 'buyg', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: gd.sold ? 'Sold' : hpFull ? 'Health is full' : 'Buy', price: gd.sold ? undefined : gd.cost })}</div>`;
   }).join('')}</div>
   <div class="section-h"><h2>Your relics</h2><button class="link" data-act="deck">View deck</button></div>
   ${relicList(true)}
@@ -543,7 +544,7 @@ function render() {
   // The page ages as the run descends; lairs are ruled in red. See DESIGN.md.
   const root = document.documentElement as HTMLElement | undefined;
   if (root?.dataset) { root.dataset.depth = String(G?.depth ?? 0); root.dataset.lair = String(!!G && G.screen === 'play' && !!G.f.boss); }
-  if (G) recordFound(G.relics, G.deck.map(markOf).filter((m): m is Mark => !!m));
+  if (G) recordFound(G.relics, [...G.deck, ...(G.f?.room ?? []).map(s => s.c)].map(markOf).filter((m): m is Mark => !!m));
   const dialog = q<HTMLElement>('.modal');
   if (dialog) {
     for (const child of Array.from($app.children)) if (child !== dialog && !child.contains(dialog)) child.setAttribute('inert', '');

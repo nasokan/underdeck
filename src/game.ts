@@ -485,8 +485,8 @@ function goodsPool(G: Game, r: Rng): Good[] {
 function stock(G: Game, shop: Shop) {
   const owned = new Set(G.relics);
   shop.relics = pickN(shop.rng, COMMONS.filter(k => !owned.has(k)), 3).map(k => ({ k, sold: false }));
-  if (G.depth >= CURIO_DEPTH) {
-    // The curio case holds one rare or legendary relic.
+  if (nextFloor(G).d >= CURIO_DEPTH) {
+    // The curio case holds one rare or legendary relic. It opens in the shop that leads into CURIO_DEPTH.
     const want = next(shop.rng) < LEGENDARY_ODDS ? 'legendary' : 'rare';
     const pool = (t: string) => RELIC_KEYS.filter(k => RELICS[k].tier === t && !owned.has(k));
     const from = pool(want).length ? pool(want) : pool(want === 'rare' ? 'legendary' : 'rare');
