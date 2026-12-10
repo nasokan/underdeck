@@ -103,14 +103,14 @@ function step(T: Tower, w: Weights) {
   return play(T, best!);
 }
 
-interface Trace { T: Tower; turns: number[]; fallenAt: number[] }
+interface Trace { T: Tower; turns: number[]; fallenAt: number[]; swift: number }
 function climb(seed: string, w: Weights, pol: Policy, lead: Order | null): Trace {
   const T = newTower(seed, false, lead);
-  const turns: number[] = [], fallenAt: number[] = [];
+  const turns: number[] = [], fallenAt: number[] = []; let swift = 0;
   for (let i = 0; i < 4000 && (T.screen === 'climb' || T.screen === 'camp'); i++) {
-    if (T.screen === 'camp') { turns.push(T.boss.turns + 1); fallenAt.push(T.fallen.length + T.camp!.freed); camp(T, pol); } else step(T, w);
+    if (T.screen === 'camp') { turns.push(T.boss.turns + 1); fallenAt.push(T.fallen.length + T.camp!.freed); if (T.camp!.swift) swift++; camp(T, pol); } else step(T, w);
   }
-  return { T, turns, fallenAt };
+  return { T, turns, fallenAt, swift };
 }
 
 const LEADS: (Order | null)[] = [...ORDER_KEYS];
@@ -140,6 +140,23 @@ if (args.includes('--tune')) {
   console.log('tuned weights', JSON.stringify(w), 'floors', best.toFixed(2));
 }
 
+if (arg('trace')) {
+  // One climb's ledger, oldest first, for reading how a run actually plays.
+  const T = newTower(arg('trace')!, false, lead === 'cycle' ? 'W' : lead);
+  const lines: string[] = [];
+  for (let i = 0; i < 4000 && (T.screen === 'climb' || T.screen === 'camp'); i++) {
+    const before = T.log.length ? T.log[0] : '';
+    const hand = T.hand.map(c => `${c.order}${c.v}`).join(' '), it = T.screen === 'climb' && T.phase === 'act' ? `[hit ${intent(T).dmg}, boss ${bossLeft(T)}, hand ${hand}]` : '';
+    if (it) lines.push(it);
+    if (T.screen === 'camp') camp(T, pol); else step(T, w);
+    const k = T.log.indexOf(before);
+    lines.push(...T.log.slice(0, k < 0 ? T.log.length : k).reverse().map(l => `  ${l}`));
+  }
+  console.log(lines.join('\n'));
+  console.log(T.screen, 'floor', T.floor + 1, 'glory', T.glory);
+  process.exit(0);
+}
+
 const { res, wins } = rate(runs, w, pol, lead);
 const pct = (n: number, of = runs) => `${((n / Math.max(1, of)) * 100).toFixed(1)}%`;
 const avg = (xs: number[]) => (xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(1) : '-');
@@ -153,6 +170,7 @@ for (let f = 0; f < TOWER_FLOORS; f++) {
 const won = res.filter(r => r.T.screen === 'summit');
 console.log(`  reached the summit: ${(wins * 100).toFixed(1)}%`);
 if (won.length) console.log(`  a winning climb: ${avg(won.map(r => r.T.turn))} turns, ${avg(won.map(r => r.T.lostCards))} cards fallen, ${avg(won.map(r => r.T.glory))} Glory`);
+console.log(`  swift wins per camp reached: ${pct(res.reduce((n, r) => n + r.swift, 0), res.reduce((n, r) => n + r.turns.length, 0))}`);
 console.log(`  stalled: ${res.filter(r => r.T.screen === 'climb' || r.T.screen === 'camp').length}`);
 
 if (args.includes('--leads')) {

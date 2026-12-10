@@ -2,8 +2,8 @@ import type { Screen } from './game';
 import type { Phase, TowerScreen } from './tower';
 
 export type Overlay = 'picker' | 'deck' | 'codex' | 'boss' | 'tower' | null;
-/** Tower dialogs: choosing cards to mend, choosing a card to rest with, or looking through a pile. */
-export type TowerOverlay = 'mend' | 'rest' | 'pile' | null;
+/** Tower dialogs: choosing cards to mend, to rest with, to tend or to drill, or looking through a pile. */
+export type TowerOverlay = 'mend' | 'rest' | 'pile' | 'tend' | 'drill' | null;
 
 /** One dispatch boundary for clicks, keyboard activation and screen transitions. */
 export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action: string, busy: boolean): boolean {
@@ -26,7 +26,13 @@ export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action
 /** The same boundary for the tower mode. Phases decide what the hand does; dialogs block everything behind them. */
 export function towerActionAllowed(screen: TowerScreen, phase: Phase, overlay: TowerOverlay, action: string, busy: boolean): boolean {
   if (busy) return false;
-  if (screen === 'camp') return overlay === 'pile' ? action === 'tclose' : ['tcamp', 'tleave', 'tpile', 'tquit', 'sound'].includes(action);
+  if (screen === 'banner') return ['tlead', 'tquit', 'sound'].includes(action) && !overlay;
+  if (screen === 'camp') {
+    if (overlay === 'pile') return action === 'tclose';
+    if (overlay === 'tend') return ['ttendpick', 'ttendok', 'tclose'].includes(action);
+    if (overlay === 'drill') return action === 'tdrillpick' || action === 'tclose';
+    return !overlay && ['thonour', 'tcaptain', 'ttend', 'tdrill', 'trecruit', 'tleave', 'tpile', 'tquit', 'sound'].includes(action);
+  }
   if (screen !== 'climb') return ['tower', 'towerseed', 'tquit'].includes(action) && !overlay;
   if (overlay === 'pile') return action === 'tclose';
   if (overlay === 'rest') return action === 'trestpick' || action === 'tclose';

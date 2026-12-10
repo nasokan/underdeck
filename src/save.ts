@@ -80,8 +80,17 @@ export const saveSound = (on: boolean) => write(SOUND, on ? 'on' : 'off');
 const TOWER = 'overdeck-save-v2';
 export const loadTower = (): Tower | null => {
   const t = read<Tower>(TOWER);
-  if (!t || t.version !== 2 || (t.screen !== 'climb' && t.screen !== 'camp') || !Array.isArray(t.hand) || !Array.isArray(t.deck)) return null;
+  if (!t || t.version !== 2 || !['climb', 'camp', 'banner'].includes(t.screen) || !Array.isArray(t.hand) || !Array.isArray(t.deck)) return null;
   return t;
 };
 export const saveTower = (T: Tower) => write(TOWER, T);
 export const clearTower = () => { try { localStorage.removeItem(TOWER); } catch { /* ignore */ } };
+
+/** The roll of honour: what carries between climbs. A record only; it never makes the company stronger. */
+export interface TowerRoll { windows: string[]; best: number; climbs: number; summits: number }
+const ROLL = 'overdeck-roll-v1';
+export const loadRoll = (): TowerRoll => {
+  const r = read<Partial<TowerRoll>>(ROLL);
+  return { windows: Array.isArray(r?.windows) ? r!.windows.filter(x => typeof x === 'string') : [], best: Number(r?.best) || 0, climbs: Number(r?.climbs) || 0, summits: Number(r?.summits) || 0 };
+};
+export const saveRoll = (r: TowerRoll) => write(ROLL, r);

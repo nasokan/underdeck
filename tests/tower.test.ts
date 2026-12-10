@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOONS, BOON_KEYS, BoonKey, CAPTAIN_V, DRAW, HAND_SIZE, HIDE, Order, RARE_FROM, REGROW, RuleKey, SHIELDWALL, SPEARHEAD, STAR_MIN, STAR_PER_CARD, TOWER_BOSSES, TOWER_FLOORS, TowerBoss, WARRIOR_BONUS, WATCHES } from '../src/tower-data';
+import { BOONS, BOON_KEYS, BoonKey, CAPTAIN_V, DRAW, HAND_SIZE, HIDE, HOSPICE, Order, RARE_FROM, REGROW, RuleKey, SHIELDWALL, SPEARHEAD, STAR_MIN, STAR_PER_CARD, TOWER_BOSSES, TOWER_FLOORS, TowerBoss, WARRIOR_BONUS, WATCHES } from '../src/tower-data';
 import { TCard, Tower, bossLeft, bossName, campCaptain, campDone, campDrill, campHonour, campRecruit, campTend, canRest, cheapestPayment, company, drawCount, gloryFor, handSize, intent, leaveCamp, mend, newTower, pass, pay, play, preview, raiseBanner, rest, upcoming } from '../src/tower';
 
 let uid = 1000;
@@ -484,12 +484,12 @@ describe('lead orders', () => {
     play(T, [b.id]);
     expect(preview(T, [b2.id]).draw).toBe(1);
   });
-  it('Hospice returns two fallen cards at every camp', () => {
-    const fallen = [2, 9, 4].map(v => card('C', v)), big = [card('W', 10), card('W', 10), card('W', 10)], T = staged(big, { fallen });
+  it('Hospice returns fallen cards for free at every camp', () => {
+    const fallen = [2, 9, 4, 6].map(v => card('C', v)), big = [card('W', 10), card('W', 10), card('W', 10)], T = staged(big, { fallen });
     T.lead = 'C';
     play(T, ids(big));
     expect(T.fallen.map(c => c.v)).toEqual([2]);
-    expect(T.camp!.freed).toBe(2);
+    expect(T.camp!.freed).toBe(HOSPICE);
   });
 });
 

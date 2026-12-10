@@ -7,7 +7,7 @@ export interface OrderDef { name: string; one: string; captain: string; sym: str
 export const ORDERS: Record<Order, OrderDef> = {
   W: { name: 'Warriors', one: 'Warrior', captain: 'The Standard-Bearer', sym: '♠', suit: 'S', job: 'Strike', desc: 'Deals +2 damage for each Warrior already sent against this boss.', capDesc: 'Counts as two Warriors sent. No rule cancels her damage.', lead: 'Spearhead', leadDesc: 'Your first play in each fight deals 8 more damage.' },
   P: { name: 'Paladins', one: 'Paladin', captain: 'The Bulwark', sym: '♦', suit: 'D', job: 'Guard', desc: 'Blocks its value from the boss’s next hit only.', capDesc: 'His guard stays until a hit uses it.', lead: 'Shieldwall', leadDesc: 'Start each fight with 5 guard that stays until a hit uses it.' },
-  C: { name: 'Clerics', one: 'Cleric', captain: 'The Hospitaller', sym: '♥', suit: 'H', job: 'Mend', desc: 'Returns fallen cards of your choice to the top of the deck. One card for a Cleric of 2 to 5, two for 6 to 10.', capDesc: 'Mends three cards, into your hand when there is room.', lead: 'Hospice', leadDesc: 'At every camp, two fallen cards return for free.' },
+  C: { name: 'Clerics', one: 'Cleric', captain: 'The Hospitaller', sym: '♥', suit: 'H', job: 'Mend', desc: 'Returns fallen cards of your choice to the top of the deck. One card for a Cleric of 2 to 5, two for 6 to 10.', capDesc: 'Mends three cards, into your hand when there is room.', lead: 'Hospice', leadDesc: 'At every camp, three fallen cards return for free.' },
   B: { name: 'Bards', one: 'Bard', captain: 'The Skald', sym: '♣', suit: 'C', job: 'Rally', desc: 'Draws a card and lets you send one more card this turn.', capDesc: 'Draws two cards and rallies.', lead: 'Overture', leadDesc: 'Your first Bard in each fight draws 2 cards.' },
 };
 
@@ -74,19 +74,19 @@ export interface TowerAct { name: string; bosses: readonly TowerBoss[] }
 /** The Lantern Court: the tower's officers, who caged the sun. Roster from the design doc; numbers are tuned with the sim. */
 export const TOWER_ACTS: readonly TowerAct[] = [
   { name: 'The Footings', bosses: [
-    { key: 'gatewright', name: 'The Gatewright', floor: 'Barbican', hp: 56, hits: [6, 6, 11], rule: 'hide', ruleName: 'Barred', par: 4 },
-    { key: 'bellmaster', name: 'The Bellmaster', floor: 'Belfry Stair', hp: 62, hits: [5, 5, 5, 17], rule: 'silence', ruleName: 'Tolling', par: 5 },
-    { key: 'castellan', name: 'The Castellan', floor: 'Muster Hall', hp: 84, hits: [8, 8, 13], rule: 'corrode', ruleName: 'Muster', par: 6, phase2: { at: 0.5, name: 'The Castellan at the stair', hits: [8], rule: 'wrath', ruleName: 'Hold the stair', climb: 2 } },
+    { key: 'gatewright', name: 'The Gatewright', floor: 'Barbican', hp: 56, hits: [6, 6, 11], rule: 'hide', ruleName: 'Barred', par: 3 },
+    { key: 'bellmaster', name: 'The Bellmaster', floor: 'Belfry Stair', hp: 62, hits: [5, 5, 5, 17], rule: 'silence', ruleName: 'Tolling', par: 4 },
+    { key: 'castellan', name: 'The Castellan', floor: 'Muster Hall', hp: 84, hits: [8, 8, 13], rule: 'corrode', ruleName: 'Muster', par: 4, phase2: { at: 0.5, name: 'The Castellan at the stair', hits: [8], rule: 'wrath', ruleName: 'Hold the stair', climb: 2 } },
   ] },
   { name: 'The Galleries', bosses: [
-    { key: 'falconer', name: 'The Falconer', floor: 'Mews', hp: 100, hits: [10, 15], rule: 'stoop', par: 7 },
-    { key: 'glazier', name: 'The Glazier', floor: 'Rose Window', hp: 116, hits: [10, 10, 16], rule: 'decree', ruleName: 'Stained light', par: 8 },
-    { key: 'stormwarden', name: 'The Stormwarden', floor: 'Open Bridge', hp: 120, hits: [10, 10, 15], rule: 'narrow', ruleName: 'Crosswind', par: 8, phase2: { at: 0.5, name: 'The Thunderhead', hits: [7, 22], rule: 'none', ruleName: 'Thunderhead' } },
+    { key: 'falconer', name: 'The Falconer', floor: 'Mews', hp: 100, hits: [10, 15], rule: 'stoop', par: 5 },
+    { key: 'glazier', name: 'The Glazier', floor: 'Rose Window', hp: 116, hits: [10, 10, 16], rule: 'decree', ruleName: 'Stained light', par: 6 },
+    { key: 'stormwarden', name: 'The Stormwarden', floor: 'Open Bridge', hp: 120, hits: [10, 10, 15], rule: 'narrow', ruleName: 'Crosswind', par: 6, phase2: { at: 0.5, name: 'The Thunderhead', hits: [7, 22], rule: 'none', ruleName: 'Thunderhead' } },
   ] },
   { name: 'The Lantern Court', bosses: [
-    { key: 'almoner', name: 'The Almoner', floor: 'Counting Loft', hp: 134, hits: [11, 11, 16], rule: 'tithe', par: 6 },
-    { key: 'astronomer', name: 'The Astronomer', floor: 'Orrery', hp: 144, hits: [0], rule: 'starcount', par: 7 },
-    { key: 'lampwright', name: 'The Lampwright', floor: 'Lantern', hp: 164, hits: [10, 10, 14], rule: 'borrowed', par: 9, phase2: { at: 0.5, name: 'Daybreak', hits: [11], rule: 'wrath', ruleName: 'Daybreak', climb: 3 } },
+    { key: 'almoner', name: 'The Almoner', floor: 'Counting Loft', hp: 134, hits: [11, 11, 16], rule: 'tithe', par: 5 },
+    { key: 'astronomer', name: 'The Astronomer', floor: 'Orrery', hp: 144, hits: [0], rule: 'starcount', par: 6 },
+    { key: 'lampwright', name: 'The Lampwright', floor: 'Lantern', hp: 164, hits: [10, 10, 14], rule: 'borrowed', par: 8, phase2: { at: 0.5, name: 'Daybreak', hits: [11], rule: 'wrath', ruleName: 'Daybreak', climb: 3 } },
   ] },
 ];
 export const TOWER_BOSSES: readonly TowerBoss[] = TOWER_ACTS.flatMap(a => a.bosses);

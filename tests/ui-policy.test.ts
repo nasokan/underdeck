@@ -58,4 +58,15 @@ describe('tower input boundary', () => {
       expect(towerActionAllowed(screen, 'act', null, 'tquit', false)).toBe(true);
     }
   });
+  it('guards the banner screen and the camp', () => {
+    expect(towerActionAllowed('banner', 'act', null, 'tlead', false)).toBe(true);
+    expect(towerActionAllowed('banner', 'act', null, 'tplay', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', null, 'thonour', false)).toBe(true);
+    expect(towerActionAllowed('camp', 'act', null, 'tplay', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', 'tend', 'tleave', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', 'tend', 'ttendok', false)).toBe(true);
+    expect(towerActionAllowed('camp', 'act', 'drill', 'tdrillpick', false)).toBe(true);
+    expect(towerActionAllowed('camp', 'act', 'drill', 'trecruit', false)).toBe(false);
+    expect(towerActionAllowed('camp', 'act', 'pile', 'tclose', false)).toBe(true);
+  });
 });
