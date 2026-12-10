@@ -1,0 +1,275 @@
+/* Underdeck, the illuminated edition. Loaded after style.css; see DESIGN.md.
+   Layout idea: the same delver's map, dressed like a hand-made dungeon module. The page ages as the run
+   descends, titles get illuminated initials, and every button's form says what kind of act it is. */
+
+/* ---------- the page ages with depth ---------- */
+:root { --age: 0; --glyph-cut: var(--card); --green: #3f6b37; }
+html[data-depth="3"] { --page: #e5d8ba; --age: .25; }
+html[data-depth="4"] { --page: #e0d2b0; --age: .4; }
+html[data-depth="5"] { --page: #dacaa5; --age: .55; --ink-soft: #564e41; }
+html[data-depth="6"] { --page: #d3c199; --age: .7; --ink-soft: #4f483b; }
+html[data-depth="7"] { --page: #cbb78c; --age: .85; --ink-soft: #494236; }
+html[data-depth="8"] { --page: #c2ac7f; --age: 1; --ink-soft: #423c31; }
+body::before { /* damp and soot gather on the deeper sheets */
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: var(--stain); background-size: 520px 520px; background-position: 140px 60px;
+  opacity: var(--age); transition: opacity 1.2s;
+}
+#app { position: relative; z-index: 1; }
+
+/* ---------- illuminated initials ---------- */
+.illum::first-letter {
+  color: var(--card); background: var(--rubric); padding: 0 .13em .03em; margin-right: .07em;
+  box-shadow: inset 0 0 0 2px var(--rubric), inset 0 0 0 3.5px var(--card);
+}
+.title .logo .rubric {
+  display: inline-block; color: var(--card); background: var(--rubric); padding: .02em .09em .06em; margin-right: .05em; line-height: .9;
+  box-shadow: inset 0 0 0 4px var(--rubric), inset 0 0 0 6px var(--card);
+}
+.logo { letter-spacing: .01em; }
+h1, h2, h3 { letter-spacing: .01em; }
+h1.illum, h2.illum { padding-top: .12em; }
+h1:focus, h2:focus { outline: none; }
+
+/* ---------- buttons, by what they do ---------- */
+.btn { flex-direction: row; align-items: center; gap: 10px; position: relative; }
+.btn-t { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.btn.center { justify-content: center; }
+.btn.center .btn-t { flex: 0 1 auto; align-items: center; text-align: center; }
+.btn-g { flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; }
+.glyph { width: 100%; height: 100%; display: block; }
+.btn b { font-weight: 900; letter-spacing: .01em; }
+
+/* plate: commits the main action. Solid ink with notched corners. */
+.btn[data-kind="plate"], .btn[data-kind="plate"]:hover:not(:disabled) {
+  --cut: 8px; --plate: var(--ink); --glyph-cut: var(--ink);
+  border: 0; color: var(--card); box-shadow: none; padding: 10px 16px;
+  background:
+    linear-gradient(135deg, transparent var(--cut), var(--plate) 0) top left / 51% 51% no-repeat,
+    linear-gradient(225deg, transparent var(--cut), var(--plate) 0) top right / 51% 51% no-repeat,
+    linear-gradient(315deg, transparent var(--cut), var(--plate) 0) bottom right / 51% 51% no-repeat,
+    linear-gradient(45deg, transparent var(--cut), var(--plate) 0) bottom left / 51% 51% no-repeat;
+  filter: drop-shadow(3px 3px 0 rgba(36, 33, 28, .34));
+}
+.btn[data-kind="plate"]::after { content: ''; position: absolute; inset: 4px 12px; border-block: 1px solid rgba(246, 239, 220, .32); pointer-events: none; }
+.btn[data-kind="plate"] small { color: #d6cbb2; }
+.btn[data-kind="plate"]:hover:not(:disabled) { --plate: #3a352d; }
+.btn[data-kind="plate"]:active:not(:disabled) { transform: translate(2px, 2px); filter: none; box-shadow: none; }
+.btn[data-kind="plate"]:disabled { filter: none; border: 0; }
+.btn[data-kind="plate"].small { --cut: 6px; }
+
+/* chit: one choice among several. Printed block with an inked glyph well. */
+.btn[data-kind="chit"] .btn-g {
+  width: 34px; height: 34px; padding: 6px; margin: -3px 0 -3px -6px; background: var(--ink); color: var(--card); --glyph-cut: var(--ink);
+}
+.btn[data-kind="chit"]:disabled .btn-g { background: var(--ink-soft); }
+
+/* ticket: a fatal move. Red, with perforated ends. */
+.btn[data-kind="ticket"] {
+  background: var(--card); color: var(--rubric); border: 0; border-block: 2.5px solid var(--rubric); box-shadow: none; padding-inline: 22px; --glyph-cut: var(--card);
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 51% 14px repeat-y, radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 100% 0 / 51% 14px repeat-y;
+  mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 51% 14px repeat-y, radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 100% 0 / 51% 14px repeat-y;
+}
+.btn[data-kind="ticket"]::after { content: ''; position: absolute; inset: 5px 12px; border-inline: 1.5px dashed var(--rubric); pointer-events: none; opacity: .6; }
+.btn[data-kind="ticket"] small { color: var(--ink-soft); }
+.btn[data-kind="ticket"]:hover:not(:disabled) { background: #fbe9e2; }
+.btn[data-kind="ticket"]:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.btn[data-kind="ticket"]:focus-visible { outline-offset: -6px; }
+
+/* tag: a price. A luggage tag with a punched hole and a coin. */
+.btn[data-kind="tag"] {
+  background: var(--card); color: var(--ink); border: 2px solid var(--ochre); border-radius: 18px 3px 3px 18px;
+  box-shadow: 3px 3px 0 rgba(121, 80, 12, .45); padding: 6px 8px 6px 30px; min-height: 46px;
+}
+.btn[data-kind="tag"]::before { /* the string hole */
+  content: ''; position: absolute; left: 9px; top: 50%; width: 9px; height: 9px; translate: 0 -50%; border-radius: 50%;
+  border: 2px solid var(--ochre); background: var(--page);
+}
+.btn[data-kind="tag"].primary { background: var(--ochre); color: var(--card); }
+.btn[data-kind="tag"].primary:hover:not(:disabled) { background: #8d5e10; }
+.btn[data-kind="tag"]:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+.btn[data-kind="tag"]:disabled { border-style: dashed; box-shadow: none; }
+.btn[data-kind="tag"] .btn-g { width: 20px; height: 20px; }
+.btn[data-kind="tag"] .btn-t { align-items: flex-start; text-align: left; }
+.coin {
+  flex: 0 0 auto; min-width: 32px; height: 32px; padding: 0 5px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--card); color: var(--ochre); border: 2px solid var(--ochre); box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--ochre);
+  font-family: var(--f-num); font-size: 19px; line-height: 1;
+}
+.btn[data-kind="tag"].small { padding-block: 4px; }
+
+/* door: leaves a place. Arched, with a threshold. */
+.btn[data-kind="door"] {
+  border-radius: 20px 20px 2px 2px; border: 2px solid var(--ink); border-bottom: 6px double var(--ink); padding: 9px 18px 7px;
+}
+.btn[data-kind="door"].primary { --glyph-cut: var(--ink); border-bottom-color: var(--card); outline: 2px solid var(--ink); outline-offset: 0; }
+.btn[data-kind="door"].primary:focus-visible { outline: 3px solid var(--grid); outline-offset: 3px; }
+.btn[data-kind="door"].small { padding: 6px 14px 5px; }
+.btn[data-kind="door"]:disabled { border-style: dashed; border-bottom-style: dashed; border-bottom-width: 2px; }
+
+/* notice: pinned to the board. */
+.btn[data-kind="notice"] {
+  background: #fbf5e3; border: 1.5px solid var(--ink); box-shadow: 2px 4px 0 rgba(36, 33, 28, .22); rotate: -.7deg; padding-top: 14px;
+}
+.btn[data-kind="notice"]::before { /* the tack */
+  content: ''; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; translate: -50% 0; border-radius: 50%;
+  background: var(--rubric); border: 1.5px solid var(--ink); box-shadow: 1px 2px 0 rgba(36, 33, 28, .3);
+}
+.btn[data-kind="notice"]:hover:not(:disabled) { rotate: 0deg; background: #fffaf0; }
+
+/* the cancel button is a round seal */
+.btn.ghosty { border-radius: 50%; width: 46px; height: 46px; min-height: 46px; padding: 12px; justify-content: center; }
+.btn.ghosty .glyph { width: 18px; height: 18px; }
+
+/* margin notes: asides are underlined ink, not boxes */
+.link { color: var(--ink); text-decoration: underline wavy var(--grid); text-decoration-thickness: 1.5px; text-underline-offset: 4px; font-weight: 700; }
+.link:hover { color: var(--grid); }
+.link[aria-pressed="true"] { color: var(--grid); }
+
+/* ---------- route: a trail drawn in the margin ---------- */
+.run-route { padding-bottom: 20px; }
+.run-route li { position: relative; }
+.run-route li:not(:last-child)::after { border-top: 2px dashed var(--ink-soft); }
+.run-route li:last-child .route-number { border-radius: 50%; border: 3px double var(--ink-soft); width: 29px; height: 29px; }
+.run-route .current .route-number { font-family: var(--f-num); font-size: 16px; }
+.route-floors { position: absolute; left: 0; top: 100%; width: 25px; margin-top: 6px; display: flex; justify-content: center; gap: 3px; }
+.route-floors i { width: 6px; height: 6px; border: 1px solid var(--grid); background: var(--card); }
+.route-floors i.done { background: var(--grid); }
+.route-floors i.here { background: var(--card); outline: 1.5px solid var(--grid); outline-offset: 1px; }
+
+/* ---------- the dungeon pile and card backs ---------- */
+.pile, .card.back {
+  background-color: var(--card);
+  background-image:
+    repeating-linear-gradient(45deg, var(--grid) 0 1.4px, transparent 1.4px 6px),
+    repeating-linear-gradient(-45deg, var(--grid) 0 1.4px, transparent 1.4px 6px);
+  background-size: auto;
+}
+.pile {
+  display: inline-block; vertical-align: middle; width: 20px; aspect-ratio: 5 / 7; margin: 0 12px 4px 0; border: 1.5px solid var(--ink); border-radius: 2px;
+  box-shadow: 2px 2px 0 -.5px var(--card), 2px 2px 0 1px var(--ink), 4px 4px 0 -.5px var(--card), 4px 4px 0 1px var(--ink);
+}
+.card.back::after { border: 2px solid var(--ink); inset: 5cqw; }
+
+/* ---------- lairs are ruled in red ---------- */
+.room.is-lair .map-floor { border-color: var(--rubric); box-shadow: inset 0 0 0 3px var(--page), inset 0 0 0 4.5px var(--rubric); }
+.room.is-lair .map-floor::before { border-color: var(--rubric); }
+.room.is-lair .map-floor::after { color: var(--rubric); }
+.room.is-lair .roomhead .muted { color: var(--rubric); font-weight: 700; }
+
+/* ---------- marks on cards ---------- */
+.badge[class*="mark-"] { letter-spacing: .01em; }
+.badge.mark-gild { color: var(--ochre); }
+.badge.mark-hone { color: var(--grid); }
+.badge.mark-keen { color: var(--grid); border-style: double; border-width: 3px; }
+.badge.mark-hallow { color: var(--green); }
+.badge.mark-marked { color: var(--card); background: var(--rubric); border-color: var(--rubric); }
+.badge.mark-echo { color: var(--ink); border-style: dashed; }
+.card.m-hone { box-shadow: 0 0 0 1.5px var(--grid), 2px 3px 0 rgba(36, 33, 28, .38); border-color: var(--grid); }
+.card.m-keen { box-shadow: 0 0 0 1.5px var(--card), 0 0 0 3.5px var(--grid), 3px 5px 0 2px rgba(36, 33, 28, .3); border-color: var(--grid); }
+.card.m-hallow { box-shadow: 0 0 0 1.5px var(--green), 2px 3px 0 rgba(36, 33, 28, .38); border-color: var(--green); }
+.card.m-marked { box-shadow: 0 0 0 2px var(--rubric), 2px 3px 0 rgba(36, 33, 28, .38); border-color: var(--rubric); }
+.card.m-echo { box-shadow: 4px 4px 0 -1px var(--card), 4px 4px 0 .5px var(--ink), 8px 8px 0 -1px var(--card), 8px 8px 0 .5px var(--ink-soft); }
+.card.mini.m-echo { box-shadow: 2px 2px 0 -1px var(--card), 2px 2px 0 .5px var(--ink), 4px 4px 0 -1px var(--card), 4px 4px 0 .5px var(--ink-soft); }
+.card.mini .badge { font-size: 9px; padding: 0 2px; }
+.mark-line { margin-top: 3px; }
+.mark-line .badge { font-size: 12px; margin-right: 4px; }
+
+/* ---------- relics: three tiers ---------- */
+.r-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; }
+.relic .r-name { font-family: var(--f-display); font-weight: 400; font-size: 20px; line-height: 1.1; }
+.r-desc, .r-curse, .r-state { display: block; }
+.relic .tier-stamp, .tier-stamp {
+  font-family: var(--f-body); font-size: 12px; font-weight: 900; line-height: 1.35; padding: 0 5px; border: 1.5px solid currentColor; rotate: -2deg; letter-spacing: .02em;
+}
+.t-rare .tier-stamp { color: var(--grid); }
+.t-legendary .tier-stamp { color: var(--rubric); }
+.relic .r-curse, .r-curse { color: var(--rubric); font-weight: 700; }
+.r-curse::before { content: 'Curse: '; }
+.relic .r-state, .r-state { font-size: 13px; color: var(--ink-soft); font-style: italic; }
+.tags { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 3px; }
+.relic .tags i, .tags i { font-style: normal; font-size: 12px; color: var(--ink-soft); border-bottom: 1.5px dotted var(--ink-soft); line-height: 1.3; }
+.t-rare .r-icon, .r-icon.t-rare { border: 3px double var(--grid); }
+.t-legendary .r-icon, .r-icon.t-legendary { border: 2px solid var(--rubric); box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--ochre); margin: 3px; }
+.relic.fired .r-icon { outline: 2px solid var(--grid); outline-offset: 2px; }
+
+.offer.relic-offer .r-icon { grid-row: auto; }
+.offer .r-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.offer .r-desc { font-size: 15px; color: var(--ink-soft); }
+.offer .r-curse { font-size: 15px; }
+.offer .btn { align-self: end; }
+.offer.t-rare { border: 3px double var(--grid); }
+.offer.t-legendary { border: 2px solid var(--rubric); box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ochre), 5px 7px 0 2px rgba(36, 33, 28, .25); }
+.starter-offer .r-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.starter-offer .r-desc { color: var(--ink-soft); }
+
+/* the curio case: a glass-fronted cabinet */
+.curio {
+  position: relative; margin-top: 24px; padding: 16px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 4px;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .42) 0 9%, transparent 9% 24%, rgba(255, 255, 255, .22) 24% 29%, transparent 29%),
+    repeating-linear-gradient(0deg, rgba(36, 33, 28, .05) 0 1px, transparent 1px 7px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px 22px; align-items: center;
+}
+.curio-h h2 { font-size: 30px; }
+.curio .offer { max-width: 480px; }
+.curio-locked { margin-top: 16px; padding: 10px 12px; border: 1.5px dashed var(--ink-soft); }
+
+/* ---------- first-run margin notes ---------- */
+.margin-note {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: start; margin: 0 0 14px; padding: 10px 12px 4px;
+  background: #fbf5e3; border-left: 5px solid var(--grid); border-block: 1px solid var(--ink-faint); rotate: -.25deg;
+}
+.margin-note p { font-style: italic; }
+.note-g { width: 22px; height: 22px; color: var(--grid); margin-top: 2px; }
+.note-acts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.cap-note { display: block; margin-top: 5px; font-size: 13px; color: var(--rubric); }
+.sound-toggle { min-height: 44px; }
+.run-options { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+
+/* ---------- run over and victory: an obituary and a charter ---------- */
+.notice-sheet {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px 22px 20px;
+  background-color: var(--card); background-image: var(--fiber); background-size: 260px 260px;
+}
+.obituary .notice-sheet { border: 7px solid var(--ink); outline: 1.5px solid var(--ink); outline-offset: 4px; margin: 6px; }
+.charter .notice-sheet { border: 3px double var(--ochre); box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ochre); margin: 6px; }
+.sheet-stamp {
+  position: absolute; right: 14px; top: 12px; font-family: var(--f-display); font-size: 24px; line-height: 1; color: var(--rubric);
+  border: 3px solid currentColor; padding: 3px 10px 4px; rotate: 8deg; opacity: .85;
+}
+.charter .sheet-stamp { color: var(--ochre); }
+.notice-sheet .tagline { padding-right: 130px; }
+.sheet-rows { margin: 0; border-top: 3px double var(--ink); }
+.sheet-rows div { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--ink-faint); }
+.sheet-rows dt { color: var(--ink-soft); }
+.sheet-rows dd { margin: 0; font-weight: 700; text-align: right; }
+.relic-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 6px; }
+.share-fallback textarea { width: 100%; font: inherit; font-size: 15px; padding: 8px; color: var(--ink); background: var(--card); border: 1px solid var(--ink); resize: vertical; }
+
+/* ---------- codex ---------- */
+.codex h3 { font-size: 25px; border-bottom: 3px double var(--ink); padding-bottom: 4px; margin-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 20px; }
+.codex .relic.unfound .r-icon { opacity: .4; }
+.codex .relic.found .r-state { color: var(--grid); font-style: normal; font-weight: 700; }
+.codex-marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px 20px; }
+.codex-marks > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 1px 10px; align-items: start; font-size: 15px; }
+.codex-marks .badge { justify-self: start; font-size: 13px; }
+.codex-marks small { grid-column: 2; color: var(--ink-soft); font-size: 13px; }
+.codex .btn { align-self: flex-start; }
+
+/* ---------- effects use the numeral face so figures read at a glance ---------- */
+.pop { font-family: var(--f-num); letter-spacing: .01em; }
+
+@media (max-width: 700px) {
+  .curio { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .starter-offer .r-icon { grid-row: auto; }
+  .notice-sheet { padding: 20px 14px 16px; }
+  .sheet-stamp { font-size: 19px; right: 8px; top: 8px; }
+  .notice-sheet .tagline { padding-right: 100px; }
+  .btn[data-kind="chit"] .btn-g { width: 30px; height: 30px; padding: 5px; }
+  .pile { width: 15px; margin: 0 9px 0 0; align-self: center; }
+}
+
+.r-name .tier-stamp { margin-left: 9px; align-self: center; }
+.hud-where .label, .starter-screen > .label { margin-bottom: 3px; }

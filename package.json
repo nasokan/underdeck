@@ -13,6 +13,9 @@
     "playtest": "tsx scripts/playtest.ts"
   },
   "devDependencies": {
+    "@fontsource/germania-one": "^5.3.1",
+    "@fontsource/new-rocker": "^5.3.1",
+    "@fontsource/overlock": "^5.3.1",
     "@types/node": "^20.17.10",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",

@@ -24,19 +24,33 @@ the same two materials: paper and ink.
 Light only. Red and blue never decorate; each one means something (harm vs. score).
 
 ## Type
-- **Pirata One**: the dungeon face. Logo, floor and room names, card names, boss names.
-  Never for running text, buttons or numbers (its numerals are hard to tell apart).
-- **Atkinson Hyperlegible**: everything people read or press, and every number. Built for legibility at small sizes,
-  which matters for the card tips and the phone action bar.
+All three faces ship inside the build through `@fontsource` (see `src/main.ts`), so the page never falls back to a system serif.
+- **New Rocker**: the dungeon face. Logo, floor and room names, card names, relic names, stamps. Never for running text or buttons.
+- **Overlock**: everything people read or press. A humanist face with a little flare, legible at the sizes of card tips and the phone action bar. Buttons use its black weight.
+- **Germania One**: large numerals only (card ranks, HP, Glory, gold, Fury, coin prices). Small inline numbers stay in Overlock.
 - Labels are sentence case in the body face. No tracked all-caps micro-labels.
+- Headings with the class `illum` get an illuminated initial: a red block with a paper letter, like a rubricated manuscript.
 
 ## Components
 - **Room**: a map room with a hatched-rock frame, a 3px ink wall and a graph-paper floor. The door gap at the top is where cards come in.
 - **Health**: a row of tick boxes, as on a character sheet. Filled boxes are HP you have; lost HP is struck through in red.
 - **Glory**: a ruler. Tick marks every tenth of the target, filled with blue hatching.
-- **Buttons**: printed blocks. Square corners, 2px ink border, a hard offset shadow that the button presses into. The primary button is solid ink with paper text. Fatal moves use a red border.
+- **Buttons**: the form says what kind of act it is. `ui.ts` `btn()` sets `data-kind`; the forms live in `src/illuminated.css`.
+  - *Plate*: commits the main action. Solid ink with notched corners.
+  - *Chit*: one choice among several. A printed block with an inked glyph well (`src/glyphs.ts`).
+  - *Ticket*: a fatal move. Red, with perforated ends.
+  - *Tag*: a price. A luggage tag with a punched hole and a coin showing the cost.
+  - *Door*: leaves a place (flee, descend, leave the stall). Arched, with a threshold.
+  - *Notice*: pinned to the board with a red tack (daily dungeon, share).
+  - Cancel is a round seal. Asides (view deck, codex, sound) are wavy-underlined ink, not boxes.
+- **The page ages**: `html[data-depth]` darkens the paper and raises the stain layer from Depth 3 down. Lairs rule the room in red.
+- **Relics**: common relics have a plain icon frame, rare a blue double rule with a Rare stamp, legendary a red and ochre frame with a Legendary stamp. Curses are written in red. Tags are dotted-underline words.
+- **Marks**: a badge in the card's top-right strip plus a border treatment per mark (ochre Gilded, blue Honed, double blue Keen, green Hallowed, red Marked, a stacked shadow for Echo).
+- **Curio case**: a glass-fronted cabinet in the shop for the one rare or legendary relic.
+- **Margin notes**: first-run hints, in italics with a quill and a blue rule. One at a time, dismissable for good.
+- **End sheets**: a black-bordered obituary notice for a death, an ochre charter for a win, each with a tilted stamp.
 - **Sections**: separated by double rules, like a ledger. There are no rounded panels with borders.
-- **Popups**: rubber stamps (Pirata One, boxed, tilted a few degrees), red for harm, blue for Glory, ochre for gold.
+- **Popups**: rubber stamps (New Rocker, boxed, tilted a few degrees), red for harm, blue for Glory, ochre for gold.
 - **Modals**: a sheet of card stock on a dimmed map, with no blur and no glow.
 
 ## Ruled out

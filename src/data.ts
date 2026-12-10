@@ -19,7 +19,7 @@ export const FLOORS = ['Hall', 'Vault', 'Lair'] as const;
 export const BASE_TARGETS = [35, 60, 90];
 export const GROWTH = 1.45;
 // A gentle extra scoring demand starts only after the opening four Depths.
-export const LATE_GROWTH = 1.05;
+export const LATE_GROWTH = 1.11;
 // Curio cases with rare and legendary relics open from this Depth.
 export const CURIO_DEPTH = 3;
 export const LEGENDARY_ODDS = 0.35;

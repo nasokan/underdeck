@@ -89,8 +89,9 @@ export function chooseMove(real: Game): Choice {
   return { type: 'resolve', id: real.f.room[0].c.id, mode: 'brawl' };
 }
 const rank: Record<RelicKey, number> = { irongut: 10, whetstone: 9, packrat: 10, exec: 9, trophy: 8, hoarder: 7, scavenger: 6, tooth: 4, bloodletter: 4, duelist: 3, cloak: 5, glass: 0, blood: -10,
-  nail: 12, seal: 9, quarter: 9, midas: 9, burin: 8, censer: 6, scribe: 6, tithe: 5,
-  thorns: 2, phylactery: 12, kingsbane: 9, brand: 10, reliquary: 9, die: 7 };
+  // Curios: the planner mostly loses by falling short of Glory late, so defensive curios rank below the common Glory engines.
+  nail: 6, seal: 5, quarter: 6, midas: 6, burin: 7, censer: 4, scribe: 6, tithe: 5,
+  thorns: 2, phylactery: 6, kingsbane: 7, brand: 8, reliquary: 6, die: 4 };
 export type ShopChoice = {
   type: 'buyRelic';
   index: number;
@@ -140,7 +141,7 @@ export function shop(g: Game, onAction?: (action: ShopChoice, g: Game) => void) 
     takeGood(tonic);
   const offers = sh.relics.map((o, i) => ({ o, i, rank: rank[o.k] + (o.k === 'hoarder' ? Math.min(6, g.gold / 6) : 0) })).sort((a, b) => b.rank - a.rank);
   for (const { o, i, rank: r } of offers) {
-    if (o.sold || r < 3)
+    if (o.sold || r < 3 || (o.curio && g.gold < RELICS[o.k].cost + 8))
       continue;
     if (g.relics.length === 5) {
       const worst = [...g.relics].sort((a, b) => rank[a] - rank[b])[0];

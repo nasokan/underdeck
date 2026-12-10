@@ -110,11 +110,11 @@ describe('late-depth scoring', () => {
   it('keeps the opening four Depths unchanged and adds a bounded late target premium', () => {
     const oldTarget = (depth: number, floor: number) => Math.round((([35, 60, 90][floor] * 1.45 ** (depth - 1))) / 5) * 5;
     for (let d = 1; d <= 4; d++) for (let f = 0; f < 3; f++) expect(floorTarget(d, f)).toBe(oldTarget(d, f));
-    expect(floorTarget(5, 2)).toBe(420);
-    expect(floorTarget(8, 2)).toBe(1475);
+    expect(floorTarget(5, 2)).toBe(440);
+    expect(floorTarget(8, 2)).toBe(1840);
     for (let d = 5; d <= 8; d++) for (let f = 0; f < 3; f++) {
       expect(floorTarget(d, f)).toBeGreaterThan(oldTarget(d, f));
-      expect(floorTarget(d, f)).toBeLessThanOrEqual(oldTarget(d, f) * 1.23);
+      expect(floorTarget(d, f)).toBeLessThanOrEqual(oldTarget(d, f) * 1.11 ** (d - 4) + 8);
     }
   });
   it('caps Hoarder at 20 per completed room without spending the held gold', () => {
