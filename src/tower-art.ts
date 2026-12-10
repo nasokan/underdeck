@@ -160,7 +160,7 @@ function acolyte(): string {
   const candle = P('pi', 'M66.4 38 H71.6 V58 H66.4Z', sw(1.3)) + ln('M69 38 V35', 1) + flame(69, 31) + ln(rays(69, 28, 8.6, 12, 7, 180, 360), 1) +
     P('ink', 'M63 58 H75 L73 61.6 H65Z');
   const right = arm('M61 41 L66 52 L68.4 60', 7) + candle + hand(68.8, 59);
-  const left = arm('M39 41 L37 53 L45 58', 7) + hand(46, 58);
+  const left = ln('M31 93 V27', 2.8) + C('ink', 31, 25, 3.4) + C('paper', 30.2, 24.2, 0.9) + arm('M39 41 L33 50 L32 57', 7) + hand(31.4, 58);
   return svg('art-order art-c1', shadow(50, 25) + robe() + stole + left + hood + face(27) + right);
 }
 
@@ -169,9 +169,8 @@ function priest(): string {
   const hair = P('ink', 'M41.6 27 C39.6 21 41.6 16.6 44.6 15.6 L44.4 22.6Z M58.4 27 C60.4 21 58.4 16.6 55.4 15.6 L55.6 22.6Z') + P('ink', 'M44.6 31.6 Q50 39.6 55.4 31.6 Q50 34.6 44.6 31.6Z');
   const stole = P('acc', 'M41.6 36.6 L46.6 35 L46 82 H40.6Z M58.4 36.6 L53.4 35 L54 82 H59.4Z') + ln('M40.6 82 H46 M54 82 H59.4', 1) +
     cut('M42.4 74 H45 M55 74 H57.6', 1.1) + ln('M36.6 58 Q50 62 63.4 58', 2);
-  const book = P('pi', 'M24 54 L40 50 L42 68 L26 72Z', sw(1.5)) + ln('M32 52 L34 70', 1.1) + P('acc', 'M35.6 55 H39 V63.4 H35.6Z') +
-    cut('M36.6 57.6 H38 M36.6 60.4 H38', 0.6) + ln('M27 59 L31 58 M27.6 63 L31.4 62', 0.8);
-  const left = arm('M39 41 L33 52 L35 62', 7) + book + hand(35.4, 62.6);
+  const mace = ln('M30 90 V38', 2.8) + C('ink', 30, 33, 5) + ln(rays(30, 33, 4.6, 8, 8, 22.5, 382.5), 2) + C('paper', 28.8, 31.8, 1) + C('ink', 30, 91, 1.8);
+  const left = mace + arm('M39 41 L33 50 L31 58', 7) + hand(30.6, 59);
   const blessing = g('a-limb', arm('M61 41 L69.4 37 L72 26', 7) + P('pi', 'M69 26 V17.6 Q69 16 70.4 16 Q71.8 16 71.8 17.6 V15.6 Q71.8 14 73.2 14 Q74.6 14 74.6 15.6 V22 L76.6 20.4 Q78 19.6 78.6 21 L75.6 27.6 Q72 29.6 69 26Z', sw(1.2)), ' style="transform-origin:61px 41px"') +
     acl(rays(73, 17, 9, 14, 7, 200, 340), 1.5);
   return svg('art-order art-c2', shadow(50, 26) + robe(1) + stole + face(25) + hair + left + blessing);
@@ -229,6 +228,67 @@ function herald(): string {
   return svg('art-order art-b3', shadow(50, 28) + legs(2) + tabard + left + face(25, false) + C('ink', 52.6, 30.6, 1.4) + hat + g('a-limb', flag + horn + right, ' style="transform-origin:56px 31px"'));
 }
 
+// ---------------------------------------------------------------- captains (one per order, value 12)
+
+/** Warriors: the Standard-Bearer. A great banner in one hand, a sword in the other. */
+function standardBearer(): string {
+  const pole = ln('M27 96 V3', 3) + C('pi', 27, 2.6, 2.6, 1.3);
+  const flag = g('a-limb', P('acc', 'M28.6 5 H50 L45 12 L51 19 L45 26 L50 33 H28.6Z') + ln('M28.6 5 H50 L45 12 L51 19 L45 26 L50 33 H28.6', 1.4) +
+    P('paper', 'M36 12 L42 19 L36 26 L31.6 19Z') + C('ink', 36.4, 19, 1.9), ' style="transform-origin:28px 22px"');
+  const torso = P('ink', 'M40 46 Q52 40 64 46 L66 70 H38Z') + P('acc', 'M46 45 H58 L60 69 H44Z') + P('paper', 'M49 51 H55 L52 58Z') + ln('M38.4 63 H65.6', 3.2);
+  const helm = P('ink', 'M43 22 Q52 14 61 22 L62.6 42 Q52 46 41.4 42Z') + P('paper', 'M45 29 H59 V33 H53.4 V40 H50.6 V33 H45Z') + g('a-eyes', C('ink', 48.4, 31, 1) + C('ink', 55.6, 31, 1)) +
+    P('acc', 'M52 18 C54 11 62 10 68 14 C63 15 61 17 60 20Z') + ln('M52 18 C54 11 62 10 68 14', 1.1);
+  const legsS = g('', legs(2), ' transform="translate(2 5)"');
+  const left = arm('M49 49 L36 54 L28 47', 6.6) + hand(27.4, 46.6, 3.3);
+  const sword = g('a-blade', P('pi', 'M78.4 58 L82.6 58 L82 84 L80.5 89 L79 84Z', sw(1.4))) + ln('M74 57 H87', 3) + ln('M80.5 56 V50', 2.8);
+  const right = arm('M63 48 L74 52 L80 51', 6.6) + sword + hand(80.6, 52.6, 3.2);
+  return svg('art-order art-cap art-cap-w', shadow(56, 30) + pole + g('', legsS + torso + helm + right, ' transform="translate(8 0)"') + flag + left);
+}
+
+/** Paladins: the Bulwark. A crenellated shield as wide as a gate, a hammer over it. */
+function bulwarkCaptain(): string {
+  const cape = P('hatch', 'M24 30 L14 92 H86 L76 30Z') + ln('M24 30 L14 92 M76 30 L86 92', 1.4);
+  const helm = P('ink', 'M40 6 Q50 0 60 6 L62 27 H38Z') + P('paper', 'M43 13 H57 V17 H43Z') + g('a-eyes', C('ink', 46.4, 15, 1) + C('ink', 53.6, 15, 1)) + cut('M50 3 V11', 1) +
+    P('pi', 'M40 6 L37 -1 L43 2 L46.6 -3 L50 2 L53.4 -3 L57 2 L63 -1 L60 6Z', sw(1.3)) + C('acc', 50, 3.4, 1.3);
+  const hammer = g('a-limb', ln('M80 60 L86 16', 3) + P('pi', 'M76 6 L96 9 L94.6 21 L74.6 18Z', sw(1.7)) + ln('M81 7 L79.6 18.6 M91 8.4 L89.6 20', 1) + P('ink', 'M72 32 L82 28 L86 44 L76 48Z'), ' style="transform-origin:80px 60px"');
+  const feet = P('ink', 'M32 89 H46 V95 H28 Q28 90 32 89Z M54 89 H68 Q72 90 72 95 H54Z');
+  const shield = P('pi', 'M18 36 V28 H26 V33 H34 V28 H42 V33 H58 V28 H66 V33 H74 V28 H82 V36 V70 Q82 84 50 93 Q18 84 18 70Z', sw(2.8)) +
+    P('acc', 'M20 44 H80 V56 H20Z') + ln('M20 44 H80 M20 56 H80', 1.1) +
+    P('ink', 'M42 82 V62 H38.6 V57 H43 V59.6 H47.6 V57 H52.4 V59.6 H57 V57 H61.4 V62 H58 V82Z') + P('paper', 'M47.6 82 V74 Q50 70 52.4 74 V82Z') +
+    P('hatch', 'M21.6 59 H36 V84 Q24 79 21.6 70Z M64 59 H78.4 V70 Q76 79 64 84Z') + C('ink', 24, 39.6, 1.1) + C('ink', 76, 39.6, 1.1) + C('paper', 30, 50, 1.3) + C('paper', 70, 50, 1.3) + C('paper', 50, 50, 1.6);
+  return svg('art-order art-cap art-cap-p', shadow(50, 34) + cape + feet + P('ink', 'M30 26 Q50 16 70 26 V40 H30Z') + helm + hammer + shield);
+}
+
+/** Clerics: the Hospitaller. Half armour under the robe, a satchel, a lantern held high. */
+function hospitaller(): string {
+  const robeH = P('ink', 'M36 40 Q50 33 64 40 L73 93 H27Z') + P('acc', 'M44 39 H56 L58 93 H42Z') + ln('M44 39 L42 93 M56 39 L58 93', 1) +
+    P('paper', 'M47.6 50 H52.4 V55.6 H58 V60.4 H52.4 V72 H47.6 V60.4 H42 V55.6 H47.6Z') + cut('M33 62 L29 90 M67 62 L71 90', 1.1);
+  const pauldron = E('ink', 34.6, 43, 7, 5.6) + E('ink', 65.4, 43, 7, 5.6) + cut('M30 42 Q34.6 38.6 39.6 41 M60.4 41 Q65.4 38.6 70 42', 1.1);
+  const coif = P('ink', 'M40 27 C40 11 60 11 60 27 C60 34 56 38.6 50 38.6 C44 38.6 40 34 40 27Z') + face(27) + P('ink', 'M42.6 21 Q50 15.6 57.4 21 L57.4 18 Q50 12.6 42.6 18Z');
+  const lantern = g('a-limb', arm('M65 44 L75 36 L77 26', 6.4) + ln('M77 24 V17', 1.5) + P('ink', 'M71 8 L77 3 L83 8 V10 H71Z') + P('pi', 'M71.6 10 H82.4 V23 H71.6Z', sw(1.5)) + P('ink', 'M70 23 H84 V25.6 H70Z') +
+    flame(77, 19.6, 0.75) + acl(rays(77, 14, 11, 16.6, 9, 170, 370), 1.5) + hand(77, 26.6, 3), ' style="transform-origin:65px 44px"');
+  const satchel = ln('M62 42 L34 66', 1.8) + P('pi', 'M23 62 H41 V79 Q32 82 23 79Z', sw(1.7)) + P('ink', 'M23 62 H41 V68 Q32 72 23 68Z') + C('paper', 32, 68.6, 1.3);
+  const left = arm('M35 45 L28 56 L31 63', 6.4) + hand(31.6, 63.6, 3);
+  return svg('art-order art-cap art-cap-c', shadow(50, 30) + robeH + pauldron + satchel + left + coif + lantern);
+}
+
+/** Bards: the Skald. A fur mantle, a long beard, a lyre raised mid-verse. */
+function skald(): string {
+  const mantle = P('ink', 'M30 40 Q50 30 70 40 L76 70 Q64 62 50 70 Q36 62 24 70Z') + cut('M33 46 l3 6 l3 -6 l3 6 l3 -6 M55 46 l3 6 l3 -6 l3 6 l3 -6 M30 60 l3 5 l3 -5 M64 60 l3 5 l3 -5', 1.1);
+  const tunicS = P('ink', 'M38 44 H62 L66 80 L58 77 L50 81 L42 77 L34 80Z') + P('acc', 'M50 44 H62 L66 80 L58 77 L50 81Z') + ln('M50 44 V81', 1) + ln('M36 66 H64', 2.6);
+  const head = face(26, false) + P('ink', 'M41 23 C39 10 61 10 59 23 C56 18.6 53 17.6 50 17.6 C47 17.6 44 18.6 41 23Z') + P('acc', 'M40.6 19 H59.4 V21.6 H40.6Z') +
+    P('pi', 'M43.6 30 Q43 44 50 52 Q57 44 56.4 30 Q50 34.6 43.6 30Z', sw(1.3)) + ln('M47.6 36 V45 M50 36 V48.6 M52.4 36 V45', 0.8) + E('ink', 50, 31.6, 2, 1.5);
+  const lyre = g('a-limb', arm('M66 42 L76 34 L78 26', 6.4) + P('pi', 'M70 4 C66 14 70 22 78 24 C86 22 90 14 86 4 L83 5 C85 13 83 18 78 19.6 C73 18 71 13 73 5Z', sw(1.5)) + ln('M68 5 H88', 2.4) +
+    ln('M75.4 6 V20 M78 6 V21 M80.6 6 V20', 0.7) + hand(78, 26, 3), ' style="transform-origin:66px 42px"');
+  const left = arm('M34 42 L24 50 L22 40', 6.4) + hand(21.6, 39, 3);
+  return svg('art-order art-cap art-cap-b', shadow(50, 28) + g('', legs(1), ' transform="translate(0 4)"') + tunicS + mantle + head + left + lyre + note(12, 26, 1) + note(92, 40, 0.8) + note(30, 14, 0.7));
+}
+
+const CAPTAIN_ART: Record<Order, () => string> = { W: standardBearer, P: bulwarkCaptain, C: hospitaller, B: skald };
+export const CAPTAIN_NAMES: Record<Order, string> = { W: 'Standard-Bearer', P: 'Bulwark', C: 'Hospitaller', B: 'Skald' };
+/** The captain of an order. */
+export const captainArt = (order: Order): string => CAPTAIN_ART[order]();
+
 const ORDER_ART: Record<Order, [() => string, () => string, () => string]> = {
   W: [squire, manAtArms, champion],
   P: [shieldBearer, knight, bulwark],
@@ -270,12 +330,80 @@ export const orderEmblem = (order: Order): string => icon(CRESTS[order]);
 
 /** Small pile and status icons on the same 24-unit grid. */
 export const TOWER_ICON = {
+  get coffer() { return COFFER_ICON; },
   deck: icon(P('ink', 'M6 5.6 H20 V22 H6Z') + P('pi', 'M4 2 H17.6 V18.4 H4Z', sw(1.4)) + P('ink', 'M8 15 V8 H9.4 V6.6 H10.6 V8 H11.6 V6.6 H12.8 V8 H13.6 V15Z') + P('paper', 'M10 15 V12 Q10.8 10.6 11.6 12 V15Z')),
   resting: icon(P('ink', 'M12 3 L22 20.6 H2Z') + P('paper', 'M12 9.6 L16 20.6 H8Z') + ln('M12 3 V0.8 M1 20.8 H23', 1.4) + P('acc', 'M12.4 0.6 H17 L15.6 2.2 L17 3.8 H12.4Z')),
   fallen: icon(ln('M5 22.6 V7', 2) + ln('M5 7 L8 2', 2) + P('acc', 'M6.4 9 H19 L15 12.6 L20 16 L13 17 L10 20.6 L6.4 17Z') + ln('M2 22.6 H12', 1.4)),
   guard: icon(P('ink', 'M12 1.6 L21 4.6 V11.6 C21 16.8 17.4 20.6 12 22.6 C6.6 20.6 3 16.8 3 11.6 V4.6Z') + cut('M12 5 V19 M6.4 10.6 H17.6', 1.6)),
   strike: icon(ln('M3 21 L7.4 16.6', 2.8) + ln('M4.6 13.4 L10.6 19.4', 2.2) + P('pi', 'M7.6 14.4 L19.6 2.4 L22 2 L21.6 4.4 L9.6 16.4Z', sw(1.2)) + acl('M14 2 L15 4.6 M20 9 L22.4 10 M17.6 12 L19 14.6', 1.3)),
 } as const;
+
+/** A strongbox, for the Almoner's coffer. */
+export const COFFER_ICON = icon(P('ink', 'M2.6 9 C2.6 5.6 5 4 8 4 H16 C19 4 21.4 5.6 21.4 9 V20.6 H2.6Z') + cut('M2.6 10.6 H21.4 M7.4 4.6 V20 M16.6 4.6 V20', 0.9) + P('pi', 'M10 9 H14 V14.6 H10Z', sw(1)) + C('acc', 12, 11.6, 1));
+
+// ---------------------------------------------------------------- honours (24x24): medals, pennants and keys won on the climb
+
+const medal = (inner: string): string => P('acc', 'M7 1 H11 L12 6 L13 1 H17 L14.6 9 H9.4Z') + ln('M7 1 H11 L12 6 L13 1 H17 L14.6 9 H9.4Z', 0.8) + C('pi', 12, 15, 7.4, 1.5) + inner;
+const HONOURS: Record<string, string> = {
+  // A whetstone under a blade.
+  whet: P('ink', 'M2 17 L5 13 H22 L19.6 21.6 H3.4Z') + cut('M5.6 15.6 H19.4', 0.9) + P('pi', 'M3 11 L17.6 3 L21 2 L19.6 5 L5 13Z', sw(1.1)) + acl('M21 8 L23 7.4 M19.6 10.6 L22 11.6', 1.3),
+  // A pennant on its staff.
+  standard: ln('M5 23 V1.6', 2.2) + P('acc', 'M6.4 3 H22 L17.6 8 L22 13 H6.4Z') + ln('M6.4 3 H22 L17.6 8 L22 13 H6.4', 1) + C('paper', 11, 8, 1.7),
+  // Three chevrons, pointing up the stair.
+  vanguard: P('ink', 'M12 1.6 L21.6 10 V14.6 L12 6.4 L2.4 14.6 V10Z') + P('acc', 'M12 9 L21.6 17.4 V22 L12 13.8 L2.4 22 V17.4Z') + ln('M12 9 L21.6 17.4 V22 L12 13.8 L2.4 22 V17.4Z', 0.8),
+  // A length of battlement.
+  bulwark: P('ink', 'M2 22.4 V8 H6 V11 H10 V8 H14 V11 H18 V8 H22 V22.4Z') + cut('M2 15 H22 M8 15 V22 M16 15 V22 M12 11.6 V15', 0.9) + P('acc', 'M10 22.4 V19 Q12 16.6 14 19 V22.4Z'),
+  // A round shield with a sunburst boss.
+  aegis: C('ink', 12, 12, 10.4) + C('paper', 12, 12, 7.8) + ln(rays(12, 12, 4, 7.4, 8), 1.1) + C('acc', 12, 12, 3) + C('line', 12, 12, 3, 0.9),
+  // An open hymn book.
+  hymnal: P('pi', 'M2 5 C5.6 3.6 9 3.8 12 5.6 C15 3.8 18.4 3.6 22 5 V20 C18.4 18.8 15 19 12 20.6 C9 19 5.6 18.8 2 20Z', sw(1.5)) + ln('M12 5.6 V20.6', 1.2) + ln('M4.6 9 H9.4 M4.6 12 H9.4 M4.6 15 H8', 0.9) +
+    E('acc', 16, 14.6, 1.9, 1.5) + acl('M17.8 14.6 V8.4 L20.4 9.4', 1.2),
+  // A jar of salve with a leaf.
+  salve: P('ink', 'M6 8 H18 V10.6 H17 V20 C17 21.4 16 22.4 14.6 22.4 H9.4 C8 22.4 7 21.4 7 20 V10.6 H6Z') + P('paper', 'M9 13 H15 V19 H9Z') + P('acc', 'M11.2 14 H12.8 V15.2 H14 V16.8 H12.8 V18 H11.2 V16.8 H10 V15.2 H11.2Z') +
+    P('acc', 'M12 7 C10 3.6 13 1 18 1.4 C18 5 15.6 7.4 12 7Z') + ln('M12 7 C13 5 15 3.6 17 2.6', 0.8),
+  // A note that comes round again.
+  encore: ln('M19.6 12 A7.6 7.6 0 1 1 15 5.2', 2) + P('ink', 'M13.4 1.6 L19.4 5 L13.6 8.6Z') + E('acc', 10.6, 14.6, 2.6, 2) + acl('M13 14.6 V8.6', 1.5),
+  // A war drum and sticks.
+  drums: P('ink', 'M4 10 H20 V19 C20 21 16.4 22.6 12 22.6 C7.6 22.6 4 21 4 19Z') + E('pi', 12, 10, 8, 3, 1.4) + cut('M5.6 14 L9 20.6 L12 14.6 L15 20.6 L18.4 14', 0.9) + ln('M3 1.6 L10 8.6 M21 1.6 L14 8.6', 1.8) + C('acc', 3, 1.8, 1.5) + C('acc', 21, 1.8, 1.5),
+  // A marching pack with a bedroll.
+  packs: P('ink', 'M5 9 C5 6.6 7 6 12 6 C17 6 19 6.6 19 9 V20.6 C19 21.8 18 22.6 16.8 22.6 H7.2 C6 22.6 5 21.8 5 20.6Z') + cut('M5.6 12.6 C9 14.4 15 14.4 18.4 12.6', 1) + P('paper', 'M10.4 13 H13.6 V16.6 H10.4Z') +
+    P('acc', 'M3.6 2 H20.4 V6 H3.6Z') + ln('M3.6 2 H20.4 V6 H3.6Z', 0.9) + ln('M8 2 V6 M16 2 V6', 0.9),
+  // A sheaf of wheat.
+  forage: ln('M12 23 V8 M12 20 L6 12 M12 20 L18 12', 1.5) + P('acc', 'M12 1 L14 4.6 L12 8 L10 4.6Z M6 4.6 L8.4 8 L6.4 12 L4 8.4Z M18 4.6 L20 8.4 L17.6 12 L15.6 8Z') +
+    ln('M12 1 L14 4.6 L12 8 L10 4.6Z M6 4.6 L8.4 8 L6.4 12 L4 8.4Z M18 4.6 L20 8.4 L17.6 12 L15.6 8Z', 0.7) + ln('M8.6 18 H15.4', 2.2),
+  // A sealed oath: a medal with a raised hand.
+  oath: medal(P('ink', 'M9.6 19 V13.6 Q9.6 12.8 10.3 12.8 Q11 12.8 11 13.6 V11.2 Q11 10.4 11.7 10.4 Q12.4 10.4 12.4 11.2 V11.6 Q12.4 10.8 13.1 10.8 Q13.8 10.8 13.8 11.6 V15 L15 14 Q15.8 13.6 16 14.4 L14.4 18 Q13.6 19.4 12.4 19.4Z')),
+};
+/** An honour's icon by key. Unknown keys get a plain medal, so a new honour never breaks the page. */
+export const honourArt = (key: string): string => icon(HONOURS[key] ?? medal(C('acc', 12, 15, 3) + C('line', 12, 15, 3, 0.9)));
+export const honourKeys = (): string[] => Object.keys(HONOURS);
+
+// ---------------------------------------------------------------- scenes
+
+/** The camp landing: a fire on the stair, bedrolls, and an arched window on the land far below. 200 x 100. */
+export function campArt(): string {
+  const wall = P('carve', 'M0 0 H200 V100 H0Z') ;
+  const window_ = P('paper', 'M70 78 V34 A30 30 0 0 1 130 34 V78Z') + ln('M70 78 V34 A30 30 0 0 1 130 34 V78Z', 2.6) +
+    C('acc', 112, 30, 7) + ln(rays(112, 30, 9.6, 13.6, 10), 1) +
+    P('hatch', 'M72 62 Q86 50 100 60 Q114 48 128 58 V78 H72Z') + ln('M72 62 Q86 50 100 60 Q114 48 128 58', 1.2) +
+    P('ink', 'M84 70 V64 L87 61 L90 64 V70Z M92 70 V66 H96 V70Z') + ln('M72 70 Q100 66 128 72', 0.8) + ln('M78 24 q3 -3 6 0 q3 -3 6 0 M92 40 q2.4 -2.4 4.8 0 q2.4 -2.4 4.8 0', 0.9) +
+    ln('M100 6 V78', 1.6) + P('ink', 'M64 78 H136 V83 H64Z');
+  const stones = cut('M0 20 H60 M140 20 H200 M0 44 H64 M136 44 H200 M0 68 H64 M136 68 H200 M24 0 V20 M44 20 V44 M16 44 V68 M40 68 V84 M176 0 V20 M156 20 V44 M184 44 V68 M160 68 V84', 0.9);
+  const floor = P('ink', 'M0 84 H200 V100 H0Z') + cut('M0 90 H200', 0.8);
+  const fire = P('ink', 'M30 86 L52 80 M30 80 L52 86') + ln('M29 86 L53 80 M29 80 L53 86', 3) +
+    g('a-liquid', P('acc', 'M41 52 C47 60 51 66 49 74 C48 79 44 81 41 81 C37 81 33 78 33 73 C33 69 35 67 36 64 C37 67 38 68 39.6 69 C38.6 63 39 57 41 52Z') + cut('M41 70 C43 73 43 76 41 78', 1.2));
+  const bedroll = P('pi', 'M150 84 V76 Q150 72 154 72 H182 Q186 72 186 76 V84Z', sw(1.6)) + C('pi', 154, 78, 6, 1.6) + C('line', 154, 78, 2.6, 1) + ln('M166 72 V84 M176 72 V84', 1);
+  const banner = ln('M18 84 V30', 2.2) + P('acc', 'M19.6 32 H36 L32 38 L36 44 H19.6Z') + ln('M19.6 32 H36 L32 38 L36 44 H19.6', 1);
+  const shieldP = P('pi', 'M138 58 H150 V68 Q150 76 144 80 Q138 76 138 68Z', sw(1.6)) + ln('M144 58 V80', 1);
+  return svg('t-camp-art', wall + stones + window_ + floor + banner + fire + shieldP + bedroll, '0 0 200 100');
+}
+
+/** A tall window bearing an order's crest, for the title screen. Lit when the class `lit` is set on a parent. 60 x 100. */
+export function orderWindowArt(order: Order): string {
+  return svg(`t-window-art t-o-${order}`,
+    P('ink', 'M4 100 V34 A26 26 0 0 1 56 34 V100Z') + P('t-glass', 'M9 96 V34 A21 21 0 0 1 51 34 V96Z') + ln('M30 13 V96 M9 62 H51 M9 34 H51', 1.2) +
+    C('pi', 30, 48, 13, 1.6) + `<g transform="translate(19.2 37.2) scale(.9)">${CRESTS[order]}</g>` + P('acc', 'M9 84 H51 V96 H9Z') + ln('M9 84 H51', 1), '0 0 60 100');
+}
 
 // ---------------------------------------------------------------- card back
 
@@ -321,20 +449,6 @@ function ironSteward(): string {
   return svg('art-boss t-boss-steward', shadow(50, 34, 95) + rack + legsS + g('a-body', body + hollow + helm) + armL + armR);
 }
 
-/** Crown room: a crown that wears a robe, with nobody in between. */
-function hollowRegent(): string {
-  const throne = P('hatch', 'M24 96 V26 Q50 10 76 26 V96Z') + ln('M24 96 V26 Q50 10 76 26 V96', 2) + C('pi', 24, 24, 3.4, 1.4) + C('pi', 76, 24, 3.4, 1.4);
-  const robe_ = P('ink', 'M34 46 Q50 38 66 46 L82 96 H18Z') + P('acc', 'M44 44 H56 L60 96 H40Z') + ln('M44 44 L40 96 M56 44 L60 96', 1.1) +
-    P('paper', 'M50 54 L53 58 L50 62 L47 58Z M50 70 L53.6 75 L50 80 L46.4 75Z') + cut('M34 62 L26 92 M66 62 L74 92', 1.2);
-  const ermine = P('pi', 'M30 48 Q50 34 70 48 L68 56 Q50 44 32 56Z', sw(1.5)) + P('ink', 'M38 47 L39 50 L37 50Z M46 43.6 L47 46.6 L45 46.6Z M54 43.6 L55 46.6 L53 46.6Z M62 47 L63 50 L61 50Z');
-  const voidHead = E('hatch', 50, 34, 9, 10) + g('a-eyes', C('acc', 46, 33, 1.6) + C('acc', 54, 33, 1.6));
-  const crown = g('a-body', P('pi', 'M34 26 L32 8 L41 17 L50 3 L59 17 L68 8 L66 26Z', sw(2)) + ln('M34.6 21.6 H65.4', 1.4) +
-    C('acc', 50, 12, 2) + C('ink', 38.6, 16.6, 1.3) + C('ink', 61.4, 16.6, 1.3) + C('pi', 32, 7, 2, 1.1) + C('pi', 50, 2.4, 2, 1.1) + C('pi', 68, 7, 2, 1.1));
-  const sceptre = g('a-limb', ln('M80 92 L74 36', 2.8) + P('pi', 'M74 36 L69 29 L73 22 L79 28Z', sw(1.4)) + C('acc', 73.8, 29, 1.6) + E('hatch', 77, 62, 5, 4) + C('pi', 77, 62, 3.4, 1.3), ' style="transform-origin:80px 92px"');
-  const glove = E('hatch', 24, 66, 5, 4) + C('pi', 24, 66, 3.4, 1.3);
-  return svg('art-boss t-boss-regent', throne + robe_ + ermine + voidHead + crown + glove + sceptre);
-}
-
 /** A boss nobody has drawn yet: a shut tower door under a blank shield. Never breaks the screen. */
 function unknownBoss(): string {
   return svg('art-boss t-boss-unknown',
@@ -342,11 +456,176 @@ function unknownBoss(): string {
     P('pi', 'M38 36 H62 V50 Q62 60 50 66 Q38 60 38 50Z', sw(2)) + P('acc', 'M47 36 H53 V64 L50 66 L47 64Z') + C('ink', 44, 76, 2) + C('ink', 56, 76, 2));
 }
 
-const BOSS_ART: Record<string, () => string> = {
-  // Current stand-in keys from tower-data.ts, drawn as the tower's own household.
-  warden: gateWarden, rust: ironSteward, crown: hollowRegent,
-  gate: gateWarden, steward: ironSteward, regent: hollowRegent,
+// ---- the Lantern Court: nine officers of the tower, low to high. Officers, never royals.
+
+const faceAt = (cx: number, cy: number, mouth = true): string => g('', face(cy, mouth), ` transform="translate(${cx - 50} 0)"`);
+const dash = (d: string, w: number, pattern: string): string => `<path class="line" stroke-width="${w}" stroke-dasharray="${pattern}" d="${d}"/>`;
+
+/** The Barbican: a broad figure in riveted door-plate, carrying a portcullis as a shield. */
+function gatewright(): string {
+  const legsG = P('ink', 'M30 80 H47 V95 H25Z M53 80 H70 L75 95 H53Z');
+  const body = P('ink', 'M17 42 Q50 26 83 42 L78 84 H22Z') + cut('M50 34 V84', 1.2) +
+    [44, 56, 68, 80].map(y => C('paper', 56, y, 1.1) + C('paper', 73.6 - (y - 44) * 0.07, y, 1.1)).join('') +
+    P('pi', 'M56 40 H76 V45.6 H56Z M56 62 H75 V67.6 H56Z', sw(1.3)) + C('ink', 60, 42.8, 1) + C('ink', 60, 64.8, 1);
+  const helm = P('ink', 'M39 10 H61 L63 35 H37Z') + cut('M50 11 V18 M39.6 26 H60.4', 1.1) + C('paper', 42, 30, 0.9) + C('paper', 58, 30, 0.9) +
+    g('a-eyes', P('acc', 'M42.6 19 H57.4 V22.6 H42.6Z') + P('ink', 'M49 19 H51 V22.6 H49Z'));
+  const maul = g('a-limb', P('ink', 'M80 42 L92 50 L91 68 L83 68 L83 56 L76 52Z') + ln('M87 95 V46', 3.2) +
+    P('pi', 'M77 34 H97 V48 H77Z', sw(1.8)) + ln('M82 34 V48 M92 34 V48', 1), ' style="transform-origin:80px 42px"');
+  const grate = P('paper', 'M10 44 H52 V88 H10Z') + ln('M10 44 H52 M14 44 V88 M23.5 44 V88 M33 44 V88 M42.5 44 V88 M52 44 V88', 3) +
+    ln('M10 55 H52 M10 66 H52 M10 77 H52 M10 88 H52', 2.4) +
+    P('ink', 'M11.4 88 H16.6 L14 96Z M20.9 88 H26.1 L23.5 96Z M30.4 88 H35.6 L33 96Z M39.9 88 H45.1 L42.5 96Z M49.4 88 H54.6 L52 96Z') +
+    C('acc', 28.2, 60.4, 1.5) + C('acc', 37.8, 60.4, 1.5);
+  return svg('art-boss t-boss-gatewright', shadow(50, 38, 95.5) + legsG + g('a-body', body + helm) + maul + grate);
+}
+
+/** The Belfry Stair: thin, hooded and serene, under one great bell, hung about with ropes. */
+function bellmaster(): string {
+  const beam = ln('M6 4 H94', 4.4) + cut('M10 3.4 H90', 0.8);
+  const bell = g('a-limb', P('ink', 'M37 9 Q37 5 50 5 Q63 5 63 9 C63 22 68 29 75 35 H25 C32 29 37 22 37 9Z') + cut('M31 31.4 H69', 1.3) + cut('M43 10 C43 18 41 24 36 29', 1.1) +
+    P('acc', 'M44 14 H56 V17 H44Z') + ln('M50 35 V40', 2.2) + C('ink', 50, 42.4, 3.2), ' style="transform-origin:50px 5px"');
+  const ropes = ln('M14 4 V66 M24 4 V52 M76 4 V52 M86 4 V66', 1.7) +
+    P('acc', 'M11.6 66 H16.4 V76 L14 79 L11.6 76Z M83.6 66 H88.4 V76 L86 79 L83.6 76Z') + P('ink', 'M21.6 44 H26.4 V56 H21.6Z M73.6 44 H78.4 V56 H73.6Z');
+  const robeB = P('ink', 'M42 64 H58 L65 96 H35Z') + cut('M46 70 L43 94 M54 70 L57 94 M50 72 V94', 1);
+  const hood = P('ink', 'M39 57 C39 42 61 42 61 57 C61 63 56 67 50 67 C44 67 39 63 39 57Z') +
+    P('pi', 'M43.6 57 C43.6 50 56.4 50 56.4 57 C56.4 61 53.4 64 50 64 C46.6 64 43.6 61 43.6 57Z', sw(1.2)) +
+    g('a-eyes', ln('M45.6 56.6 Q47.2 58.2 48.8 56.6 M51.2 56.6 Q52.8 58.2 54.4 56.6', 1)) + ln('M48 60.6 Q50 61.8 52 60.6', 0.8);
+  const arms = arm('M43 68 L30 62 L25 53', 5) + arm('M57 68 L70 62 L75 53', 5) + hand(24.6, 51, 2.8) + hand(75.4, 51, 2.8);
+  return svg('art-boss t-boss-bellmaster', shadow(50, 22, 96) + beam + ropes + bell + robeB + arms + hood);
+}
+
+/** The Muster Hall: an old commander in a tabard of patched banners. Phase two: cloak off, the door bar in both hands. */
+function castellan(phase = 1): string {
+  const cloak = P('hatch', 'M25 41 Q50 30 75 41 L86 95 H14Z') + ln('M25 41 L14 95 M75 41 L86 95', 1.5);
+  const tabard = P('ink', 'M35 38 Q50 32 65 38 L68 91 H32Z') + P('acc', 'M38.6 39.6 Q44 37.6 50 37.6 V56 H37.4Z') + P('paper', 'M50 56 H64.4 L65.6 74 H50Z') +
+    P('carve', 'M37.4 56 H50 V74 H36.2Z') + P('acc', 'M50 74 H65.6 L66.6 89 H50Z') +
+    dash('M50 38 V89 M37 56 H64.6 M36 74 H65.8', 1, '2.4 2') + P('ink', 'M54 61 L60 61 L57 69Z') + ln('M33.6 80 H66.4', 2.6);
+  const legsC = P('ink', 'M36 88 H48 V95.4 H32 Q32 90 36 88Z M52 88 H64 Q68 90 68 95.4 H52Z');
+  const angry = phase === 2;
+  const head = faceAt(50, 23, false) + P('ink', 'M41 20.6 C40 8 60 8 59 20.6 L61.6 22.6 H38.4Z') + cut('M42.6 19 H57.4', 1) + C('acc', 50, 13, 1.7) +
+    P('pi', 'M44 28.6 Q50 43 56 28.6 Q50 32 44 28.6Z', sw(1.2)) + ln('M48 33 V37 M52 33 V37', 0.7) +
+    (angry ? ln('M44.4 20.6 L48.8 22.6 M55.6 20.6 L51.2 22.6', 1.5) : ln('M44.6 21.6 H48.6 M51.4 21.6 H55.4', 1.1));
+  if (!angry) {
+    const keys = g('a-limb', C('line', 78, 66, 6.6, 2) + ln('M78 72.6 V88 M78 83 H82.6 M78 88 H81.6', 2.2) + ln('M73 70 L66 82 M68.6 77.6 L72 79.6 M66 82 L69 84', 1.8), ' style="transform-origin:78px 60px"');
+    const arms = arm('M64 42 L73 52 L77 58') + arm('M36 42 L27 54 L31 65') + hand(31.4, 66) + hand(77.4, 59);
+    return svg('art-boss t-boss-castellan', shadow(50, 38, 95.5) + cloak + legsC + g('a-body', tabard + head) + arms + keys);
+  }
+  const bar = g('a-limb', P('pi', 'M2 37 L90 58 L88.4 67 L0.4 46Z', sw(2)) + ln('M14 40 L12.4 49 M76 54.6 L74.4 63.6', 3.4) + ln('M24 44.6 L60 53.2 M30 49.6 L52 54.8', 0.8), ' style="transform-origin:46px 52px"');
+  const arms = arm('M36 42 L28 46 L30 44', 6.8) + arm('M64 42 L68 50 L66 56', 6.8);
+  const ring = C('line', 60, 84, 3.4, 1.4) + ln('M60 87.4 V93', 1.6);
+  return svg('art-boss t-boss-castellan t-phase-2', shadow(50, 34, 95.5) + legsC + g('a-body', tabard + head) + ring + arms + bar + hand(30, 45.6, 3.6) + hand(66, 57.6, 3.6));
+}
+
+/** The Mews: tall, a gauntlet raised, a huge hawk mid-stoop, a cloak of feathers. */
+function falconer(): string {
+  const scallop = (y: number, x0: number, n: number, w: number) => `M${x0} ${y} ` + Array.from({ length: n }, () => `q${w / 2} 5 ${w} 0`).join(' ');
+  const cloak = P('ink', 'M21 46 Q37 34 53 46 L60 95 H14Z') + cut(scallop(56, 23, 4, 7.4) + scallop(66, 20.6, 5, 7.2) + scallop(76, 18.6, 5, 7.8) + scallop(86, 16.6, 5, 8.4), 1.1);
+  const head = faceAt(37, 28) + P('ink', 'M28 25 C27 13 47 13 46 25 L48 27 H26Z') + P('acc', 'M30 16 C26 8 20 6 14 8 C20 10 22 14 25 20Z') + ln('M30 16 C26 8 20 6 14 8', 1);
+  const armUp = arm('M50 47 L60 44 L64 34', 6.4) + P('pi', 'M58.6 22 H70 L68.6 36 H60Z', sw(1.5)) + ln('M60 31 H69', 1);
+  const hawk = g('a-limb',
+    P('ink', 'M71 15 C61 4 49 -1 36 1 C46 5 52 10 56 17 C49 14 43 14 37 17 C47 19 55 24 65 27Z') + cut('M44 4.6 C52 7 58 12 63 19 M43 16.6 C50 17.6 57 20.6 63 24', 1) +
+    P('ink', 'M80 14 C85 4 93 -1 100 1 C96 7 95 13 93 21 C90 17 86 15 82 17Z') + cut('M94 5 C91 9 89 13 88 16', 1) +
+    P('ink', 'M69 12 C78 8 86 14 84 25 C82 31 75 33 70 29 C65 25 64 16 69 12Z') + P('carve', 'M71 16 C76 14 80 18 79 24 C77 27 73 27 71 25Z') +
+    P('pi', 'M64 27 C63.6 22.6 71 21.6 72 26.6 C72.6 30 70 32 68 32 L65.6 36 L65 31.6Z', sw(1.2)) + g('a-eyes', C('acc', 67.6, 26.6, 1.3)) +
+    ln('M74 31 L71 37.6 M78 30 L77 37 M71 37.6 L69 38.6 M71 37.6 L72.6 39.6 M77 37 L75 38.6 M77 37 L79 38.6', 1.3), ' style="transform-origin:76px 20px"');
+  return svg('art-boss t-boss-falconer', shadow(40, 30, 95.5) + cloak + head + armUp + hawk);
+}
+
+/** The Rose Window: a figure of leaded glass panes with a soldering iron, under a rose window casting one beam. */
+function glazier(): string {
+  const petals = Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return C(i % 2 ? 'hatch' : 'acc', +r1(50 + Math.cos(a) * 12.6), +r1(21 + Math.sin(a) * 12.6), 3.6) + C('line', +r1(50 + Math.cos(a) * 12.6), +r1(21 + Math.sin(a) * 12.6), 3.6, 1); }).join('');
+  const rose = C('pi', 50, 21, 20, 2.6) + ln(rays(50, 21, 5, 20, 8, 22.5, 382.5), 1.1) + petals + C('pi', 50, 21, 5, 1.4) + C('acc', 50, 21, 2.2);
+  const beam = P('hatch-s', 'M43 41 H57 L72 97 H28Z') + ln('M43 41 L28 97 M57 41 L72 97', 0.8);
+  const lead = (d: string) => ln(d, 2);
+  const head = P('pi', 'M43 49 L50 44 L57 49 V58 L50 63 L43 58Z', sw(2)) + ln('M50 44 V63 M43 53.4 H57', 1.1) + g('a-eyes', P('acc', 'M45 49.6 H48.6 V52.4 H45Z M51.4 49.6 H55 V52.4 H51.4Z'));
+  const torso = P('acc', 'M37 64 H50 L48 76 H35Z') + P('paper', 'M50 64 H63 L65 76 H48Z') + P('hatch', 'M35 76 H48 L50 88 H33Z') + P('acc', 'M48 76 H65 L67 88 H50Z') +
+    lead('M37 64 H63 L67 88 H33Z M50 64 L48 76 L50 88 M35 76 H65');
+  const legsZ = P('paper', 'M37 88 H47 L45 97 H35Z M53 88 H63 L65 97 H55Z') + lead('M37 88 H47 L45 97 H35Z M53 88 H63 L65 97 H55Z');
+  const armL = P('paper', 'M37 64 L24 73 L27 80 L36 73Z') + lead('M37 64 L24 73 L27 80 L36 73Z');
+  const armR = g('a-limb', P('paper', 'M63 64 L76 57 L79 63 L65 73Z') + lead('M63 64 L76 57 L79 63 L65 73Z') + ln('M76 60 L88 47', 3) + P('acc', 'M86.6 48.6 L93 39 L90.6 50Z') +
+    ln('M93 36 C91 32 96 30 94 26', 1), ' style="transform-origin:63px 64px"');
+  return svg('art-boss t-boss-glazier', shadow(50, 26, 96.5, 2.6) + beam + rose + legsZ + g('a-body', torso + head) + armL + armR);
+}
+
+/** The Open Bridge: a weathervane helm, a cloak streaming sideways. Phase two: a thunderhead behind, the lightning rod raised. */
+function stormwarden(phase = 1): string {
+  const bridge = P('ink', 'M0 86 H100 V100 H0Z') + P('paper', 'M8 100 V97 Q19 89 30 97 V100Z M39 100 V97 Q50 89 61 97 V100Z M70 100 V97 Q81 89 92 97 V100Z') + cut('M0 89 H100', 0.9) +
+    P('ink', 'M0 86 V52 L6 38 L12 52 V86Z M88 86 V52 L94 38 L100 52 V86Z') + P('paper', 'M4.6 60 H7.4 V68 H4.6Z M92.6 60 H95.4 V68 H92.6Z');
+  const cloak = g('a-limb', P('hatch', 'M56 45 C70 40 84 45 99 37 C93 50 96 56 100 63 C88 60 78 66 62 74Z') + ln('M56 45 C70 40 84 45 99 37 C93 50 96 56 100 63 C88 60 78 66 62 74', 1.4) +
+    ln('M64 52 C74 50 82 52 90 49 M64 62 C74 60 80 61 88 59', 0.8), ' style="transform-origin:56px 45px"');
+  const wind = ln('M66 28 H88 M72 22 H96 M14 30 H30 M8 24 H22', 1);
+  const body = P('ink', 'M40 45 Q50 39 60 45 L63 87 H37Z') + cut('M50 46 V84 M43 60 H57', 1) + P('acc', 'M46 48 H54 L53 58 H47Z');
+  const helm = P('ink', 'M41 23 Q50 15 59 23 L60.4 41 H39.6Z') + P('paper', 'M43 28.6 H57 V31.6 H43Z') + g('a-eyes', C('acc', 46.6, 30.1, 1.1) + C('acc', 53.4, 30.1, 1.1)) +
+    g('a-limb', ln('M50 19 V5', 1.7) + ln('M39 9 H61', 1.7) + P('ink', 'M60 5.6 L67 9 L60 12.4Z M40 5.6 H35 L37.6 9 L35 12.4 H40Z') + C('ink', 50, 4, 1.6), ' style="transform-origin:50px 19px"');
+  if (phase !== 2) {
+    const rod = ln('M27 92 L36 34', 2.6) + P('pi', 'M36 34 L33.6 26 L39 20 L40.6 28Z', sw(1.3)) + arm('M41 47 L33 54 L32 60', 5.6) + hand(32, 61, 3);
+    return svg('art-boss t-boss-stormwarden', bridge + wind + cloak + g('a-body', body + helm) + rod);
+  }
+  const cloud = P('ink', 'M3 33 C-3 20 9 10 21 14 C25 1 45 -2 54 9 C63 0 85 4 85 17 C97 17 102 30 93 36 H9Z') + P('carve', 'M12 30 C10 22 16 18 22 20 C26 10 42 8 50 16 C44 16 38 20 36 28Z') +
+    C('paper', 50, 29, 15.6);
+  const bolt = g('a-eyes', P('acc', 'M76 36 L68 54 H75 L69 72 L86 49 H78.6 L84 36Z') + P('acc', 'M16 36 L12 48 H16.6 L13 60 L24 45 H19 L22 36Z'));
+  const rod = g('a-limb', ln('M41 52 L30 4', 2.8) + P('pi', 'M30 4 L26 -3 L31.6 -8 L34 0Z', sw(1.3)) + acl('M31 0 L38 8 L33 12 L40 20', 1.8) + arm('M41 47 L34 40 L37 32', 5.8) + hand(37, 31, 3.1), ' style="transform-origin:41px 50px"');
+  return svg('art-boss t-boss-stormwarden t-phase-2', cloud + bolt + bridge + cloak + g('a-body', body + helm) + rod);
+}
+
+/** The Counting Loft: a smiling, stooped clerk with an iron coffer chained to the chest, and scales. */
+function almoner(): string {
+  const robeA = P('ink', 'M27 50 C30 34 58 30 69 45 L76 95 H22Z') + cut('M30 70 L27 92 M68 70 L71 92', 1.1);
+  const head = faceAt(43, 29, false) + ln('M39.4 33.4 Q43 37.4 46.6 33.4', 1.2) + P('ink', 'M34 27 C33 16 53 16 52 27 L50 23.6 H36Z') +
+    C('line', 39.8, 29.6, 2.9, 0.9) + C('line', 46.2, 29.6, 2.9, 0.9) + ln('M42.7 29.4 H43.3', 0.9);
+  const chains = dash('M38 55 L31 43 M66 55 L67 43 M38 72 L28 80 M66 72 L74 80', 2.2, '2.2 1.8');
+  const coffer = P('pi', 'M37 53 H67 V74 H37Z', sw(2.4)) + ln('M37 59.6 H67 M45 53 V74 M59 53 V74', 1.5) + P('ink', 'M49.4 61 H54.6 V68 H49.4Z') + C('acc', 52, 63.6, 1.2) +
+    C('ink', 41, 56.4, 0.8) + C('ink', 63, 56.4, 0.8) + C('ink', 41, 70.6, 0.8) + C('ink', 63, 70.6, 0.8);
+  const scales = g('a-limb', ln('M85 37 V29', 1.5) + ln('M72 30 H98', 1.8) + C('ink', 85, 29.6, 1.6) +
+    ln('M74 30 L70.6 44 M74 30 L77.4 44 M96 30 L92.6 50 M96 30 L99.4 50', 0.8) + P('pi', 'M68.6 44 H79.4 Q74 49.6 68.6 44Z', sw(1.2)) + P('pi', 'M90.6 50 H101.4 Q96 55.6 90.6 50Z', sw(1.2)) +
+    C('acc', 94.6, 48.6, 1.7) + C('acc', 97.6, 48.8, 1.5), ' style="transform-origin:85px 37px"');
+  const arms = arm('M66 47 L77 46 L84 39', 6) + arm('M30 52 L24 62 L31 68', 6) + hand(84.6, 38.4, 3) + hand(32, 68.6, 3);
+  return svg('art-boss t-boss-almoner', shadow(50, 34, 95.5) + g('a-body', robeA + head) + chains + coffer + arms + scales);
+}
+
+/** The Orrery: a robed figure inside turning rings, looking up and away, never at you. */
+function astronomer(): string {
+  const star = (x: number, y: number, s = 1) => cut(`M${x - 2 * s} ${y} H${x + 2 * s} M${x} ${y - 2 * s} V${y + 2 * s}`, 0.9);
+  const robeS = P('ink', 'M37 47 Q50 39 63 47 L70 96 H30Z') + star(44, 60) + star(57, 70, 0.8) + star(41, 82, 0.9) + star(60, 88) + star(51, 54, 0.7) + cut('M50 64 V94', 0.8);
+  const hood = P('ink', 'M40.6 33 C40.6 20 59.4 20 59.4 33 C59.4 41 55 45 50 45 C45 45 40.6 41 40.6 33Z') + cut('M50 24 C52 30 52 37 50 43', 0.9);
+  const hat = P('ink', 'M41 27 L56 1 L60 27Z') + star(53, 17, 0.8) + C('acc', 56, 1.6, 1.7);
+  const scope = g('a-limb', P('pi', 'M57 36 L84 9 L89 14 L61.6 41Z', sw(1.6)) + ln('M68 25.6 L73 30.6 M77 16.6 L82 21.6', 1.2) + arm('M61 49 L69 42 L68 34', 5.6) + hand(68, 33.4, 2.9), ' style="transform-origin:61px 47px"');
+  const ring = (rx: number, ry: number, rot: number) => g('', E('cut', 50, 56, rx, ry, 3.4) + E('line', 50, 56, rx, ry, 1.5), ` transform="rotate(${rot} 50 56)"`);
+  const rings = g('a-limb', ring(46, 13, -18) + ring(42, 11, 24) + C('acc', 9, 68, 3.4) + C('line', 9, 68, 3.4, 1) + C('pi', 88, 73.6, 2.6, 1.2) + C('ink', 26, 44.6, 2) + C('acc', 90, 43, 2), ' style="transform-origin:50px 56px"');
+  const stars = ln('M12 14 H18 M15 11 V17 M88 26 H92 M90 24 V28 M26 6 H29 M27.5 4.5 V7.5', 1.1);
+  return svg('art-boss t-boss-astronomer', shadow(50, 28, 96.5, 2.6) + stars + robeS + hood + hat + scope + rings);
+}
+
+/** The Lantern: a tall artisan-priest with a lamplighter's pole and the caged sun behind. Phase two: the cage cracked, a silhouette against the glare. */
+function lampwright(phase = 1): string {
+  const two = phase === 2;
+  const sun = two
+    ? `<path class="acc" d="${spikePath(50, 24, 17, 40, 14)}"/>` + C('pi', 50, 24, 17.6, 2) + C('acc', 50, 24, 9)
+    : ln(rays(50, 24, 22, 29, 16), 1.6) + C('acc', 50, 24, 16.4) + cut('M40 18 C42 13 47 10 52 10', 1.4);
+  const cage = two
+    ? ln('M50 2 V8 M37 6 L39 17 M63 6 L60 15 M29 24 H36 M64 24 H72 M33 40 L40 34 M67 41 L61 36', 2) + ln('M50 -2 V2', 2.4) + ln('M28 12 L22 4 M73 13 L80 6 M24 36 L16 40', 1.6)
+    : C('line', 50, 24, 20, 2.2) + ln('M50 4 V44 M39 7.4 V40.6 M61 7.4 V40.6 M30 24 H70 M32.6 14 H67.4 M32.6 34 H67.4', 1.6) + ln('M50 4 V-2', 2.6) + P('ink', 'M44 1 H56 V5 H44Z');
+  const robeL = P('ink', 'M39 55 Q50 49 61 55 L68 96 H32Z') + (two ? '' : P('acc', 'M47 54 H53 V90 L50 93 L47 90Z') + cut('M42 66 L39 93 M58 66 L61 93', 1));
+  const head = two
+    ? P('ink', 'M41 46 C41 34 59 34 59 46 C59 53 55 57 50 57 C45 57 41 53 41 46Z') + g('a-eyes', C('acc', 46.6, 46, 1.4) + C('acc', 53.4, 46, 1.4))
+    : P('ink', 'M40 46 C40 33 60 33 60 46 C60 53 55.6 58 50 58 C44.4 58 40 53 40 46Z') + g('', face(46), ' transform="translate(7.5 6.9) scale(.85)"');
+  const pole = g('a-limb', ln(two ? 'M78 96 L66 6' : 'M79 96 L73 14', 2.6) + (two ? ln('M66 6 C63 0 71 -3 72 3', 1.7) : ln('M73 14 C71 7 79 5 79.6 11', 1.7) + flame(77.6, 6, 0.7)) +
+    arm(two ? 'M60 58 L70 52 L70 44' : 'M60 58 L71 62 L75 55', 5.6) + (two ? C('ink', 70, 43, 3.2) : hand(75.6, 54, 3)), ' style="transform-origin:76px 96px"');
+  const left = two ? arm('M40 58 L29 50 L27 40', 5.6) + C('ink', 27, 39, 3.2) : arm('M40 58 L33 68 L38 74', 5.6) + hand(39, 74.6, 3);
+  return svg(`art-boss t-boss-lampwright${two ? ' t-phase-2' : ''}`, shadow(50, 28, 96.5, 2.6) + sun + cage + g('a-body', robeL + head) + left + pole);
+}
+function spikePath(cx: number, cy: number, rIn: number, rOut: number, n: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i < n * 2; i++) { const a = (i * Math.PI) / n, r = i % 2 ? rOut * (0.82 + 0.18 * Math.sin(i * 2.3)) : rIn; pts.push(`${r1(cx + Math.cos(a) * r)} ${r1(cy + Math.sin(a) * r)}`); }
+  return `M${pts.join(' L')}Z`;
+}
+
+const BOSS_ART: Record<string, (phase?: number) => string> = {
+  gatewright, bellmaster, castellan, falconer, glazier, stormwarden, almoner, astronomer, lampwright,
+  // First-playable stand-in keys, kept so an old save or an unmigrated roster still shows a tower portrait.
+  warden: gateWarden, rust: ironSteward, crown: lampwright,
 };
-/** A boss portrait by key. Unknown keys get a shut door, so a new boss never breaks the page. */
-export const towerBossArt = (key: string): string => (BOSS_ART[key] ?? unknownBoss)();
+/** Bosses with a second-phase portrait. */
+export const TOWER_BOSS_PHASED: readonly string[] = ['castellan', 'stormwarden', 'lampwright'];
+/** A boss portrait by key and phase (1 or 2). Unknown keys get a shut door, so a new boss never breaks the page. */
+export const towerBossArt = (key: string, phase = 1): string => (BOSS_ART[key] ?? unknownBoss)(phase);
 export const towerBossKeys = (): string[] => Object.keys(BOSS_ART);
