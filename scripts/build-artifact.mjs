@@ -1,6 +1,6 @@
 // Builds Underdeck as one self-contained index.html for hosting as a Claude artifact.
 // Usage: npm run build:artifact -- [artifact URL]
-// The script and stylesheet are inlined, and seed links point at the artifact's own address.
+// The script, stylesheet and fonts are inlined, and seed links point at the artifact's own address.
 import { build } from 'vite';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +14,7 @@ const url = process.argv[2] || DEFAULT_URL;
 const outDir = 'dist-artifact';
 process.env.VITE_SHARE_BASE = url;
 
-const out = await build({ logLevel: 'warn', build: { outDir, emptyOutDir: true, write: false } });
+const out = await build({ logLevel: 'warn', build: { outDir, emptyOutDir: true, write: false, assetsInlineLimit: 1e7 } });
 const files = (Array.isArray(out) ? out : [out]).flatMap(o => o.output);
 const find = (ext) => {
   const hit = files.filter(f => f.fileName.endsWith(ext));
@@ -23,7 +23,9 @@ const find = (ext) => {
 };
 let html = find('.html').source.toString();
 const js = find('.js').code;
-const css = find('.css').source.toString();
+// Fonts are inlined as data URIs. Keep only the woff2 copy of each face.
+const css = find('.css').source.toString().replace(/,\s*url\((["']?)data:[^)]*\1\)\s*format\(["']woff["']\)/g, '');
+if (/url\((?!["']?(data:|#|%23))/.test(css)) throw new Error('the stylesheet still points at an external file');
 
 const swap = (re, text, what) => {
   if (!re.test(html)) throw new Error(`could not find the ${what} tag to inline`);

@@ -43,11 +43,11 @@ with a score-chasing meta layer: Glory targets, relics, a shop and boss floors.
 ## Run structure
 - Begin each new run with a free seeded choice of three relics from Whetstone, Iron Gut, Coward's Cloak, Executioner and Scavenger. It occupies one of the five relic slots; current saves continue without this step.
 - 8 Depths × (Hall, Vault, Lair), 24 floors for a substantial run. Lair has one of 6 bosses: Warden, Leech, Rustking, Hollow Crown, Mimic, Swarm.
-- Targets start at 35 / 60 / 90 and grow ×1.45 per Depth. After Depth 4, multiply the raw target by an extra ×1.05 for each later Depth, then round once to the nearest 5. The final Lair target is 1475.
+- Targets start at 35 / 60 / 90 and grow ×1.45 per Depth. After Depth 4, multiply the raw target by an extra ×1.11 for each later Depth, then round once to the nearest 5. The final Lair target is 1840.
 - HP carries through a Depth: heal half your missing HP between floors, full after the Lair.
 - **Reaching the target unlocks "Leave the floor".** You may press on: each room completed after that pays +1 gold.
   Dying after the target still ends the run. If the dungeon runs dry after the target, you leave automatically.
-- Shop between floors: 13 relics (5 slots, sell for half), sigils, scrolls (Purge, Gild, Hone), card crates, rerolls.
+- Shop between floors: three common relics (5 slots, sell for half), sigils, scrolls (Purge, Gild, Hone, Hallow), card crates, rerolls. From Depth 3 a curio case adds one rare or legendary relic.
 
 ## Seeds
 - Every run has a 6-character seed shown on screen. `#seed-XXXXXX` in the URL starts that run.
@@ -78,3 +78,36 @@ with a score-chasing meta layer: Glory targets, relics, a shop and boss floors.
 
 ## November 19, 2026 playtest pass
 A full 24-floor browser run reached victory using the ordinary controls, all six bosses and all new card types. See [playtest and balance report](docs/PLAYTEST.md) for the cohort, tuning choices and remaining limitations. Old v1 saves gain the eight new cards in the persistent deck once; the current room and draw stay intact, so cards appear naturally on the next floor.
+
+## Illuminated edition (December 2026)
+Decisions agreed in the design interview: keep the paper map and woodcuts, new type, varied button forms, a relic overhaul with card marks, a harder late game, unchanged gold income, five relic slots, and a codex, first-run hints, sound and a run card.
+
+### Relic tiers
+- **Common** (13, cost 4 to 7): the original relics, sold three at a time in every shop.
+- **Rare** (8, cost 10 to 12): Midas Thumb, Engraver's Burin, Bone Scribe, Censer, Kingmaker's Seal, Tithe, Quartermaster, Coffin Nail. Several of them mark cards.
+- **Legendary** (6, cost 18 to 24): Reliquary of Echoes, Loaded Die and Hunter's Brand are pure power. Crown of Thorns, Lich's Phylactery and Kingsbane each carry a curse.
+- The curio case opens at Depth 3 (`CURIO_DEPTH`) and holds one relic: legendary with odds `LEGENDARY_ODDS` (0.35), otherwise rare. Rerolls restock it.
+- Every relic has one or two tags (Blade, Blood, Coin, Court, Grave) for reading builds at a glance. Tags have no rules effect.
+- Exact effects live in `src/data.ts` (`RELICS`) and are listed in the in-game codex.
+
+### Marks
+A card carries at most one mark for the rest of the run.
+| Mark | On | Effect | Source |
+|---|---|---|---|
+| Gilded | any card | pays 3 gold each time you resolve it | Gilding Scroll, Midas Thumb |
+| Honed | weapon | its chain starts at 1 | Honing Scroll |
+| Hallowed | potion | also grants 3 ward | Hallowing Scroll |
+| Keen | weapon | once per floor it can strike a monster its chain limit would forbid | Engraver's Burin |
+| Marked | monster | +2 Fury when you kill it | Bone Scribe, Hunter's Brand |
+| Echo | potion or weapon | once per floor it returns to the bottom of the dungeon | Reliquary of Echoes |
+
+### Compatibility
+- `rulesVersion` is 3. Version 2 saves load and keep playing; legacy `gild` and `serr` card fields read as Gilded and Honed marks.
+- Shop streams and floor-start relic streams changed, so a seed from before this edition deals the same dungeon but not the same shops. Old shared seeds will not replay move for move.
+- Late targets rose from ×1.05 to ×1.11 per Depth after Depth 4 (final Lair 1475 to 1840). See docs/PLAYTEST.md for the paired evidence.
+
+### Extras
+- **Codex**: every relic and mark, with found or not yet found (`underdeck-codex-v1`). Open from the title, the run footer, the shop and the end sheet.
+- **Hints**: seven one-line margin notes shown once each, with "No more hints" (`underdeck-hints-v1`). No tutorial mode.
+- **Sound**: small synthesised cues through WebAudio, off by default (`underdeck-sound-v1`). No audio files.
+- **Run card**: the end sheet copies a plain-text summary (seed, depth, Glory, relics) to the clipboard, with a text box fallback.

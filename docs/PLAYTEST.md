@@ -28,7 +28,7 @@ The six allies and Joker use new native SVG woodcut art. Accessible labels disti
 
 **Cap Hoarder at 20 Glory per completed room.** The old uncapped effect converted growing gold reserves into runaway scoring and encouraged the same late relic set. In a matched 150-run cap experiment, 20 preserved nearly the same wins while increasing final-Lair actions from about 22 to 43. This restores a reason to fight after becoming wealthy.
 
-**Add 5% target growth per Depth after Depth 4.** The initial four depths, base HP and normal 1.45 growth remain unchanged. Targets use one rounding step after multiplying the raw target by `1.05 ** max(0, depth - 4)`. The final Lair rises from 1,215 to 1,475 Glory. In the final cohort, Depth 8 Lairs average 17.5 kills, 24.3 rooms and 50 rule actions.
+**Add 5% target growth per Depth after Depth 4 (raised to 11% in December 2026; see the last section).** The initial four depths, base HP and normal 1.45 growth remain unchanged. Targets use one rounding step after multiplying the raw target by `1.05 ** max(0, depth - 4)`. The final Lair rises from 1,215 to 1,475 Glory. In the final cohort, Depth 8 Lairs average 17.5 kills, 24.3 rooms and 50 rule actions.
 
 | Depth | Hall target | Vault target | Lair target |
 | --- | ---: | ---: | ---: |
@@ -74,3 +74,19 @@ At 375px and 320px, new card art and controls remain legible with no horizontal 
 Old v1 saves migrate in memory once: six red courts and two Jokers join the persistent deck with unique IDs, `rulesVersion` becomes 2, and optional ally/ward fields receive defaults. The current room, draw, HP, progress and current floor target are preserved; new cards and targets apply naturally at the next floor. Existing pending starters resume into the expanded deck. Seed replay is reproducible within this rules version; an old seed does not promise the earlier version's 44-card shuffle.
 
 The release passes 69 tests, strict TypeScript and the production build. Tests cover rank effects, sigil scaling, ally restrictions/chain preservation/Rise, ward/fatal previews, independent healing, bounded deterministic Joker effects, migration, late targets, Hoarder's final-room cap, actual UI dispatch and planner privacy. Production excludes the gallery and __ud development hook.
+
+## December 2026: illuminated edition
+Method: seeds AUDIT0 to AUDIT119, each of the three offered starters, 360 correlated branches, same planner throughout.
+
+| Version | Wins | Ran dry |
+|---|---|---|
+| Before the edition (main, late growth 1.05) | 266 (73.9%) | 2 |
+| New rules, planner never buys curios, 1.05 | 260 (72.2%) | 3 |
+| New rules, planner buys curios with spare gold, 1.05 | 260 (72.2%) | 3 |
+| Same, late growth 1.08 | 245 (68.1%) | 13 |
+| Same, late growth 1.11 (shipped) | 212 (58.9%) | 41 |
+
+- The new marks, scroll and floor-start relics are close to neutral for this planner at unchanged targets.
+- A first curio policy ranked Coffin Nail and the Phylactery above the common Glory engines and spent down to zero gold. It won only 43 to 44% because it sold Executioner, Hoarder or Trophy Rack for defence and then fell short of Glory at Depth 7 and 8. That was a policy error, not a rules problem: branches with no curio won 22 of 24. Curios now rank below the common engines and need 8 spare gold.
+- The interview asked for a harder late game. Late growth 1.11 raises Depth 5 to 8 Lairs to 440, 710, 1145 and 1840. All of the extra losses are at the final Lair; clears through Depth 7 are unchanged (264 branches in every row).
+- The planner does not plan around marks or curses, so it understates what a person can do with Keen, Echo and the cursed legendaries. Treat 58.9% as a floor for a careful player, not a forecast.

@@ -31,6 +31,8 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 | `src/anim.ts` | Web Animations helpers. Every animation times out, so gameplay never waits on a stalled animation. |
 | `src/art.ts` / `src/art.css` | Woodcut SVG art for monsters, weapons, potions, bosses and relic icons. Colors come from CSS classes only (`.ink .paper .acc`…). |
 | `src/style.css` | The paper-map look. Tokens on `:root`; see DESIGN.md. |
+| `src/illuminated.css` | Loaded after style.css: button forms by `data-kind`, depth ageing, illuminated initials, relic tiers, marks, curio case, hints, end sheets, codex. |
+| `src/glyphs.ts` / `src/sound.ts` | Inline SVG button glyphs; WebAudio cues (off by default, no audio files). |
 | `gallery.html` | Dev-only art gallery (`/gallery.html?grid=200&zones` outlines card-corner safe zones). Not in the production build. |
 | `prototype/underdeck-v0.html` | The original single-file prototype, kept for history. |
 
@@ -39,7 +41,8 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 - All randomness goes through `rng.ts` streams so seeds stay reproducible. Never call `Math.random` in rules.
 - Bump the save key if the `Game` shape changes incompatibly (a broken save already falls back to the title screen).
 - Art: no hard-coded colors. Keep the card-corner zones empty (top-left x 0–26, y 0–27; badge strip top-right x 70–100, y 0–14 of the 100×100 viewBox).
-- Type: Pirata One for names and titles only; Atkinson Hyperlegible for text, buttons and every number.
+- Type: New Rocker for names and titles only; Overlock for text and buttons; Germania One for large numerals. Fonts are bundled through `@fontsource` imports in `src/main.ts`; do not link web fonts.
+- Buttons go through `btn()` in `ui.ts`; pick a `kind` (plate, chit, ticket, tag, door, notice) by what the action does. Forms are in `src/illuminated.css`.
 - UI copy: plain sentences, no em dashes, no all-caps labels.
 
 ## Testing aids
@@ -50,7 +53,7 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 
 ## November 2026 upgrade
 - New UI runs call `newGame(seed, daily, true)` and enter `starter`; existing callers default to immediate play. `starterChoices` uses an isolated stream, and `chooseStarter` applies exactly one free relic.
-- Preserve 8 depths/24 floors, one difficulty and base HP; tune targets only with paired evidence. No tutorial, sound or visual redesign.
+- Preserve 8 depths/24 floors, one difficulty and base HP; tune targets only with paired evidence.
 - Keep modal actions guarded by `ui-policy.ts`, background content inert, and focus inside dialogs. Persist rules mutations before visual waits; release busy locks in finally.
 - Mobile bar clearance comes from ResizeObserver; do not restore a fixed padding guess.
 - Findings, design decisions and research: [docs/UPGRADE.md](docs/UPGRADE.md).
@@ -60,5 +63,12 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 - Fighters are one-use floor resources (`f.ally`), heart supports heal/grant ward/add Fury, `killScore.dmg` is HP damage after ward with `blocked` explicit. `allyScore` excludes weapon-chain and Executioner bonuses.
 - `migrateGame` upgrades legacy decks once (`rulesVersion: 2`) without altering their current room/draw. `f.ally` and `f.ward` stay optional for v1 compatibility.
 - Joker RNG uses isolated seed/floor/card streams. Never let planning inspect its seeded outcome; tests enforce hidden/future/outcome privacy.
-- Hoarder caps at `HOARDER_CAP` (20) per completed room. Late targets use LATE_GROWTH=1.05 after Depth 4; starter stats are unchanged. Further tuning needs paired evidence.
+- Hoarder caps at `HOARDER_CAP` (20) per completed room. Late targets use LATE_GROWTH=1.11 after Depth 4; starter stats are unchanged. Further tuning needs paired evidence.
 - `scripts/playtest-policy.ts` is a deterministic visible-room planner, not a human difficulty forecast. `scripts/playtest.ts` reports legal starter samples, matched comparisons and public-only traces. See docs/PLAYTEST.md.
+
+## Illuminated edition (December 2026)
+- Relics have tiers (`RELICS[k].tier`), tags and optional curses. Rare and legendary relics only appear in the shop's curio case from `CURIO_DEPTH`. New relics need an icon in `art.ts`, a rank in `scripts/playtest-policy.ts` and a test in `tests/relics.test.ts`.
+- A card holds one mark (`markOf(c)`); always set marks through `setMark` so the deck card and floor copies agree. Legacy `gild`/`serr` fields still read as marks.
+- `rulesVersion` is 3; v2 saves must keep loading (`migrateGame`). Extra localStorage keys: `underdeck-codex-v1`, `underdeck-hints-v1`, `underdeck-sound-v1`.
+- Hints are one-line margin notes shown once each. Do not grow them into a tutorial mode.
+- The planner's curio ranks are deliberately below the common Glory engines; see docs/PLAYTEST.md before changing them or `LATE_GROWTH`.

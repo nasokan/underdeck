@@ -15,6 +15,8 @@ Eight depths, six bosses, one deck.
 - ♦ J/Q/K recruit one-use fighters. ♥ J/Q/K heal, grant ward, or add Fury for the floor.
 - Two Jokers offer a seeded good/bad bargain, with a safe dismissal option and no direct lethal roll.
 - Hit each floor's Glory target, then leave or press on for gold. Shop between floors.
+- Relics come in three tiers. Rare and legendary ones sit in the curio case from Depth 3, and some carry a curse.
+- Scrolls and rare relics put lasting marks on cards: Gilded, Honed, Hallowed, Keen, Marked and Echo. The codex lists them all.
 - Every run has a seed. Share `…/underdeck/#seed-XXXXXX` to send a friend the same dungeon, or play the Daily dungeon.
 
 See [SPEC.md](SPEC.md) for the full design.

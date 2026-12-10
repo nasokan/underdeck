@@ -8,8 +8,9 @@
   --rubric: #a3281e; --ochre: #79500c;
   --paper: var(--card);   /* the art cuts its highlights in this color */
   --blood: var(--rubric);
-  --f-display: 'Pirata One', 'Palatino Linotype', Georgia, serif;
-  --f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --f-display: 'New Rocker', 'Germania One', Impact, system-ui, sans-serif;   /* titles and names */
+  --f-body: 'Overlock', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;    /* everything read or pressed */
+  --f-num: 'Germania One', 'Overlock', 'Trebuchet MS', system-ui, sans-serif; /* large numerals */
   --bar-h: 0px;
   --rock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' stroke='%2324211c' stroke-width='1.15' stroke-linecap='round' fill='none'%3E%3Cpath d='M3 14 12 5M6 17l9-9M9 20l9-9M30 6l14 4M29 10l14 4M28 14l14 4M53 4l-4 14M57 5l-4 14M61 6l-4 14M4 31l11-6M5 35l11-6M6 39l11-6M7 43l11-6M26 26l5 12M30 25l5 12M34 24l5 12M47 30l13-3M47 34l13-3M48 38l13-3M5 52l8 9M9 50l8 9M13 48l8 9M27 47l12 2M26 51l12 2M26 55l12 2M25 59l12 2M48 47l7 13M52 46l7 13M56 45l7 13'/%3E%3C/svg%3E");
   --fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -19,7 +20,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink); }
 body {
-  font-family: var(--f-body); font-size: 16px; line-height: 1.45; min-height: 100vh;
+  font-family: var(--f-body); font-size: 17px; line-height: 1.42; min-height: 100vh;
   background-color: var(--page);
   background-image:
     var(--fiber), var(--stain),
@@ -196,7 +197,7 @@ button.card:disabled { cursor: not-allowed; }
 .badge.pack { color: var(--rubric); }
 .badge.gild { color: var(--ochre); }
 .badge.risen { color: var(--grid); }
-.card.gilded { border-color: var(--ochre); box-shadow: 0 0 0 1.5px var(--ochre), 2px 3px 0 rgba(36, 33, 28, .38); }
+.card.m-gild { border-color: var(--ochre); box-shadow: 0 0 0 1.5px var(--ochre), 2px 3px 0 rgba(36, 33, 28, .38); }
 .card.is-risen { border-style: dashed; background-color: #e3e6dc; }
 .card.is-risen .c-art { opacity: .78; }
 .card.back { background: var(--rock) var(--card); background-size: 40px 40px; }
@@ -374,15 +375,16 @@ button.card:disabled { cursor: not-allowed; }
 }
 [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation: none !important; transition: none !important; }
 
-/* Numbers always use the legible face: Pirata One's numerals read badly (0 vs 8, 1 vs l). */
-.c-rank, .hud-glory b, .hud-gold b, .hp b, .chain, .minis b, .seedbox code {
-  font-family: var(--f-body); font-weight: 700; letter-spacing: -.01em;
+/* Large numerals use the numeral face; small inline numbers stay in the body face. */
+.c-rank, .hud-glory b, .hud-gold b, .hp b, .chain, .minis b {
+  font-family: var(--f-num); font-weight: 400; letter-spacing: 0;
 }
-.c-rank { font-size: 19cqw; }
-.hud-glory b, .hud-gold b { font-size: 27px; }
-.hp b, .chain { font-size: 25px; }
-.minis b { font-size: 21px; }
-h1 .n, h2 .n, h3 .n { font-family: var(--f-body); font-weight: 700; font-size: .8em; }
+.seedbox code { font-family: var(--f-body); font-weight: 700; }
+.c-rank { font-size: 21cqw; }
+.hud-glory b, .hud-gold b { font-size: 31px; }
+.hp b, .chain { font-size: 29px; }
+.minis b { font-size: 24px; }
+h1 .n, h2 .n, h3 .n { font-family: var(--f-num); font-weight: 400; font-size: .92em; }
 .c-name { font-size: max(11px, 13cqw); }
 @container (max-width: 96px) {
   .badge .w { display: none; }

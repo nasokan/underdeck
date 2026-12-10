@@ -1,3 +1,4 @@
+import type { Mark, RelicKey } from './data';
 import { Game, migrateGame } from './game';
 
 const SAVE = 'underdeck-save-v1';
@@ -41,3 +42,35 @@ export function recordRun(G: Game): boolean {
   write(STATS, s);
   return better;
 }
+
+/* ---------- codex: what this player has found across runs ---------- */
+const CODEX = 'underdeck-codex-v1';
+export interface Codex { relics: RelicKey[]; marks: Mark[] }
+export const loadCodex = (): Codex => {
+  const c = read<Partial<Codex>>(CODEX);
+  return { relics: Array.isArray(c?.relics) ? c!.relics! : [], marks: Array.isArray(c?.marks) ? c!.marks! : [] };
+};
+/** Note relics and marks seen in a run. Returns true if anything was new. */
+export function recordFound(relics: readonly RelicKey[], marks: readonly Mark[]): boolean {
+  const c = loadCodex();
+  const before = c.relics.length + c.marks.length;
+  for (const k of relics) if (!c.relics.includes(k)) c.relics.push(k);
+  for (const m of marks) if (!c.marks.includes(m)) c.marks.push(m);
+  if (c.relics.length + c.marks.length === before) return false;
+  write(CODEX, c);
+  return true;
+}
+
+/* ---------- first-run hints ---------- */
+const HINTS = 'underdeck-hints-v1';
+export interface HintState { seen: string[]; off: boolean }
+export const loadHints = (): HintState => {
+  const h = read<Partial<HintState>>(HINTS);
+  return { seen: Array.isArray(h?.seen) ? h!.seen! : [], off: h?.off === true };
+};
+export const saveHints = (h: HintState) => write(HINTS, h);
+
+/* ---------- sound: off until the player turns it on ---------- */
+const SOUND = 'underdeck-sound-v1';
+export const loadSound = (): boolean => read<unknown>(SOUND) === 'on';
+export const saveSound = (on: boolean) => write(SOUND, on ? 'on' : 'off');
