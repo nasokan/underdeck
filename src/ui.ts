@@ -14,6 +14,7 @@ import {
 import { SEED_RE, dailySeed, normalizeSeed, randomSeed } from './rng';
 import { HintState, clearSave, loadCodex, loadGame, loadHints, loadStats, loadMotion, MotionSetting, recordFound, recordRun, saveGame, saveHints, saveMotion } from './save';
 import { actionAllowed, ownsKeyboardInput, Overlay } from './ui-policy';
+import { resumeTower, startTower, towerAct, towerDebug, towerEffects, towerHTML, towerKey, towerMenuHTML, towerOn, towerOverlay, towerScreenName } from './tower-ui';
 
 let G: Game | null = null;
 let sel: number | null = null;
@@ -32,14 +33,14 @@ let barObserver: ResizeObserver | undefined;
 
 const $app = document.getElementById('app')!;
 const q = <T extends Element = HTMLElement>(s: string) => $app.querySelector<T>(s);
-const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]!));
+export const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]!));
 
 /** Button forms, by what the button does. See DESIGN.md.
  *  plate: commits the main action. chit: one choice among several. ticket: a fatal move.
  *  tag: a price. door: leaves a place. notice: pinned to the board. */
 type Kind = 'plate' | 'chit' | 'ticket' | 'tag' | 'door' | 'notice';
 interface Btn { act: string; arg?: string | number; title: string; sub?: string; kind?: Kind; glyph?: GlyphKey; price?: number; cls?: string; disabled?: boolean; attrs?: string }
-function btn(o: Btn) {
+export function btn(o: Btn) {
   const kind = o.cls?.includes('fatal') ? 'ticket' : o.kind ?? (o.cls?.includes('primary') ? 'plate' : 'chit');
   const cls = ['btn', o.cls ?? ''].filter(Boolean).join(' ');
   return `<button class="${cls}" data-act="${o.act}"${o.arg != null ? ` data-arg="${o.arg}"` : ''} data-kind="${kind}" ${o.disabled ? 'disabled' : ''} ${o.attrs ?? ''}>${o.glyph ? `<span class="btn-g">${GLYPH[o.glyph]}</span>` : ''}<span class="btn-t"><b>${o.title}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span>${o.price != null ? `<span class="coin num" aria-label="${o.price} gold">${o.price}</span>` : ''}</button>`;
@@ -361,6 +362,7 @@ function titleHTML() {
       ${btn({ act: 'daily', kind: 'notice', title: 'Daily dungeon', sub: `Same seed for everyone today: ${dailySeed()}` })}
       <form class="seedform" data-form="seed"><label for="seed-in" class="label">Play a seed</label>
         <div><input id="seed-in" name="seed" placeholder="e.g. K7Q2ZM" maxlength="12" autocomplete="off" spellcheck="false"><button class="btn small primary" type="submit" data-kind="plate"><span class="btn-t"><b>Go</b></span></button></div></form>
+      ${towerMenuHTML()}
       ${btn({ act: 'codex', glyph: 'book', title: 'Codex', sub: `Relics and marks · ${found.relics.length} of ${Object.keys(RELICS).length} relics found` })}
     </div>
     ${st.runs ? `<p class="muted">Runs ${st.runs} · Wins ${st.wins}${st.best ? ` · Best: Depth ${st.best.depth} ${FLOORS[st.best.fi]}, ${st.best.glory} Glory (seed ${st.best.seed})` : ''}</p>` : ''}
@@ -502,6 +504,7 @@ let returnFocus: FocusToken | null = null;
 let renderedScreen = '';
 
 function overlay(): Overlay {
+  if (towerOn()) return towerOverlay() ? 'tower' : null;
   if (picker != null && G?.screen === 'shop') return 'picker';
   if (modal) return modal;
   if (G?.screen === 'play' && !G.bossSeen && G.f.boss) return 'boss';
@@ -528,20 +531,21 @@ function focusHeading() {
 }
 function updateBarHeight() {
   const detail = q('.detail');
-  const height = G?.screen === 'play' && matchMedia('(max-width: 700px)').matches ? detail?.getBoundingClientRect().height ?? 0 : 0;
+  const height = (G?.screen === 'play' || towerScreenName() === 'tower' && towerOn()) && matchMedia('(max-width: 700px)').matches ? detail?.getBoundingClientRect().height ?? 0 : 0;
   $app.style.setProperty('--bar-h', `${Math.ceil(height)}px`);
 }
 function render() {
-  const focused = captureFocus(), nextOverlay = overlay(), screen = G?.screen ?? 'title';
+  const focused = captureFocus(), nextOverlay = overlay(), screen = towerOn() ? towerScreenName() : G?.screen ?? 'title';
   if (nextOverlay && !renderedOverlay) returnFocus = focused;
   let h = '';
-  if (!G) h = titleHTML();
+  if (towerOn()) h = towerHTML();
+  else if (!G) h = titleHTML();
   else if (G.screen === 'starter') h = starterHTML();
   else if (G.screen === 'play') h = playHTML();
   else if (G.screen === 'cleared') h = clearedHTML();
   else if (G.screen === 'shop') h = shopHTML();
   else h = endHTML(G.screen === 'victory');
-  $app.innerHTML = h + modalHTML();
+  $app.innerHTML = h + (towerOn() ? '' : modalHTML());
   $app.dataset.screen = screen;
   // The page ages as the run descends; lairs are ruled in red. See DESIGN.md.
   const root = document.documentElement as HTMLElement | undefined;
@@ -814,11 +818,15 @@ function applyMotion() {
 
 /* ---------------- input ---------------- */
 function act(a: string, arg?: string) {
+  // The tower mode has its own rules, guards and save. See tower-ui.ts.
+  if (towerOn()) { if (busy) return; const ev = towerAct(a, arg); if (ev) { render(); towerEffects(ev); } return; }
   if (!actionAllowed(G?.screen ?? 'title', overlay(), a, busy)) return;
   switch (a) {
     case 'newrun': return startRun(randomSeed());
     case 'daily': return startRun(dailySeed(), true);
     case 'seedrun': return startRun(arg!);
+    case 'tower': if (G) return; resetTransient(); startTower(); render(); window.scrollTo(0, 0); return;
+    case 'towercontinue': if (G) return; resetTransient(); if (resumeTower()) render(); return;
     case 'continue': { const s = loadGame(); if (s) { G = s; resetTransient(); render(); } return; }
     case 'codex': modal = 'codex'; play('tick'); render(); return;
     case 'closemodal': modal = null; render(); return;
@@ -870,7 +878,7 @@ export function boot() {
   // ?still turns animation off (screenshots, slow devices).
   applyMotion();
   // Dev-only test hook (stripped from production builds).
-  if (import.meta.env.DEV) Object.assign(window, { __ud: { get G() { return G; }, render } });
+  if (import.meta.env.DEV) Object.assign(window, { __ud: { get G() { return G; }, get T() { return towerDebug.T; }, render } });
   const m = location.hash.match(/^#seed-([A-Za-z0-9]+)$/);
   const hashSeed = m ? normalizeSeed(m[1]) : null;
   const save = loadGame();
@@ -911,6 +919,13 @@ export function boot() {
       return;
     }
     if (e.metaKey || e.ctrlKey || e.altKey || busy) return;
+    if (towerOn()) {
+      if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if ((e.key === 'Enter' || e.key === ' ') && target.closest('button, a, summary')) return;
+      const k = towerKey(e.key);
+      if (k) { e.preventDefault(); act(k[0], k[1]); }
+      return;
+    }
     if (e.key === 'Escape') {
       if (picker != null) { e.preventDefault(); act('cancelpick'); }
       else if (modal) { e.preventDefault(); act('closemodal'); }
