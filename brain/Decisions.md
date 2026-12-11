@@ -1,0 +1,31 @@
+# Decisions
+
+Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
+
+## The deck
+- Keep the standard 52.
+- The suits are Fighter, Rogue, Mage and Cleric, "the most classic rpg".
+- Higher cards should be cooler. A Knight is a high spade.
+- Low number cards could be items instead of characters, as a reason to keep some low cards while the deck evolves.
+- No hard one to one mapping of a card's identity to suit and number. Suit and number show faction and value.
+- Suit powers must differ from Regicide's.
+
+## The game
+- Sword and sorcery throughout, with a different theme per mode.
+- Four modes to pursue: Dungeon, Tower, Labyrinth and a fourth, called Maze so far.
+- Modes should be distinct but unified. Nish likes shared verbs.
+- The existing Underdeck stays as it is. The shared-deck game is built separately.
+
+## The dungeon
+- Explore the shadow mechanic: your deck shapes the enemies.
+- A separate dungeon deck whose cards are inverses of the suits (monsters or beasts for spades, magic encounters, treasure, traps or chests), with rooms that mix ally cards from your deck and dungeon cards. Nish is "playing around with that idea".
+
+## Art
+- Try a future medieval style.
+
+## Working rules
+- Ask Nish before merging any pull request or marking one ready.
+- Keep ideating before big moves. Nish wants candid criticism and new ideas.
+- Skeleton the modes first, then see what that implies for the deck.
+
+Back to [Home](Home.md).
