@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labyrinth and Maze prototypes</title>
+<meta name="claude:search" content="Two playable card game prototypes on a standard 52 card deck. In the Labyrinth you walk a spiral of face up cards by stepping one rank up or down while a beast chases you. In the Maze you play tricks against a Keeper to choose between a lit door and a dark door. Paper and ink look, solo patience and trick taking games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Germania+One&family=New+Rocker&family=Overlock:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <nav class="tabs" aria-label="Game">
+      <a href="#labyrinth" id="tab-labyrinth">The Labyrinth</a>
+      <a href="#maze" id="tab-maze">The Maze</a>
+    </nav>
+    <span class="tag">Proof of concept, plain deck</span>
+    <div class="acts">
+      <button type="button" id="again" class="btn quiet">Same deal again</button>
+      <button type="button" id="new" class="btn">New deal</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<script src="rules.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
