@@ -2,7 +2,7 @@
 // Usage: npm run atlas
 // Writes atlas/index.json (every card with its full image prompt, for a game build to load),
 // atlas/INDEX.md (a table to read on GitHub) and dist-atlas/index.html (one self-contained page).
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = 'atlas';
@@ -20,6 +20,7 @@ export function promptFor(card, art) {
   const acc = art.accents[card.suit];
   const part = {
     style: art.style,
+    world: art.world,
     deck: art.decks[card.deck],
     band: art.bands[card.deck][card.band],
     subject: `Subject: ${card.art.subject}.`,
@@ -27,7 +28,7 @@ export function promptFor(card, art) {
     format: art.format,
     avoid: art.avoid,
   };
-  return art.order.map((k) => part[k]).join(' ');
+  return art.order.map((k) => part[k]).filter(Boolean).join(' ');
 }
 
 export function loadAtlas() {
@@ -48,7 +49,9 @@ export function loadAtlas() {
     if (!art.bands[c.deck]?.[c.band]) errors.push(`${file}: unknown band ${c.band}`);
     for (const v of c.verbs ?? []) if (!verbs.verbs[v]) errors.push(`${file}: unknown verb ${v}`);
     if (!c.art?.subject) errors.push(`${file}: missing art.subject`);
-    return { ...c, file, art: { ...c.art, prompt: errors.length ? '' : promptFor(c, art) } };
+    // Finished art lives beside the cards: atlas/cards/player/fighter/10-knight.json -> atlas/art/player/fighter/10-knight.png
+    const image = file.replace('atlas/cards/', 'atlas/art/').replace(/\.json$/, '.png');
+    return { ...c, file, art: { ...c.art, image, hasImage: existsSync(image), prompt: errors.length ? '' : promptFor(c, art) } };
   });
   for (const deck of ['player', 'dungeon']) for (const s of SUITS) for (const r of RANKS) {
     const n = cards.filter((c) => c.deck === deck && c.suit === s && c.rank === r && c.stock).length;

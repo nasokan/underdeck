@@ -13,6 +13,7 @@ Nothing here is loaded by the game yet. `index.json` is shaped so a build can lo
 | `art-direction.json` | The shared art blocks every prompt is built from: style, deck treatment, accent per suit, framing per rank band, format, what to avoid. |
 | `verbs.json` | The candidate shared verbs and their working dungeon definitions. |
 | `atlas.template.html` | The page shell. The build drops the data into it. |
+| `art/<deck>/<folder>/<value>-<name>.png` | Finished card art, same folders and names as the card files. |
 | `index.json`, `INDEX.md` | Generated. Do not edit. |
 
 File names start with the value (02 to 10, 11 Jack, 12 Queen, 13 King, 14 Ace) so a folder sorts by rank.
@@ -42,9 +43,21 @@ File names start with the value (02 to 10, 11 Jack, 12 Queen, 13 King, 14 Ace) s
 Suit and rank show faction and value only. A slot is not tied to one identity: add another file with the same suit and rank and `"stock": false` and it appears as an alternate face.
 
 ## Image prompts
-A card stores only its `art.subject`. The build composes the full prompt in the order given in `art-direction.json`: style, deck treatment, band framing, subject, suit accent, format, avoid. So one edit to the art direction restyles every card. The full prompt for each card is in `index.json` (`art.prompt`) and behind the Copy button in the page.
+A card stores only its `art.subject`. The build composes the full prompt in the order given in `art-direction.json`: style, world, deck treatment, band framing, subject, suit accent, format, avoid. So one edit to the art direction restyles every card. The full prompt for each card is in `index.json` (`art.prompt`) and behind the Copy button in the page.
 
-The look: a two-ink woodcut. Player cards print dark on bone paper. Dungeon cards print in reverse, bone lines cut out of a black block, so the dungeon deck reads as the player's deck turned inside out. One accent colour per suit.
+The look is future medieval: a feudal sword and sorcery world built on the remains of a lost age of high technology. Player cards are lit by daylight on a pale ground. Dungeon cards are seen in the dark, lit by their own accent glow, so the dungeon reads as the same world with the lights out. One accent colour per suit.
+
+## For the art agent
+You need only this repository. Work on the branch `claude/project-thread-lbkusz` until it merges.
+
+1. Read `atlas/art-direction.json` once for the shared look, then `atlas/index.json`. Each entry in `cards` is one picture to make.
+2. Use `cards[i].art.prompt` as the prompt, unchanged. It is already composed. If your image model takes a separate negative prompt, move the `avoid` block from `art-direction.json` there.
+3. Save the picture to `cards[i].art.image`. That path mirrors the card file: `atlas/cards/player/fighter/10-knight.json` becomes `atlas/art/player/fighter/10-knight.png`.
+4. Format: PNG, portrait 5:7, 1500 by 2100 pixels or larger, no text and no frame in the image.
+5. Extra takes go beside the pick as `10-knight.v2.png`, `10-knight.v3.png`. The file without a suffix is the one the game uses.
+6. Start with the stock cards (`"stock": true`). Do a few per suit and per band first so the look can be checked before the full run.
+7. Do not edit prompts in `index.json`; it is generated. To change one picture, edit that card's `art.subject`. To change the look of all of them, edit `art-direction.json`. Then run `npm run atlas` and commit.
+8. Commit images with the message `Add card art: <card names>` and push to the same branch. After a run, `npm run atlas` marks which cards have art (`art.hasImage`).
 
 ## Adding or changing a card
 1. Add or edit a file under `cards/`.

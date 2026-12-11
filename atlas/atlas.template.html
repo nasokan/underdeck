@@ -11,7 +11,7 @@
   /* Layout: a ledger page. Four suit columns, cards as stock laid on parchment; dungeon cards print in reverse. */
   --page: #e9dec4; --card: #f6efdc; --ink: #24211c; --ink-soft: #5d5547; --rule: #b9ab88;
   --rubric: #a3281e; --grid: #3e6a8a;
-  --S: #a8322a; --C: #6d3f86; --D: #2a5f92; --H: #a87a14;
+  --S: #a8322a; --C: #6d3f86; --D: #2a5f92; --H: #946a10;
   --display: 'New Rocker', Georgia, serif;
   --body: 'Overlock', 'Trebuchet MS', Verdana, sans-serif;
   --num: 'Germania One', Impact, sans-serif;
@@ -168,7 +168,8 @@ function artView() {
   const bandRows = (deck) => Object.entries(art.bands[deck]).map(([k, v]) => `<p><b>${k}.</b> ${esc(v)}</p>`).join('');
   return `<p class="note">Every card prompt is these shared blocks plus one subject line from the card's own file. Open any card to copy its full prompt.</p>
   <div class="blocks">
-    <div class="block"><h3>Style</h3><p>${esc(art.style)}</p></div>
+    <div class="block"><h3>Style: ${esc(art.direction || '')}</h3><p>${esc(art.style)}</p></div>
+    ${art.world ? `<div class="block"><h3>The world</h3><p>${esc(art.world)}</p></div>` : ''}
     <div class="block"><h3>Player deck and dungeon deck</h3><p><b>Player.</b> ${esc(art.decks.player)}</p><p><b>Dungeon.</b> ${esc(art.decks.dungeon)}</p></div>
     <div class="block"><h3>One accent colour per suit</h3>${SUITS.map((s) => `<p><span class="sw ${s}"></span><b>${GLYPH[s]} ${esc(art.accents[s].name)}.</b> ${esc(art.accents[s].player)} In the dungeon: ${esc(art.accents[s].dungeon.replace(/^Accent colour: /, ''))}</p>`).join('')}</div>
     <div class="block"><h3>Framing by rank, player deck</h3>${bandRows('player')}</div>
@@ -202,6 +203,7 @@ function open(id) {
       ${row('Flavour', esc(c.flavour), 'fl')}
       ${row('Rests on', esc(c.basis || ''))}
       ${row('File', `<code>${esc(c.file)}</code>`)}
+      ${row('Art goes to', `<code>${esc(c.art.image)}</code>${c.art.hasImage ? ' (made)' : ' (not made yet)'}`)}
     </dl>
     <div class="prompt"><div class="hd"><h3>Image prompt</h3><button class="copy" data-copy>Copy prompt</button></div><pre id="pr">${esc(c.art.prompt)}</pre></div>
   </div>`;
