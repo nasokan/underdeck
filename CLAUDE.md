@@ -17,6 +17,7 @@ npm run sim     # greedy bot plays 3000 seeded runs; prints clear rates per Dept
 npm run tower-sim -- 3000 # planning bot climbs the Overdeck tower; prints clear rates per floor
 npm run build   # tsc --noEmit + vite build into dist/
 npm run build:artifact # single-file dist-artifact/index.html for the Claude artifact; seed links use VITE_SHARE_BASE
+npm run build:fulldeck # single-file dist-fulldeck/index.html: the shared-deck journey, a separate artifact
 ```
 Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 
@@ -83,3 +84,11 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 - Rules tests use `T.dummy` and `T.mods` so they do not depend on the roster. New honours need a test in `tests/tower.test.ts` and a rank in `scripts/tower-sim.ts`.
 - The balance is steep (10% more boss health and hits cuts the bot's summit rate by two thirds). Change boss numbers only with a `tower-sim` run before and after.
 - Rules, bosses, camp, sim results and what is not built yet: [docs/OVERDECK.md](docs/OVERDECK.md).
+
+## Fulldeck, the shared-deck journey (December 2026)
+- A separate build of the same code: `npm run build:fulldeck` (or `/?full` in dev). Without `VITE_FULLDECK` the game must behave exactly as Underdeck with its tower mode. Guard every journey change in `ui.ts` and `tower-ui.ts` with `journeyOn()`.
+- `Journey.deck` is the one shared deck. Venues borrow it and hand back changes in `src/journey.ts`; do not let a venue keep its own copy between visits. The dungeon and tower keep relics, honours and captains in their own paused `Game` and `Tower`.
+- A journey saves only to `fulldeck-save-v1`. It must never write Underdeck or Overdeck saves, stats or rolls.
+- The third venue is the Labyrinth (`src/labyrinth.ts`), an original patience game. Change its targets only with a `labyrinth-sim` run. A fourth venue, the Maze, is planned.
+- The Fulldeck playtest artifact is separate from the Underdeck one. Never publish a Fulldeck build to the Underdeck artifact.
+- Rules, seals, numbers and what is open: [docs/FULLDECK.md](docs/FULLDECK.md).

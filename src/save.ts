@@ -1,6 +1,7 @@
 import type { Mark, RelicKey } from './data';
 import { Game, migrateGame } from './game';
 import type { Tower } from './tower';
+import type { Journey } from './journey';
 
 const SAVE = 'underdeck-save-v1';
 const STATS = 'underdeck-stats-v1';
@@ -94,3 +95,20 @@ export const loadRoll = (): TowerRoll => {
   return { windows: Array.isArray(r?.windows) ? r!.windows.filter(x => typeof x === 'string') : [], best: Number(r?.best) || 0, climbs: Number(r?.climbs) || 0, summits: Number(r?.summits) || 0 };
 };
 export const saveRoll = (r: TowerRoll) => write(ROLL, r);
+
+/* ---------- Fulldeck: a journey holds its own dungeon and tower, so it never touches their saves ---------- */
+const JOURNEY = 'fulldeck-save-v1';
+export const loadJourney = (): Journey | null => {
+  const j = read<Journey>(JOURNEY);
+  if (!j || j.version !== 1 || !Array.isArray(j.deck) || j.place === 'won' || j.place === 'over') return null;
+  return j;
+};
+export const saveJourney = (J: Journey) => write(JOURNEY, J);
+export const clearJourney = () => { try { localStorage.removeItem(JOURNEY); } catch { /* ignore */ } };
+export interface JourneyRoll { journeys: number; wins: number; best: number }
+const JROLL = 'fulldeck-roll-v1';
+export const loadJourneyRoll = (): JourneyRoll => {
+  const r = read<Partial<JourneyRoll>>(JROLL);
+  return { journeys: Number(r?.journeys) || 0, wins: Number(r?.wins) || 0, best: Number(r?.best) || 0 };
+};
+export const saveJourneyRoll = (r: JourneyRoll) => write(JROLL, r);

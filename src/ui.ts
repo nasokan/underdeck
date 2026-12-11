@@ -14,6 +14,7 @@ import {
 import { SEED_RE, dailySeed, normalizeSeed, randomSeed } from './rng';
 import { HintState, clearSave, loadCodex, loadGame, loadHints, loadStats, loadMotion, MotionSetting, recordFound, recordRun, saveGame, saveHints, saveMotion } from './save';
 import { actionAllowed, ownsKeyboardInput, Overlay } from './ui-policy';
+import { journeyAct, journeyDebug, journeyEndMenu, journeyHTML, journeyKey, journeyOn, journeyOverlay, journeySave, journeyScreenName, journeyShell, journeyStrip } from './journey-ui';
 import { resumeTower, startTower, towerAct, towerDebug, towerEffects, towerHTML, towerKey, towerMenuHTML, towerOn, towerOverlay, towerScreenName } from './tower-ui';
 
 let G: Game | null = null;
@@ -116,6 +117,7 @@ function pipsHTML(hp: number, max: number, lost: number) {
 }
 
 function routeHTML() {
+  if (journeyOn()) return journeyStrip();
   const g = G!, floor = (g.depth - 1) * FLOORS.length + g.fi + 1;
   const completed = g.screen === 'cleared' || g.screen === 'shop' || g.screen === 'victory';
   return `<nav class="run-route" aria-label="Run progress"><span class="label">${g.screen === 'starter' ? 'Eight depths · 24 floors' : `Floor ${floor} of ${DEPTHS * FLOORS.length} · ${FLOORS[g.fi]}${completed ? ' cleared' : ''}`}</span>
@@ -127,7 +129,7 @@ function hud() {
   const pct = Math.min(100, (f.glory / f.target) * 100);
   return `${routeHTML()}<header class="hud">
     <div class="hud-where">
-      <div class="label">Depth ${g.depth}/${DEPTHS}${g.daily ? ' · Daily' : ''}</div>
+      <div class="label">Depth ${g.depth}${journeyOn() ? '' : `/${DEPTHS}`}${g.daily ? ' · Daily' : ''}</div>
       <h1 class="illum">${FLOORS[g.fi]}${f.boss ? `<span class="boss-name"> · ${BOSSES[f.boss].name}</span>` : ''}</h1>
     </div>
     <div class="hud-glory ${f.cleared ? 'done' : ''}">
@@ -342,7 +344,7 @@ function shareFeedback() {
 function starterHTML() {
   const g = G!;
   return `<div class="screen starter-screen">${routeHTML()}<div class="label">Seed ${esc(g.seed)}${g.daily ? ' · Daily dungeon' : ''}</div><h1 class="illum">Choose your first relic</h1>
-    <p>One free relic for the journey. Your choice shapes the same eight-depth dungeon, and uses one of your five relic slots.</p>
+    <p>${journeyOn() ? 'One free relic for the whole journey. It stays with you on every delve, and uses one of your five relic slots.' : 'One free relic for the journey. Your choice shapes the same eight-depth dungeon, and uses one of your five relic slots.'}</p>
     <div class="starter-grid">${starterChoices(g.seed).map(k => `<article class="starter-offer parch"><span class="r-icon big">${relicIcon(k)}</span><div class="r-body">${relicText(k, 'h2')}</div>${btn({ act: 'starter', arg: k, cls: 'primary', title: `Take ${RELICS[k].name}`, sub: 'Free · one relic slot' })}</article>`).join('')}</div>
     <p class="muted">Same seed, same three offers. Choose the same relic and moves to replay a friend’s run.</p>${seedBox()}</div>`;
 }
@@ -378,7 +380,7 @@ function clearedHTML() {
     <p>${s.glory} Glory against a target of ${s.target}.${has(g, 'thorns') ? ` The Crown of Thorns holds your wounds open: HP ${g.hp}/${g.maxHp}.` : g.fi === 2 ? ' Your wounds close: HP restored to full.' : ` You patch up half your wounds: HP ${g.hp}/${g.maxHp}.`}</p>
     <div class="rewards">${s.lines.map(l => `<div class="stat"><span>${l[0]}</span><span class="num">+${l[1]}</span></div>`).join('')}
       <div class="stat total"><span>Gold earned</span><span class="num">+${s.total}</span></div></div>
-    <p class="muted">Next: Depth ${nx.d} ${FLOORS[nx.fi]}, target ${floorTarget(nx.d, nx.fi)} Glory.</p>
+    <p class="muted">${journeyOn() && g.fi === 2 ? 'Next: the stall, then the road home to Middeck.' : `Next: Depth ${nx.d} ${FLOORS[nx.fi]}, target ${floorTarget(nx.d, nx.fi)} Glory.`}</p>
     <div>${btn({ act: 'shop', cls: 'primary center', kind: 'door', glyph: 'door', title: 'Enter the shop' })}</div>
   </div>`;
 }
@@ -413,11 +415,11 @@ function shopHTML() {
   }).join('')}</div>
   <div class="section-h"><h2>Your relics</h2><span><button class="link" data-act="deck">View deck</button> <button class="link" data-act="codex">Codex</button></span></div>
   ${relicList(true)}
-  <div class="next">
+  ${journeyOn() && g.fi === 2 ? `<div class="next"><div><div class="label">The delve is done</div><h3>The road home</h3><div class="muted">Your deck, your marks and your purse go back to Middeck with you.</div></div>${btn({ act: 'jhome', cls: 'primary center', kind: 'door', glyph: 'stairs', title: 'Return to Middeck' })}</div>` : `<div class="next">
     <div><div class="label">Next floor</div><h3>Depth ${nx.d} ${FLOORS[nx.fi]} · ${floorTarget(nx.d, nx.fi)} Glory</h3>
       <div class="muted">${nx.fi === 2 ? `<b class="bad">${nb.name}</b>: ${bossRule(g.bosses[nx.d - 1])}` : `Lair boss this depth: ${nb.name}`}</div></div>
     ${btn({ act: 'leaveshop', cls: 'primary center', kind: 'door', glyph: 'stairs', title: 'Descend' })}
-  </div>`;
+  </div>`}`;
 }
 
 /** A few plain lines that sum up a finished run, for pasting anywhere. */
@@ -436,7 +438,7 @@ function endHTML(win: boolean) {
   const g = G!, marked = g.deck.filter(c => markOf(c)).length;
   const rows: [string, string][] = [
     ['Seed', esc(g.seed) + (g.daily ? ' · Daily' : '')],
-    [win ? 'Cleared' : 'Reached', win ? `All ${DEPTHS} depths, ${DEPTHS * FLOORS.length} floors` : `Depth ${g.depth}, ${FLOORS[g.fi]} (floor ${(g.depth - 1) * FLOORS.length + g.fi + 1} of ${DEPTHS * FLOORS.length})`],
+    [win ? 'Cleared' : 'Reached', win ? `All ${DEPTHS} depths, ${DEPTHS * FLOORS.length} floors` : journeyOn() ? `Depth ${g.depth}, ${FLOORS[g.fi]}` : `Depth ${g.depth}, ${FLOORS[g.fi]} (floor ${(g.depth - 1) * FLOORS.length + g.fi + 1} of ${DEPTHS * FLOORS.length})`],
     ['Total Glory', String(g.totalGlory)],
     ['Gold in hand', String(g.gold)],
     ['Marked cards', String(marked)],
@@ -450,12 +452,12 @@ function endHTML(win: boolean) {
       <dl class="sheet-rows">${rows.map(r => `<div><dt>${r[0]}</dt><dd class="num">${r[1]}</dd></div>`).join('')}</dl>
       ${g.relics.length ? `<div class="sheet-relics"><div class="label">Relics carried</div><div class="relic-row">${g.relics.map(k => `<span class="r-icon t-${RELICS[k].tier}" title="${esc(RELICS[k].name)}">${relicIcon(k)}</span>`).join('')}</div><p class="muted">${g.relics.map(k => RELICS[k].name).join(' · ')}</p></div>` : ''}
     </article>
-    <div class="menu">
+    ${journeyOn() ? journeyEndMenu() : `    <div class="menu">
       ${btn({ act: 'seedrun', arg: g.seed, cls: 'primary', glyph: 'stairs', title: `Try seed ${g.seed} again` })}
       ${btn({ act: 'newrun', glyph: 'stairs', title: 'New random run' })}
       ${btn({ act: 'copycard', glyph: 'quill', title: 'Copy run card', sub: 'Seed, depth, Glory and relics as text' })}
       ${btn({ act: 'share', kind: 'notice', title: 'Copy link to this seed', sub: 'Challenge a friend' })}
-    </div>${shareFeedback()}
+    </div>`}${shareFeedback()}
     ${cardFallback ? `<label class="share-fallback" for="run-card">Copy this run card<textarea id="run-card" rows="5" readonly>${esc(cardFallback)}</textarea></label>` : ''}
     <p><button class="link" data-act="codex">Open the codex</button></p>
   </div>`;
@@ -504,6 +506,7 @@ let returnFocus: FocusToken | null = null;
 let renderedScreen = '';
 
 function overlay(): Overlay {
+  if (journeyShell()) return journeyOverlay() ? 'tower' : null;
   if (towerOn()) return towerOverlay() ? 'tower' : null;
   if (picker != null && G?.screen === 'shop') return 'picker';
   if (modal) return modal;
@@ -534,18 +537,19 @@ function updateBarHeight() {
   const height = (G?.screen === 'play' || towerScreenName() === 'tower' && towerOn()) && matchMedia('(max-width: 700px)').matches ? detail?.getBoundingClientRect().height ?? 0 : 0;
   $app.style.setProperty('--bar-h', `${Math.ceil(height)}px`);
 }
-function render() {
-  const focused = captureFocus(), nextOverlay = overlay(), screen = towerOn() ? towerScreenName() : G?.screen ?? 'title';
+export function render() {
+  const focused = captureFocus(), nextOverlay = overlay(), screen = journeyShell() ? journeyScreenName() : towerOn() ? towerScreenName() : G?.screen ?? 'title';
   if (nextOverlay && !renderedOverlay) returnFocus = focused;
   let h = '';
-  if (towerOn()) h = towerHTML();
+  if (journeyShell()) h = journeyHTML();
+  else if (towerOn()) h = towerHTML();
   else if (!G) h = titleHTML();
   else if (G.screen === 'starter') h = starterHTML();
   else if (G.screen === 'play') h = playHTML();
   else if (G.screen === 'cleared') h = clearedHTML();
   else if (G.screen === 'shop') h = shopHTML();
   else h = endHTML(G.screen === 'victory');
-  $app.innerHTML = h + (towerOn() ? '' : modalHTML());
+  $app.innerHTML = h + (towerOn() || journeyShell() ? '' : modalHTML());
   $app.dataset.screen = screen;
   // The page ages as the run descends; lairs are ruled in red. See DESIGN.md.
   const root = document.documentElement as HTMLElement | undefined;
@@ -592,6 +596,7 @@ function dealIn() {
 }
 
 function persist() {
+  if (journeyOn()) { journeySave(); return; }
   if (!G) return;
   if (G.screen === 'dead' || G.screen === 'victory') clearSave();
   else saveGame(G);
@@ -603,7 +608,7 @@ function setBusy(value: boolean) {
   $app.setAttribute('aria-busy', String(value));
 }
 function recordTerminal() {
-  if (G?.screen === 'dead' || G?.screen === 'victory') recordRun(G);
+  if (!journeyOn() && (G?.screen === 'dead' || G?.screen === 'victory')) recordRun(G);
 }
 async function doResolve(id: number, mode?: Mode) {
   if (!G || busy || G.screen !== 'play' || overlay()) return;
@@ -770,6 +775,8 @@ function resetTransient() {
   sel = null; picker = null; modal = null; seenIds = new Set(); toast = ''; shareFallback = ''; cardFallback = '';
   clearTimeout(toastTimer);
 }
+/** The journey hands the dungeon its paused game, or takes it back. */
+export function setGame(g: Game | null) { G = g; resetTransient(); }
 function startRun(seed: string, daily = false) {
   G = newGame(seed, daily, true);
   resetTransient(); sharedSeed = null;
@@ -819,6 +826,7 @@ function applyMotion() {
 /* ---------------- input ---------------- */
 function act(a: string, arg?: string) {
   // The tower mode has its own rules, guards and save. See tower-ui.ts.
+  if (journeyAct(a, arg, busy)) return;
   if (towerOn()) { if (busy) return; const ev = towerAct(a, arg); if (ev) { render(); towerEffects(ev); } return; }
   if (!actionAllowed(G?.screen ?? 'title', overlay(), a, busy)) return;
   switch (a) {
@@ -863,10 +871,10 @@ function act(a: string, arg?: string) {
     case 'cancelpick': picker = null; break;
     case 'sell': sellRelic(G, arg as RelicKey); play('coin'); break;
     case 'reroll': reroll(G); play('deal'); break;
-    case 'leaveshop': resetTransient(); leaveShop(G); window.scrollTo(0, 0); play('deal'); break;
+    case 'leaveshop': if (journeyOn() && G.fi === 2) return; resetTransient(); leaveShop(G); window.scrollTo(0, 0); play('deal'); break;
     case 'deck': modal = 'deck'; break;
     case 'share': void share(); return;
-    case 'quit': persist(); G = null; resetTransient(); render(); return;
+    case 'quit': persist(); if (journeyOn()) { act('jquit'); return; } G = null; resetTransient(); render(); return;
   }
   persist();
   render();
@@ -878,7 +886,7 @@ export function boot() {
   // ?still turns animation off (screenshots, slow devices).
   applyMotion();
   // Dev-only test hook (stripped from production builds).
-  if (import.meta.env.DEV) Object.assign(window, { __ud: { get G() { return G; }, get T() { return towerDebug.T; }, render } });
+  if (import.meta.env.DEV) Object.assign(window, { __ud: { get G() { return G; }, get T() { return towerDebug.T; }, get J() { return journeyDebug.J; }, render } });
   const m = location.hash.match(/^#seed-([A-Za-z0-9]+)$/);
   const hashSeed = m ? normalizeSeed(m[1]) : null;
   const save = loadGame();
@@ -919,6 +927,12 @@ export function boot() {
       return;
     }
     if (e.metaKey || e.ctrlKey || e.altKey || busy) return;
+    if (journeyShell()) {
+      if (target.closest('input, textarea, select, button, a, summary') && e.key !== 'Escape') return;
+      const k = journeyKey(e.key);
+      if (k) { e.preventDefault(); act(k[0], k[1]); }
+      return;
+    }
     if (towerOn()) {
       if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if ((e.key === 'Enter' || e.key === ' ') && target.closest('button, a, summary')) return;

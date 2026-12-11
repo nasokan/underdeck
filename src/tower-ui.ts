@@ -11,6 +11,7 @@ import {
   handSize, handWorth, hasRule, intent, leaveCamp, mend, newTower, pass, pay, payWorth, paymentAllowed, play, preview, raiseBanner, rest, restCount, ruleOf, ruleText, upcoming, upcomingNamed, warriorBonus,
 } from './tower';
 import { btn, esc } from './ui';
+import { journeyEndMenu, journeyOn, journeySave } from './journey-ui';
 
 let T: Tower | null = null;
 let sel: number[] = [];
@@ -27,11 +28,14 @@ export function towerOverlay(): TowerOverlay {
   return dialog === 'rest' ? 'rest' : dialog ? 'pile' : null;
 }
 function reset() { sel = []; picks = []; dialog = null; }
-function persist() { if (!T) return; if (T.screen === 'lost' || T.screen === 'summit') clearTower(); else saveTower(T); }
+function persist() { if (!T) return; if (journeyOn()) { journeySave(); return; } if (T.screen === 'lost' || T.screen === 'summit') clearTower(); else saveTower(T); }
+/** The journey hands the tower its paused climb, or takes it back. */
+export function setTower(t: Tower | null) { T = t; reset(); }
 export function startTower(seed = randomSeed()) { T = newTower(seed, false, 'choose'); reset(); persist(); }
 export function resumeTower(): boolean { const s = loadTower(); if (!s) return false; T = s; reset(); return true; }
 /** Write the end of a climb into the roll of honour. A summit lights the lead order's window. */
 function record(t: Tower) {
+  if (journeyOn()) return;
   const r = loadRoll();
   r.climbs++; r.best = Math.max(r.best, t.glory);
   if (t.screen === 'summit') { r.summits++; if (t.lead && !r.windows.includes(t.lead)) r.windows.push(t.lead); }
@@ -243,7 +247,7 @@ function campHTML(t: Tower) {
     ${honoursHTML(t) ? `<section class="t-camp-group"><h2>What you carry</h2>${honoursHTML(t)}</section>` : ''}
     <section class="detail t-bar t-next" aria-live="polite">
       <p class="t-line">${newAct ? `<b>${TOWER_ACTS[actOf(t.floor + 1)].name}.</b> ` : ''}Next, the ${next.floor}: <b>${next.name}</b>, ${next.hp} health. ${rule.name}: ${rule.text}${next.phase2 ? ' It changes at half health.' : ''}</p>
-      <div class="t-acts">${btn({ act: 'tleave', cls: 'primary', glyph: 'stairs', title: 'Climb on', sub: !campDone(t) ? (c.honour || !c.honours.length ? 'Choose a captain first' : 'Take an honour first') : c.watches ? `${plural(c.watches, 'watch')} unspent` : `Floor ${t.floor + 2} of ${TOWER_FLOORS}`, disabled: !campDone(t) })}
+      <div class="t-acts">${journeyOn() && c.muster ? btn({ act: 'jhome', cls: 'primary', kind: 'door', glyph: 'stairs', title: 'Return to Middeck', sub: !campDone(t) ? (c.honour || !c.honours.length ? 'Choose a captain first' : 'Take an honour first') : 'The act is won', disabled: !campDone(t) }) : btn({ act: 'tleave', cls: 'primary', glyph: 'stairs', title: 'Climb on', sub: !campDone(t) ? (c.honour || !c.honours.length ? 'Choose a captain first' : 'Take an honour first') : c.watches ? `${plural(c.watches, 'watch')} unspent` : `Floor ${t.floor + 2} of ${TOWER_FLOORS}`, disabled: !campDone(t) })}
       ${btn({ act: 'tquit', kind: 'door', title: 'Main menu', sub: 'The climb is saved' })}</div></section>
   </div></div>${dialogHTML(t)}`;
 }
@@ -268,11 +272,11 @@ function endHTML(t: Tower) {
       ${win ? `<div class="t-windows" aria-label="${roll.windows.length} of 4 windows lit">${ORDER_KEYS.map(o => `<span class="t-window t-o-${o} ${roll.windows.includes(o) ? 'lit' : ''}">${orderWindowArt(o)}</span>`).join('')}</div>` : ''}
       <dl class="sheet-rows">${rows.map(r => `<div><dt>${r[0]}</dt><dd class="num">${r[1]}</dd></div>`).join('')}</dl>
     </article>
-    <div class="menu">
+    ${journeyOn() ? journeyEndMenu() : `    <div class="menu">
       ${btn({ act: 'towerseed', arg: t.seed, cls: 'primary', glyph: 'stairs', title: `Climb seed ${t.seed} again` })}
       ${btn({ act: 'tower', glyph: 'stairs', title: 'New climb', sub: 'Random seed' })}
       ${btn({ act: 'tquit', kind: 'door', title: 'Main menu' })}
-    </div></div>`;
+    </div>`}</div>`;
 }
 
 export const towerHTML = () => (!T ? '' : T.screen === 'climb' ? climbHTML(T) : T.screen === 'camp' ? campHTML(T) : T.screen === 'banner' ? bannerHTML(T) : endHTML(T));
@@ -296,7 +300,7 @@ export function towerAct(a: string, arg?: string): TEv[] | null {
   switch (a) {
     case 'tower': startTower(); window.scrollTo(0, 0); cue('deal'); return [];
     case 'towerseed': startTower(arg!); window.scrollTo(0, 0); cue('deal'); return [];
-    case 'tquit': persist(); T = null; reset(); return [];
+    case 'tquit': persist(); if (journeyOn()) return null; T = null; reset(); return [];
     case 'tlead': if (!ORDER_KEYS.includes(arg as Order)) return null; ev = raiseBanner(T, arg as Order); window.scrollTo(0, 0); cue('deal'); break;
     case 'tsel': if (!T.hand.some(c => c.id === id)) return null; sel = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id]; cue('tick'); return [];
     case 'tclear': sel = []; return [];
@@ -323,7 +327,7 @@ export function towerAct(a: string, arg?: string): TEv[] | null {
     case 'ttendok': ev = campTend(T, picks); if (!ev.length) return null; dialog = null; break;
     case 'tdrill': if (!T.camp || T.camp.watches < 1) return null; dialog = 'drill'; return [];
     case 'tdrillpick': ev = campDrill(T, id); if (!ev.length) return null; dialog = null; break;
-    case 'tleave': if (!campDone(T)) return null; ev = leaveCamp(T); window.scrollTo(0, 0); cue('deal'); break;
+    case 'tleave': if (!campDone(T) || (journeyOn() && T.camp?.muster)) return null; ev = leaveCamp(T); window.scrollTo(0, 0); cue('deal'); break;
     default: return null;
   }
   sel = []; picks = [];

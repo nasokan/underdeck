@@ -9,6 +9,7 @@ import './style.css';
 import './illuminated.css';
 import './onescreen.css';
 import './tower.css';
+import './journey.css';
 import { boot } from './ui';
 
 boot();
