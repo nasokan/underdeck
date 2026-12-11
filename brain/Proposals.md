@@ -9,7 +9,7 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Dungeon bands:** 2 to 5 finds and small hazards, 6 to 10 threats, court cards floor lords, the Ace a legend.
 - **Verbs:** answer, guard, scout, burn, mend, equip, play. Definitions in `atlas/verbs.json`.
 - **Every card** in the atlas: its name, rules line, numbers and prize.
-- **The reading of future medieval** in `atlas/art-direction.json`: a feudal world on the ruins of a lost high-tech age, inked with flat colour, heroes in daylight and the dungeon in the dark.
+- **How future medieval is worded in the prompts** in `atlas/art-direction.json`: manuscript figures in poster layouts, dungeon cards as the negative of hero cards, one accent per suit, no lettering in the pictures.
 - **Mixed rooms as a dial:** early rooms generous with allies, deep rooms mostly dungeon, and room types from the mix (a lair, a vault, a crypt).
 
 Back to [Home](Home.md).

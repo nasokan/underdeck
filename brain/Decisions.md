@@ -21,7 +21,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - A separate dungeon deck whose cards are inverses of the suits (monsters or beasts for spades, magic encounters, treasure, traps or chests), with rooms that mix ally cards from your deck and dungeon cards. Nish is "playing around with that idea".
 
 ## Art
-- Try a future medieval style.
+- Try a future medieval style: "a design and fashion aesthetic that remixes medieval motifs, like blackletter type, illuminated manuscript borders, marginalia creatures, chainmail, and gothic symbolism, through modern graphic layouts, gritty textures." It does not need sci-fi or tech concepts visualised.
 
 ## Working rules
 - Ask Nish before merging any pull request or marking one ready.

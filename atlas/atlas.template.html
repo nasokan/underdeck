@@ -169,7 +169,8 @@ function artView() {
   return `<p class="note">Every card prompt is these shared blocks plus one subject line from the card's own file. Open any card to copy its full prompt.</p>
   <div class="blocks">
     <div class="block"><h3>Style: ${esc(art.direction || '')}</h3><p>${esc(art.style)}</p></div>
-    ${art.world ? `<div class="block"><h3>The world</h3><p>${esc(art.world)}</p></div>` : ''}
+    ${art.motifs ? `<div class="block"><h3>Motifs</h3><p>${esc(art.motifs)}</p></div>` : ''}
+    ${art.type_note ? `<div class="block"><h3>Blackletter</h3><p>${esc(art.type_note)}</p></div>` : ''}
     <div class="block"><h3>Player deck and dungeon deck</h3><p><b>Player.</b> ${esc(art.decks.player)}</p><p><b>Dungeon.</b> ${esc(art.decks.dungeon)}</p></div>
     <div class="block"><h3>One accent colour per suit</h3>${SUITS.map((s) => `<p><span class="sw ${s}"></span><b>${GLYPH[s]} ${esc(art.accents[s].name)}.</b> ${esc(art.accents[s].player)} In the dungeon: ${esc(art.accents[s].dungeon.replace(/^Accent colour: /, ''))}</p>`).join('')}</div>
     <div class="block"><h3>Framing by rank, player deck</h3>${bandRows('player')}</div>

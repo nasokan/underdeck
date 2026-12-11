@@ -43,9 +43,9 @@ File names start with the value (02 to 10, 11 Jack, 12 Queen, 13 King, 14 Ace) s
 Suit and rank show faction and value only. A slot is not tied to one identity: add another file with the same suit and rank and `"stock": false` and it appears as an alternate face.
 
 ## Image prompts
-A card stores only its `art.subject`. The build composes the full prompt in the order given in `art-direction.json`: style, world, deck treatment, band framing, subject, suit accent, format, avoid. So one edit to the art direction restyles every card. The full prompt for each card is in `index.json` (`art.prompt`) and behind the Copy button in the page.
+A card stores only its `art.subject`. The build composes the full prompt in the order given in `art-direction.json`: style, motifs, deck treatment, band framing, subject, suit accent, format, avoid. So one edit to the art direction restyles every card. The full prompt for each card is in `index.json` (`art.prompt`) and behind the Copy button in the page.
 
-The look is future medieval: a feudal sword and sorcery world built on the remains of a lost age of high technology. Player cards are lit by daylight on a pale ground. Dungeon cards are seen in the dark, lit by their own accent glow, so the dungeon reads as the same world with the lights out. One accent colour per suit.
+The look is future medieval, in Nish's sense: a design and fashion aesthetic that remixes medieval motifs (illuminated borders, marginalia creatures, chainmail, gothic symbols) through modern graphic layouts and gritty print textures. No science fiction or technology is shown. Player cards are black on bone paper. Dungeon cards are the negative, bone on black. One accent colour per suit. Blackletter is for the card frame, set in real type by the game, not drawn into the pictures.
 
 ## For the art agent
 You need only this repository. Work on the branch `claude/project-thread-lbkusz` until it merges.

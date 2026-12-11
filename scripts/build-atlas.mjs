@@ -20,7 +20,7 @@ export function promptFor(card, art) {
   const acc = art.accents[card.suit];
   const part = {
     style: art.style,
-    world: art.world,
+    motifs: art.motifs,
     deck: art.decks[card.deck],
     band: art.bands[card.deck][card.band],
     subject: `Subject: ${card.art.subject}.`,

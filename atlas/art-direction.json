@@ -1,10 +1,10 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "provisional",
-  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Change a block here and every prompt changes with it. Version 2 swaps the two-ink woodcut for a future medieval direction; what future medieval means is still being settled with Nish.",
+  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Change a block here and every prompt changes with it. Version 3 follows Nish's definition of future medieval: a design and fashion aesthetic that remixes medieval motifs through modern graphic layouts and gritty textures. It is not a sci-fi world; no technology is shown.",
   "order": [
     "style",
-    "world",
+    "motifs",
     "deck",
     "band",
     "subject",
@@ -12,37 +12,37 @@
     "format",
     "avoid"
   ],
-  "style": "Future medieval card illustration for a sword and sorcery card game: a feudal world of knights, thieves, mages and priests living a thousand years after a lost age of high technology. Bold confident ink linework with flat, limited colour and hard-edged shadow shapes, like a printed heraldic poster. Muted palette of bone white, slate and oxidised metal, plus one saturated accent colour.",
-  "format": "Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Keep the top left corner and a thin strip along the top right quiet and uncluttered, because a rank and a badge are printed there. Simple ground: a floor line, a few hatched stones or an empty paper field.",
-  "avoid": "No text, letters, numbers, glyphs that read as writing, logos, signatures, watermarks, borders or card frames. No photorealism, 3D rendering, airbrushed gradients or anime styling. No guns, spaceships, vehicles, screens, holographic interfaces, neon cityscapes or clean modern plastic. No more than one accent colour. No gore.",
+  "style": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm black contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. Gritty print texture throughout: photocopy grain, rough halftone dots, worn ink, slight misregistration, scuffed paper. The setting is purely medieval sword and sorcery.",
+  "format": "Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Keep the top left corner and a thin strip along the top right quiet and uncluttered, because a rank and a badge are printed there.",
+  "avoid": "No legible text, letters, numbers, captions, logos, signatures or watermarks, and no full frame or border around the whole image. No science fiction, machinery, technology or modern objects. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No colour beyond black, bone and the one accent. No gore.",
   "decks": {
-    "player": "Lit by open daylight on a pale bone ground, the subject clear and upright.",
-    "dungeon": "Seen in the dark: a near-black ground, the subject picked out by rim light and by its own accent-coloured glow, as if lit only by failing ancient machinery. The same world as the heroes, with the lights gone out."
+    "player": "A pale bone paper ground with black ink, like a manuscript page restyled as a poster.",
+    "dungeon": "The inverse of the hero cards: a solid black ground with the subject in bone white, like a photocopied negative of a manuscript page. Heavier grain, harsher contrast, and the marginalia creature turned sinister."
   },
   "accents": {
     "S": {
-      "name": "ember red",
-      "hex": "#c23a2b",
-      "player": "Accent colour: ember red, flat and saturated, used only for heat: heraldic cloth, a hot edge or a furnace-lit seam.",
-      "dungeon": "Accent colour: ember red, used only for eyes, mouths and heat under the skin."
+      "name": "vermilion",
+      "hex": "#c8372b",
+      "player": "Accent colour: vermilion, flat and saturated, the only colour besides black and bone, used for a large flat field or shape behind the figure, and heraldic cloth.",
+      "dungeon": "Accent colour: vermilion, the only colour besides black and bone, used for a flat shape behind the creature, and its eyes and mouth."
     },
     "C": {
-      "name": "signal violet",
-      "hex": "#7b46a8",
-      "player": "Accent colour: signal violet, flat and saturated, used only for small signal lights, a sash or a lens.",
-      "dungeon": "Accent colour: signal violet, used only for the mechanism: a sensor eye, a live wire or a lock light."
+      "name": "murex violet",
+      "hex": "#7a3f9a",
+      "player": "Accent colour: murex violet, flat and saturated, the only colour besides black and bone, used for one flat geometric field, and a hood, sash or key.",
+      "dungeon": "Accent colour: murex violet, the only colour besides black and bone, used for one flat geometric field, and the lock, wire or trigger."
     },
     "D": {
-      "name": "arc blue",
-      "hex": "#2f7fc4",
-      "player": "Accent colour: arc blue, flat and saturated, used only for the magic itself: arcs, floating geometry and lit cores.",
-      "dungeon": "Accent colour: arc blue, used only for the enchantment: arcs, marks and cold light."
+      "name": "lapis blue",
+      "hex": "#2b63b0",
+      "player": "Accent colour: lapis blue, flat and saturated, the only colour besides black and bone, used for one flat field, and the magic drawn as stars, rays and flames.",
+      "dungeon": "Accent colour: lapis blue, the only colour besides black and bone, used for one flat field, and the enchantment drawn as stars, rays and flames."
     },
     "H": {
-      "name": "relic gold",
-      "hex": "#c9952a",
-      "player": "Accent colour: relic gold, flat and saturated, used only for holy light and gilded relic housings.",
-      "dungeon": "Accent colour: relic gold, used only for a sickly version of the same gold: rot, pallor and corroded gilt."
+      "name": "gilt gold",
+      "hex": "#c79a2e",
+      "player": "Accent colour: gilt gold, flat and saturated, the only colour besides black and bone, used for halos, rays and the illuminated border fragment.",
+      "dungeon": "Accent colour: gilt gold, the only colour besides black and bone, used for a tarnished version on halos turned to rot, pallor and grave goods."
     }
   },
   "bands": {
@@ -50,7 +50,7 @@
       "item": "A single object shown as a still life, centred, slightly from above, with no hands and no figure. Humble and well used.",
       "person": "One figure shown three-quarter length, mid-task, turned a little to one side. A working professional, not a celebrity.",
       "hero": "One full-length figure in a commanding pose that fills the frame, richer dress and gear than the ordinary ranks, a low viewpoint so they loom slightly.",
-      "relic": "A single legendary object of the lost age, centred and upright, with straight rays behind it like a sunburst. Ancient, simple and unmistakable."
+      "relic": "A single legendary object, centred and upright, with straight rays behind it like a sunburst. Ancient, simple and unmistakable."
     },
     "dungeon": {
       "hazard": "A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it.",
@@ -60,5 +60,6 @@
     }
   },
   "direction": "future medieval",
-  "world": "Read the subject through this world. Armour is forged plate fitted with salvaged ceramic and alloy panels, seams and cable. Blades and tools are hand-made around ancient machine parts. Magic is old technology nobody fully understands: light, heat and floating geometry from cores, lenses and antennae. Holy things are preserved relics of the lost age, kept in reliquaries. Cloth, leather, wood, wax and stone stay medieval. Everything is repaired, inherited and worn, never factory new. Heraldry, tabards, candles and hand tools sit beside the machine parts."
+  "motifs": "Work in medieval motifs as graphic elements: a fragment of illuminated manuscript border with vine scrolls and gilded bars along one edge, one small odd marginalia creature tucked in a lower corner, chainmail rendered as a dense repeating pattern, and gothic symbols such as suns, moons, stars, open hands, eyes, keys, swords, pointed arches and thorns used large and flat like logos.",
+  "type_note": "Blackletter type belongs to the card frame and the game's layout, which are set in real type by the game. The pictures themselves carry no lettering, because image models garble it."
 }

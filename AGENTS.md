@@ -16,7 +16,7 @@ Make one illustration per card from the prompts in the atlas. Do not write or ch
 1. Read `atlas/art-direction.json` once for the shared look (future medieval), then `atlas/index.json`.
 2. Each entry in `cards` is one picture. Use `art.prompt` unchanged. If your image model takes a separate negative prompt, move the `avoid` block from `art-direction.json` there.
 3. Save the picture to that entry's `art.image` path. It mirrors the card file: `atlas/cards/player/fighter/10-knight.json` becomes `atlas/art/player/fighter/10-knight.png`.
-4. Format: PNG, portrait 5:7, 1500 by 2100 pixels or larger. No text, numbers, frames or borders in the image.
+4. Format: PNG, portrait 5:7, 1500 by 2100 pixels or larger. No legible text or numbers and no full frame around the image. Fragments of illuminated border inside the picture are wanted.
 5. Extra takes sit beside the pick as `10-knight.v2.png`, `10-knight.v3.png`. The file with no suffix is the one the game will use.
 6. Order of work: stock cards first (`"stock": true`). Start with a test sheet of eight, one item or hazard and one person or threat from each of two player suits and two dungeon families, and stop for Nish to check the look before the full run of 112.
 7. Original work only. Do not imitate a specific existing game or a named living artist.
@@ -36,7 +36,7 @@ Make one illustration per card from the prompts in the atlas. Do not write or ch
 - The published artifacts linked in [brain/Links.md](brain/Links.md). Claude republishes those.
 
 ## Decided and provisional
-Only what is listed in [brain/Decisions.md](brain/Decisions.md) is settled. Every card name, rules line and number in the atlas is a first proposal (`"status": "provisional"`), and the art direction is a first reading of "future medieval". Expect them to change, and do not treat any card as final.
+Only what is listed in [brain/Decisions.md](brain/Decisions.md) is settled. Every card name, rules line and number in the atlas is a first proposal (`"status": "provisional"`), and the wording of the art direction is Claude's, built on Nish's definition of future medieval (a design aesthetic, not a sci-fi world). Expect them to change, and do not treat any card as final.
 
 ## Handing back
 End a session with a short note to Nish: which cards you made, which prompts fought you, and what you would change in the shared art direction.
