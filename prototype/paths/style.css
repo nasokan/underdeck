@@ -65,6 +65,7 @@ button.card:disabled { cursor: default; }
 
 /* ---- Labyrinth ---- */
 .lab { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.cell.far .card { opacity: .62; }
 .board { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(5, 1fr); gap: 3px; min-height: 0; padding: 4px; border: 3px solid var(--ink); background:
   linear-gradient(var(--ink-faint) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, var(--ink-faint) 1px, transparent 1px) 0 0 / 22px 22px, rgba(246, 239, 220, .45); }
 .board svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); pointer-events: none; }
@@ -151,7 +152,7 @@ button.card:disabled { cursor: default; }
   #view { grid-template-columns: 1fr; }
   .play { height: calc(100vh - 70px); min-height: 500px; }
   .side { overflow: visible; }
-  .tag { display: none; }
+  .chk { font-size: 14px; } header .btn { padding: 5px 9px; }
   .tabs a { font-size: 19px; padding: 5px 8px 4px; }
 }
 @media (max-width: 560px) {
@@ -161,3 +162,34 @@ button.card:disabled { cursor: default; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .yours .fan .gap { margin-left: 20px; }
+
+/* ---- the guide ---- */
+.chk { display: flex; align-items: center; gap: 5px; font-weight: 700; cursor: pointer; }
+.chk input { width: 17px; height: 17px; accent-color: var(--thread); }
+.top { display: grid; gap: 2px; }
+.goal { margin: 0; font-size: 17px; }
+.goal b, .coach p > b { font: 14px/1 var(--f-display); background: var(--ink); color: var(--card); padding: 3px 7px 2px; margin-right: 6px; white-space: nowrap; }
+.strip .stat b { font-size: 21px; }
+.coach { display: grid; gap: 4px; border-left: 4px solid var(--thread); background: rgba(246, 239, 220, .7); padding: 6px 10px; }
+.coach.bad { border-color: var(--rubric); }
+.coach p { margin: 0; display: flex; align-items: baseline; gap: 4px; line-height: 1.3; }
+.coach p span { flex: 1; }
+.coach .was { color: var(--ink-soft); font-size: 15px; }
+.coach .now { font-size: 16px; }
+.coach .now > b { background: var(--thread); }
+.btn.small { padding: 2px 8px; font-size: 14px; }
+.btn small { display: block; font-weight: 400; font-size: 13px; }
+.chip.start { background: var(--ink); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(49, 90, 120, .35); } 50% { box-shadow: 0 0 0 9px rgba(49, 90, 120, .55); } }
+.cell.rec .card, .hand .card.rec, .yours .fan .card.rec, .btn.rec { animation: pulse 1.1s ease-in-out infinite; }
+.yours.tagged { padding-top: 14px; }
+.yours .fan .card[data-out]::after { content: attr(data-out); position: absolute; left: -2px; right: 12px; bottom: 100%; margin-bottom: 2px; font: 900 11px/1.2 var(--f-body); text-align: center; color: var(--card); background: var(--thread); }
+.yours .fan .card[data-out="loses"]::after { background: var(--ink-soft); }
+.sheet.intro > div { max-width: 560px; text-align: left; padding: 14px 20px; }
+.sheet.intro h2 { text-align: center; }
+.sheet.intro ol { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 7px; font-size: 15.5px; line-height: 1.3; }
+.demo { display: flex; align-items: center; gap: 5px; margin: 5px 0; flex-wrap: wrap; font-size: 14px; }
+.demo .card { width: 30px; height: 42px; --rk: 17px; --su: 12px; }
+.demo em { font-style: normal; font-weight: 900; margin-right: 12px; }
+.demo .yes { color: #1f5b2c; } .demo .no { color: var(--rubric); }
+@media (prefers-reduced-motion: reduce) { .cell.rec .card, .hand .card.rec, .yours .fan .card.rec, .btn.rec { animation: none; outline: 4px solid rgba(49, 90, 120, .6); outline-offset: 2px; } }

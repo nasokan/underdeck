@@ -42,7 +42,7 @@
       seed, path, goal: n, pos: 0, foot: path[0], plank: false, owed: false,
       hand: d.slice(n, n + LAB.hand).sort(bySuit), stock: d.slice(n + LAB.hand),
       beast: o.beastStart, rest: o.rest, pace: o.pace, ticks: 0, stride: 0, best: 0, thread: 0, planks: 0, rests: 0, over: null,
-      msg: 'You stand on ' + name(path[0]) + ' at the gate. Step to a card one rank up or down.',
+      msg: 'You start on ' + name(path[0]) + ', top left. The beast is ' + -o.beastStart + ' steps behind you.',
     };
   }
   /** How far the beast moves the next time you give it time. */
@@ -58,7 +58,7 @@
   const labPlanks = L => (L.over || L.owed ? [] : L.hand.map((c, i) => (labSteps(L, c).length ? i : -1)).filter(i => i >= 0));
   function beastMoves(L) {
     const p = labPace(L); L.ticks++; L.beast += p;
-    if (L.beast >= L.pos) { L.beast = L.pos; L.over = 'caught'; L.msg = 'The beast covers ' + p + ' steps and catches you.'; }
+    if (L.beast >= L.pos) { L.beast = L.pos; L.over = 'caught'; L.msg = 'The beast moved ' + p + ' steps and caught you.'; }
     return p;
   }
   function labStep(L, i) {
@@ -68,12 +68,12 @@
     if (i === L.goal) {
       const lead = L.pos - Math.max(L.beast, 0);
       L.owed = false; L.bonus = lead * LAB.leadBonus; L.thread += L.bonus; L.over = 'won';
-      L.msg = 'You reach the heart of the labyrinth with a lead of ' + lead + '.';
+      L.msg = 'You reach the heart, ' + lead + ' steps ahead of the beast.';
       return true;
     }
     L.foot = L.path[i];
-    L.msg = name(from) + ' to ' + name(L.foot) + '. Stride of ' + L.stride + ', +' + L.stride + ' Thread.';
-    if (L.owed) { L.owed = false; const p = beastMoves(L); if (!L.over) L.msg += ' The plank took time: the beast covers ' + p + '.'; }
+    L.msg = 'You stepped from ' + name(from) + ' to ' + name(L.foot) + '. ' + (L.stride > 1 ? L.stride + ' steps in a row: +' + L.stride + ' points.' : '+1 point.');
+    if (L.owed) { L.owed = false; const p = beastMoves(L); if (!L.over) L.msg += ' Playing a card took time, so the beast moved ' + p + ' closer.'; }
     return true;
   }
   /** Lay a hand card over the card you stand on. It becomes your footing, a new stride begins, and the beast moves once you step off it. */
@@ -81,7 +81,7 @@
     if (!labPlanks(L).includes(hi)) return false;
     const c = L.hand.splice(hi, 1)[0];
     L.foot = c; L.plank = true; L.owed = true; L.stride = 0; L.planks++;
-    L.msg = 'You lay ' + name(c) + ' as a plank. Now step off it.';
+    L.msg = 'You played ' + name(c) + ' onto your spot. You now count as standing on it.';
     return true;
   }
   /** Rest: draw cards while the beast gains on you. */
@@ -93,7 +93,7 @@
     const drew = [];
     while (drew.length < L.rest && L.stock.length && L.hand.length < LAB.handMax) { const c = L.stock.pop(); drew.push(name(c)); L.hand.push(c); }
     L.hand.sort(bySuit);
-    L.msg = 'You rest. The beast covers ' + p + ' steps. ' + (drew.length ? 'You draw ' + drew.join(' and ') + '.' : L.stock.length ? 'Your hand is full.' : 'No cards are left to draw.');
+    L.msg = 'You rested. The beast moved ' + p + ' closer. ' + (drew.length ? 'You drew ' + drew.join(', ') + '.' : L.stock.length ? 'Your hand is full.' : 'No cards are left to draw.');
     return true;
   }
   /** Spiral order of cells, from the top left corner inward: [col, row] for each step of the path. */
@@ -151,8 +151,8 @@
     M.trick = { lead: null, you: null, keeper: null, winner: null };
     if (M.leader === 'keeper') {
       const c = keeperLead(M); M.keeper.splice(M.keeper.indexOf(c), 1); M.trick.keeper = c; M.seen[c.id] = 1;
-      M.msg = 'The Keeper leads ' + name(c) + '. Follow suit if you can.';
-    } else M.msg = 'You lead. Play any card.';
+      M.msg = 'The Keeper played ' + name(c) + ' first.';
+    } else M.msg = 'You play first.';
   }
   /** Cards you may play now. */
   function mazeLegal(M) {
@@ -177,10 +177,10 @@
       const before = M.life; M.life = Math.max(0, Math.min(M.max, M.life + e.life));
       return (e.life < 0 ? 'lose ' + (before - M.life) : 'heal ' + (M.life - before)) + ' life';
     };
-    if (win) { M.won++; M.msg = 'You win the trick and take the lit door. ' + L.kind + ': you ' + take(L) + '.'; }
+    if (win) { M.won++; M.msg = 'Your card won, so you went through the lit door. ' + L.kind + ': you ' + take(L) + '.'; }
     else {
       if (L.kind === 'Treasure') M.hoard += L.gold;
-      M.msg = 'The Keeper wins' + (L.kind === 'Treasure' ? ' and keeps ' + L.gold + ' gold' : '') + '. You take the dark door. ' + D.kind + ': you ' + take(D) + '.';
+      M.msg = 'The Keeper\'s card won' + (L.kind === 'Treasure' ? ' and it keeps the ' + L.gold + ' gold' : '') + ', so you went through the dark door. ' + D.kind + ': you ' + take(D) + '.';
     }
     M.phase = 'result';
     if (M.life <= 0) { M.over = 'dead'; M.msg += ' You fall in the maze.'; }
