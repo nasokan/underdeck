@@ -270,18 +270,20 @@ function playHTML() {
   const [canF, why] = fleeState(g);
   const cards = f.room.map((s, i) => (s.hidden ? backHTML(s.c, i) : cardHTML(s.c, { inRoom: true, button: `data-act="sel" data-arg="${s.c.id}"`, selected: sel === s.c.id, i }))).join('');
   const lairBoss = BOSSES[g.bosses[g.depth - 1]];
-  return `${hud()}${statusBar()}
+  // Wide screens lay the table and the margin side by side so a turn never needs scrolling (onescreen.css).
+  // The route and the hint are written in both places; CSS shows the one that fits the layout.
+  return `<div class="play-table">${hud()}<div class="sheet">${statusBar()}</div>
   ${hintHTML()}<section class="room${f.boss ? ' is-lair' : ''}">
     <div class="roomhead"><div><h2>Room <span class="n">${f.roomNo}</span></h2><span class="muted">${f.boss ? bossRule(f.boss) : `Lair ahead: ${lairBoss.name}`}</span></div>
       ${btn({ act: 'flee', cls: 'small', kind: 'door', glyph: 'door', title: 'Flee', sub: why, disabled: !canF })}</div>
     <div class="map"><div class="map-floor" data-room="R${f.roomNo}"><div class="cards" style="--n:${Math.max(4, roomSize(g))}">${cards}</div></div></div>
   </section>
-  <section class="detail ${sel ? 'has-sel' : ''}" aria-live="polite">${actionsHTML()}</section>
-  <section class="ledger">
+  <section class="detail ${sel ? 'has-sel' : ''}" aria-live="polite">${actionsHTML()}</section></div>
+  <div class="play-side">${routeHTML()}${hintHTML()}<section class="ledger">
     <div><h3>Relics <span class="muted">${g.relics.length} of ${MAX_RELICS}</span></h3>${relicList(false)}${rulesHTML()}</div>
     <div><h3>Ledger</h3><div class="log">${g.log.map(l => `<div>${esc(l)}</div>`).join('')}</div>
       ${seedBox()}</div>
-  </section>
+  </section></div>
   ${!g.bossSeen && f.boss ? bossIntro() : ''}`;
 }
 
