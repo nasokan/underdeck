@@ -1,0 +1,21 @@
+{
+  "id": "d-H10-grave-knight",
+  "name": "Grave Knight",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "7 harm. Returns once at half value.",
+  "prize": "His sword. An item worth 5.",
+  "flavour": "He kept his oath. That was the mistake.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a skeletal knight in corroded plate with a notched greatsword, a torn mantle, an empty visor"
+  }
+}

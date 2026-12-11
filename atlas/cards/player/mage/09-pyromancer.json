@@ -1,0 +1,22 @@
+{
+  "id": "p-D9-pyromancer",
+  "name": "Pyromancer",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "9",
+  "value": 9,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "burn"
+  ],
+  "rules": "Answers for 9. Burn. Deals 3 to a second card as well.",
+  "flavour": "Finds most problems are flammable.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a soot-streaked mage hurling a ribbon of flame from both hands, sleeves singed, hair blown back"
+  }
+}

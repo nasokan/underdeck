@@ -1,0 +1,21 @@
+{
+  "id": "d-D6-warding-circle",
+  "name": "Warding Circle",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "6",
+  "value": 6,
+  "band": "threat",
+  "type": "Hex",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Answers against the card beside it count half.",
+  "prize": "Chalk and salt worth 5 gold.",
+  "flavour": "Whoever drew it did not expect to come back.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a ring of marks and candles burning on a floor around an empty centre"
+  }
+}

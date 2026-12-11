@@ -1,0 +1,21 @@
+{
+  "id": "d-S2-rat-nest",
+  "name": "Rat Nest",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "2",
+  "value": 2,
+  "band": "hazard",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Left alone: 1 harm.",
+  "prize": "1 gold.",
+  "flavour": "You smell it before you see it.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a heap of rags and bones swarming with rats, eyes glinting"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "d-H2-fever",
+  "name": "Fever",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "2",
+  "value": 2,
+  "band": "hazard",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "Left alone: 1 harm at the start of each room until mended.",
+  "prize": "Herbs. Mend 1.",
+  "flavour": "It starts as a chill and a bad idea.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a damp abandoned bedroll and a guttering lamp, wavering lines of heat above it"
+  }
+}

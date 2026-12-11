@@ -1,0 +1,21 @@
+{
+  "id": "d-HA-long-sleep",
+  "name": "The Long Sleep",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "No harm. Each turn one ally falls asleep. When all sleep, the delve ends.",
+  "prize": "Choose a legendary relic.",
+  "flavour": "It is not cruel. It is only very, very patient.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a vast hall of sleepers under dust sheets with one empty bed in the foreground, straight rays behind it"
+  }
+}

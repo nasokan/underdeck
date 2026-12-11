@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck atlas</title>
+<meta name="claude:search" content="Deck atlas is a browsable index of every card in a sword and sorcery card game built on a standard 52-card deck: the player deck of Fighters, Rogues, Mages and Clerics, and a mirrored dungeon deck of Beasts, Traps and Locks, Hexes and Afflictions. Open a card to read its rules, flavour and a ready-to-copy image generation prompt. It looks like an inked parchment ledger. Also a card gallery, card database or art prompt sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Germania+One&family=New+Rocker&family=Overlock:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<style>
+:root {
+  /* Layout: a ledger page. Four suit columns, cards as stock laid on parchment; dungeon cards print in reverse. */
+  --page: #e9dec4; --card: #f6efdc; --ink: #24211c; --ink-soft: #5d5547; --rule: #b9ab88;
+  --rubric: #a3281e; --grid: #3e6a8a;
+  --S: #a8322a; --C: #6d3f86; --D: #2a5f92; --H: #a87a14;
+  --display: 'New Rocker', Georgia, serif;
+  --body: 'Overlock', 'Trebuchet MS', Verdana, sans-serif;
+  --num: 'Germania One', Impact, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 15px/1.4 var(--body); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 18px 16px 60px; }
+header { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; border-bottom: 3px double var(--ink); padding-bottom: 10px; }
+h1 { font: 34px/1 var(--display); margin: 0; }
+h1::first-letter { color: var(--rubric); }
+.sub { color: var(--ink-soft); flex: 1 1 260px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; align-items: center; }
+nav a { font: 900 14px var(--body); color: var(--ink); text-decoration: none; padding: 6px 12px; border: 2px solid var(--ink); background: var(--card); box-shadow: 2px 2px 0 var(--ink); }
+nav a[aria-current="page"] { background: var(--ink); color: var(--card); box-shadow: none; transform: translate(2px, 2px); }
+nav input { margin-left: auto; font: 15px var(--body); padding: 6px 10px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); min-width: 0; width: 190px; }
+a:focus-visible, button:focus-visible, input:focus-visible, .tile:focus-visible { outline: 3px solid var(--grid); outline-offset: 2px; }
+.note { color: var(--ink-soft); margin: 0 0 12px; max-width: 70ch; }
+.pill { display: inline-block; font: 700 11px var(--body); padding: 1px 6px; border: 1.5px dashed currentColor; border-radius: 9px; vertical-align: middle; }
+.pill.decided { border-style: solid; color: var(--grid); }
+
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 430px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.col h2 { font: 21px/1.1 var(--display); margin: 0 0 2px; color: var(--suit); }
+.col .who { color: var(--ink-soft); font-size: 13px; margin: 0 0 8px; min-height: 2.6em; }
+.band { font: 700 12px var(--body); color: var(--ink-soft); border-bottom: 1px solid var(--rule); margin: 10px 0 6px; }
+.col { --suit: var(--ink); }
+.col.S, .tile.S, .sw.S { --suit: var(--S); } .col.C, .tile.C, .sw.C { --suit: var(--C); }
+.col.D, .tile.D, .sw.D { --suit: var(--D); } .col.H, .tile.H, .sw.H { --suit: var(--H); }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.tile { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 8px; text-align: left; width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-left: 5px solid var(--suit); padding: 6px 8px; cursor: pointer; box-shadow: 2px 2px 0 rgba(36, 33, 28, .35); }
+.tile:hover { box-shadow: 3px 3px 0 var(--ink); }
+.tile .rk { font: 24px/1 var(--num); color: var(--suit); text-align: center; grid-row: span 2; }
+.tile .rk small { display: block; font-size: 15px; }
+.tile .nm { font: 16px/1.15 var(--display); overflow-wrap: anywhere; }
+.tile .tx { font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); }
+.tile.alt { border-style: dashed; border-left-style: solid; margin-left: 12px; width: calc(100% - 12px); }
+.tile .tag { font: 700 11px var(--body); color: var(--suit); }
+.dungeon .tile { background: var(--ink); color: var(--card); border-color: var(--ink); border-left-color: var(--suit); }
+.dungeon .tile .tx { color: #cfc4a6; }
+.dungeon .tile .rk, .dungeon .tile .tag { color: var(--card); }
+.empty { color: var(--ink-soft); font-style: italic; }
+
+table { border-collapse: collapse; width: 100%; }
+.scroll { overflow-x: auto; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 700 13px var(--body); color: var(--ink-soft); }
+td.r { font: 20px/1 var(--num); width: 36px; }
+td button { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; text-align: left; display: block; }
+td button:hover { text-decoration: underline; }
+td .p { font: 15px var(--display); }
+td .d { font-size: 13px; color: var(--ink-soft); }
+td .d::before { content: 'faces '; font-style: italic; }
+
+.blocks { display: grid; gap: 12px; max-width: 78ch; }
+.block { background: var(--card); border: 1.5px solid var(--ink); padding: 10px 12px; }
+.block h3 { font: 18px var(--display); margin: 0 0 4px; }
+.block p { margin: 4px 0; }
+.block b { font-weight: 900; }
+.sw { display: inline-block; width: 12px; height: 12px; background: var(--suit); border: 1px solid var(--ink); vertical-align: -1px; margin-right: 4px; }
+
+dialog { border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 0; width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 32px); box-shadow: 6px 6px 0 var(--ink); }
+dialog::backdrop { background: rgba(36, 33, 28, .55); }
+.sheet { padding: 16px 18px 18px; border-top: 8px solid var(--suit); }
+.sheet .top { display: flex; gap: 12px; align-items: flex-start; }
+.sheet .big { font: 44px/0.9 var(--num); color: var(--suit); text-align: center; }
+.sheet .big small { display: block; font-size: 24px; }
+.sheet h2 { font: 28px/1.05 var(--display); margin: 0; }
+.sheet .meta { color: var(--ink-soft); font-size: 14px; }
+.sheet .x { margin-left: auto; font: 900 14px var(--body); background: none; border: 2px solid var(--ink); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; color: var(--ink); flex: none; }
+.sheet dl { margin: 12px 0 0; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px 10px; }
+.sheet dt { font-weight: 900; font-size: 13px; color: var(--ink-soft); }
+.sheet dd { margin: 0; overflow-wrap: anywhere; }
+.sheet dd.fl { font-style: italic; }
+.sheet code { font: 12.5px ui-monospace, Menlo, Consolas, monospace; }
+.prompt { margin-top: 12px; border-top: 3px double var(--ink); padding-top: 10px; }
+.prompt .hd { display: flex; align-items: center; gap: 10px; }
+.prompt h3 { font: 900 14px var(--body); margin: 0; flex: 1; }
+.prompt pre { white-space: pre-wrap; font: 13px/1.45 var(--body); background: var(--page); border: 1px solid var(--rule); padding: 8px 10px; margin: 8px 0 0; max-height: 210px; overflow: auto; }
+.copy { font: 900 13px var(--body); background: var(--ink); color: var(--card); border: 0; padding: 6px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Deck atlas</h1>
+    <div class="sub" id="sub"></div>
+  </header>
+  <nav id="nav">
+    <a href="#player">Player deck</a>
+    <a href="#dungeon">Dungeon deck</a>
+    <a href="#mirror">Mirror</a>
+    <a href="#art">Art direction</a>
+    <a href="#verbs">Verbs</a>
+    <input id="q" type="search" placeholder="Search cards" aria-label="Search cards">
+  </nav>
+  <main id="main"></main>
+</div>
+<dialog id="dlg" aria-label="Card"></dialog>
+<script>
+const DATA = /*__ATLAS_DATA__*/null;
+const { cards, art, verbs } = DATA;
+const SUITS = ['S', 'C', 'D', 'H'], GLYPH = { S: '♠', C: '♣', D: '♦', H: '♥' };
+const RANKS = ['A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'];
+const BANDS = {
+  player: [['relic', 'Ace: legendary relic'], ['hero', 'Court: heroes'], ['person', '6 to 10: people'], ['item', '2 to 5: items']],
+  dungeon: [['legend', 'Ace: legend'], ['lord', 'Court: floor lords'], ['threat', '6 to 10: threats'], ['hazard', '2 to 5: finds and small hazards']],
+};
+const WHO = {
+  player: { S: 'Force and holding the line. Guard.', C: 'Seeing ahead and taking prizes. Scout.', D: 'Spending power for a big effect. Burn.', H: 'Keeping the party standing. Mend.' },
+  dungeon: { S: 'Monsters beaten by force. Fighters answer in full.', C: 'Snares to disarm and chests to open. Rogues answer in full.', D: 'Curses and enchanted things. Mages answer in full.', H: 'Sickness and the restless dead. Clerics answer in full.' },
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const byId = Object.fromEntries(cards.map((c) => [c.id, c]));
+const main = document.getElementById('main'), q = document.getElementById('q'), dlg = document.getElementById('dlg');
+const VIEWS = ['player', 'dungeon', 'mirror', 'art', 'verbs'];
+const view = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'player'; };
+const match = (c) => { const t = q.value.trim().toLowerCase(); return !t || [c.name, c.type, c.faction, c.rules, c.prize || '', c.flavour, (c.verbs || []).join(' ')].join(' ').toLowerCase().includes(t); };
+const factionOf = (deck, s) => cards.find((c) => c.deck === deck && c.suit === s).faction;
+
+function tile(c) {
+  return `<button class="tile ${c.suit}${c.stock ? '' : ' alt'}" data-id="${c.id}">
+    <span class="rk">${c.rank}<small>${GLYPH[c.suit]}</small></span>
+    <span class="nm">${esc(c.name)}</span>
+    <span class="tx">${c.stock ? '' : '<span class="tag">Alternate face.</span> '}${esc(c.rules)}${c.prize ? ` <b>Prize:</b> ${esc(c.prize)}` : ''}</span>
+  </button>`;
+}
+function deckView(deck) {
+  const note = deck === 'player'
+    ? 'The stock 52. Suit is the class and rank is the value. A slot can hold other faces, shown indented with a dashed edge.'
+    : 'The dungeon deck mirrors yours: each family is the thing one class exists to deal with. Printed in reverse, like the art.';
+  const cols = SUITS.map((s) => {
+    const mine = cards.filter((c) => c.deck === deck && c.suit === s && match(c));
+    const bands = BANDS[deck].map(([b, label]) => {
+      const list = mine.filter((c) => c.band === b).sort((a, z) => z.value - a.value || z.stock - a.stock);
+      return list.length ? `<div class="band">${label}</div><div class="list">${list.map(tile).join('')}</div>` : '';
+    }).join('');
+    return `<section class="col ${s}"><h2>${GLYPH[s]} ${esc(factionOf(deck, s))}</h2><p class="who">${WHO[deck][s]}</p>${bands || '<p class="empty">No cards match.</p>'}</section>`;
+  }).join('');
+  return `<p class="note">${note} <span class="pill">provisional</span> Everything here is a first pass until it is confirmed.</p><div class="cols ${deck}">${cols}</div>`;
+}
+function mirrorView() {
+  const stock = (deck, s, r) => cards.find((c) => c.deck === deck && c.suit === s && c.rank === r && c.stock);
+  const rows = RANKS.map((r) => `<tr><td class="r">${r}</td>${SUITS.map((s) => {
+    const p = stock('player', s, r), d = stock('dungeon', s, r);
+    return `<td><button class="p" data-id="${p.id}">${esc(p.name)}</button><button class="d" data-id="${d.id}">${esc(d.name)}</button></td>`;
+  }).join('')}</tr>`).join('');
+  return `<p class="note">Each slot in your deck beside the dungeon card that mirrors it. Your card is on top.</p>
+  <div class="scroll"><table><thead><tr><th></th>${SUITS.map((s) => `<th style="color:var(--${s})">${GLYPH[s]} ${esc(factionOf('player', s))} and ${esc(factionOf('dungeon', s))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function artView() {
+  const bandRows = (deck) => Object.entries(art.bands[deck]).map(([k, v]) => `<p><b>${k}.</b> ${esc(v)}</p>`).join('');
+  return `<p class="note">Every card prompt is these shared blocks plus one subject line from the card's own file. Open any card to copy its full prompt.</p>
+  <div class="blocks">
+    <div class="block"><h3>Style</h3><p>${esc(art.style)}</p></div>
+    <div class="block"><h3>Player deck and dungeon deck</h3><p><b>Player.</b> ${esc(art.decks.player)}</p><p><b>Dungeon.</b> ${esc(art.decks.dungeon)}</p></div>
+    <div class="block"><h3>One accent colour per suit</h3>${SUITS.map((s) => `<p><span class="sw ${s}"></span><b>${GLYPH[s]} ${esc(art.accents[s].name)}.</b> ${esc(art.accents[s].player)} In the dungeon: ${esc(art.accents[s].dungeon.replace(/^Accent colour: /, ''))}</p>`).join('')}</div>
+    <div class="block"><h3>Framing by rank, player deck</h3>${bandRows('player')}</div>
+    <div class="block"><h3>Framing by rank, dungeon deck</h3>${bandRows('dungeon')}</div>
+    <div class="block"><h3>Format</h3><p>${esc(art.format)}</p></div>
+    <div class="block"><h3>What to avoid</h3><p>${esc(art.avoid)}</p></div>
+  </div>`;
+}
+function verbsView() {
+  return `<p class="note">Candidate shared verbs with the dungeon's working definitions. None is confirmed.</p>
+  <div class="blocks">${Object.entries(verbs).map(([k, v]) => `<div class="block"><h3>${k[0].toUpperCase() + k.slice(1)}</h3><p>${esc(v.text)}</p><p class="meta" style="color:var(--ink-soft)">Home: ${esc(v.class)}. On ${cards.filter((c) => (c.verbs || []).includes(k)).length} cards.</p></div>`).join('')}</div>`;
+}
+function render() {
+  const v = view();
+  document.querySelectorAll('#nav a').forEach((a) => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  q.hidden = v !== 'player' && v !== 'dungeon';
+  main.innerHTML = v === 'mirror' ? mirrorView() : v === 'art' ? artView() : v === 'verbs' ? verbsView() : deckView(v);
+}
+function open(id) {
+  const c = byId[id]; if (!c) return;
+  const row = (k, v, cls) => v ? `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd>` : '';
+  dlg.innerHTML = `<div class="sheet tile-none" style="--suit:var(--${c.suit})">
+    <div class="top"><div class="big">${c.rank}<small>${GLYPH[c.suit]}</small></div>
+      <div><h2>${esc(c.name)}</h2><div class="meta">${esc(c.type)} · ${esc(c.faction)} · ${c.deck} deck${c.stock ? '' : ' · alternate face'} <span class="pill ${c.status}">${c.status}</span></div></div>
+      <button class="x" data-close aria-label="Close">✕</button></div>
+    <dl>
+      ${row('Rules', esc(c.rules))}
+      ${row('Prize', c.prize && esc(c.prize))}
+      ${row('Answered by', c.answeredBy && esc(c.answeredBy) + 's in full, others at half')}
+      ${row('Verbs', c.verbs && c.verbs.map(esc).join(', '))}
+      ${row('Flavour', esc(c.flavour), 'fl')}
+      ${row('Rests on', esc(c.basis || ''))}
+      ${row('File', `<code>${esc(c.file)}</code>`)}
+    </dl>
+    <div class="prompt"><div class="hd"><h3>Image prompt</h3><button class="copy" data-copy>Copy prompt</button></div><pre id="pr">${esc(c.art.prompt)}</pre></div>
+  </div>`;
+  dlg.showModal();
+}
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-id]'); if (t) return open(t.dataset.id);
+  if (e.target.closest('[data-close]') || e.target === dlg) return dlg.close();
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const text = document.getElementById('pr').textContent;
+    try { await navigator.clipboard.writeText(text); cp.textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('pr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = 'Selected. Press copy.'; }
+  }
+});
+q.addEventListener('input', render);
+addEventListener('hashchange', render);
+const n = (deck, stock) => cards.filter((c) => c.deck === deck && c.stock === stock).length;
+document.getElementById('sub').textContent = `${n('player', true)} player cards and ${n('player', false)} alternate faces, ${n('dungeon', true)} dungeon cards. One file each. Select a card for its image prompt.`;
+render();
+</script>
+</body>
+</html>

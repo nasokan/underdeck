@@ -1,0 +1,22 @@
+{
+  "id": "p-H4-censer",
+  "name": "Censer",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. Afflictions do 2 less harm while the bearer is in the party.",
+  "flavour": "Smoke the sickness cannot follow.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a pierced brass censer on three chains, a thread of incense smoke rising in a slow curl"
+  }
+}

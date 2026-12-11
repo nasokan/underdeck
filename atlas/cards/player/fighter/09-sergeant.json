@@ -1,0 +1,22 @@
+{
+  "id": "p-S9-sergeant",
+  "name": "Sergeant",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "9",
+  "value": 9,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 9. Other Fighters in the room count 1 more.",
+  "flavour": "Has a voice that carries over a rout.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a scarred veteran sergeant in half plate pointing forward with a mace, mouth open mid-order, a short cloak"
+  }
+}

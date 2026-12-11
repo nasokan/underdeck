@@ -1,0 +1,23 @@
+{
+  "id": "p-S10-knight",
+  "name": "Knight",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer",
+    "guard"
+  ],
+  "rules": "Answers for 10. Guard. While carrying an item, counts in full against every family.",
+  "flavour": "Sworn, armoured and very hard to stop.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a knight in full plate with a closed visor, longsword held point-down in both hands, surcoat and heater shield"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "d-DJ-hag",
+  "name": "The Hag",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Hexes",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Swaps the values of your strongest and weakest allies.",
+  "prize": "A charm. One card counts 1 more for the delve.",
+  "flavour": "She will bargain. That is the trap.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a stooped ancient woman over a cauldron with long nails, a ladle and a sly sidelong smile"
+  }
+}

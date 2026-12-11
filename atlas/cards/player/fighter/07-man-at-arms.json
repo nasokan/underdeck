@@ -1,0 +1,23 @@
+{
+  "id": "p-S7-man-at-arms",
+  "name": "Man-at-Arms",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "7",
+  "value": 7,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer",
+    "guard"
+  ],
+  "rules": "Answers for 7. Guard.",
+  "flavour": "Paid by the day, loyal by the hour, steady all the same.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a weathered foot soldier in a kettle helm and mail shirt holding a spear upright, shield at rest"
+  }
+}

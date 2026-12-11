@@ -1,0 +1,22 @@
+{
+  "id": "p-S10-berserker",
+  "name": "Berserker",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": false,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 10. Counts 3 more while carrying no item.",
+  "flavour": "Left the armour at home on purpose.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a bare-armed wild-haired warrior mid-charge with a great two-handed axe, wolf pelt over one shoulder"
+  }
+}

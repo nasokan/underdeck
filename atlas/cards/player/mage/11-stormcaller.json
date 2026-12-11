@@ -1,0 +1,22 @@
+{
+  "id": "p-DJ-stormcaller",
+  "name": "The Stormcaller",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "J",
+  "value": 11,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "burn"
+  ],
+  "rules": "Answers for 11. Burn. Deals 4 to every dungeon card in the room.",
+  "flavour": "Weather is only an argument she is winning.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a mage on a high rock with staff raised into forked lightning, robes and hair whipped by wind"
+  }
+}

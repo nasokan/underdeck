@@ -1,0 +1,22 @@
+{
+  "id": "p-CK-guildmaster",
+  "name": "The Guildmaster",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "K",
+  "value": 13,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "scout"
+  ],
+  "rules": "Answers for 13. At the start of each room, every Rogue in the party scouts 1.",
+  "flavour": "Nothing is stolen in this city without his blessing.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a heavyset shrewd man in rich dark robes seated on a plain chair, ringed fingers steepled, shadowed attendants behind"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "p-DA-unburnt-book",
+  "name": "The Unburnt Book",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "A",
+  "value": 14,
+  "band": "relic",
+  "type": "Legendary relic",
+  "stock": true,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. The bearer is never spent by burning.",
+  "flavour": "Every library that held it is ash. It is not.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a thick clasped grimoire lying untouched in a bed of embers and ash, straight rays behind it"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "p-D8-illusionist",
+  "name": "Illusionist",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "8",
+  "value": 8,
+  "band": "person",
+  "type": "Person",
+  "stock": false,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 8. One dungeon card strikes a decoy this room and does no harm.",
+  "flavour": "The one you hit was never the one talking.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a slender mage in a patterned cloak surrounded by three fading copies of themself, one hand making a gesture"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "p-CJ-highwayman",
+  "name": "The Highwayman",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "J",
+  "value": 11,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "scout"
+  ],
+  "rules": "Answers for 11. Scout 1. Takes one prize in each room before any answers.",
+  "flavour": "Polite, punctual and entirely without mercy.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a dashing masked rider on foot in a wide-brimmed hat and long coat, a crossbow levelled, a strongbox at their feet"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "d-CQ-wire-mother",
+  "name": "The Wire Mother",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "Q",
+  "value": 12,
+  "band": "lord",
+  "type": "Lord of Locks",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Touch one Trap in her room and every Trap springs.",
+  "prize": "Choose a rare relic.",
+  "flavour": "She can feel you breathing from here.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a thin many-fingered crone seated among hundreds of taut wires that run off into the dark"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "p-S5-tower-shield",
+  "name": "Tower Shield",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "5",
+  "value": 5,
+  "band": "item",
+  "type": "Item",
+  "stock": false,
+  "verbs": [
+    "equip",
+    "guard"
+  ],
+  "rules": "Equip. The bearer guards for 5 more but cannot burn.",
+  "flavour": "A wall you carry in with you.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a tall rectangular tower shield with iron banding and rivets, planted upright in the ground"
+  }
+}

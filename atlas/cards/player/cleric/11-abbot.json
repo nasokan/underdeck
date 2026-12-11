@@ -1,0 +1,22 @@
+{
+  "id": "p-HJ-abbot",
+  "name": "The Abbot",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "J",
+  "value": 11,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "mend"
+  ],
+  "rules": "Answers for 11. Mend 4 at the start of each room.",
+  "flavour": "Keeps a quiet house and a long memory.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a calm elderly abbot in full habit with a tall crook staff, a ring of keys and a small bell at the belt"
+  }
+}

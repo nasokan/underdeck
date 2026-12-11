@@ -1,0 +1,22 @@
+{
+  "id": "p-D5-wand",
+  "name": "Wand",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "5",
+  "value": 5,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. The bearer's burn counts 3 more.",
+  "flavour": "A pointing finger that means it.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a slim carved wooden wand with a metal ferrule, sparks at the tip, resting on a velvet cloth"
+  }
+}

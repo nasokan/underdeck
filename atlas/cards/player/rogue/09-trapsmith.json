@@ -1,0 +1,22 @@
+{
+  "id": "p-C9-trapsmith",
+  "name": "Trapsmith",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "9",
+  "value": 9,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 9. A Trap the Trapsmith disarms becomes an item for the rest of the delve.",
+  "flavour": "Takes them apart to see why they wanted to kill her.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a keen-eyed artisan kneeling over a dismantled spring trap with fine tools, loupe pushed up on the forehead"
+  }
+}

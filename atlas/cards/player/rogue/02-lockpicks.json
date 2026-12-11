@@ -1,0 +1,22 @@
+{
+  "id": "p-C2-lockpicks",
+  "name": "Lockpicks",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "2",
+  "value": 2,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. The bearer counts 2 more against Locks.",
+  "flavour": "Six bent wires and a great deal of patience.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a leather roll of slender lockpicks and a tension bar, unrolled on a tabletop"
+  }
+}

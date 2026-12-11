@@ -1,0 +1,21 @@
+{
+  "id": "d-DK-chained-sorcerer",
+  "name": "The Chained Sorcerer",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Hexes",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Each turn, casts the bite of the top card of the dungeon deck.",
+  "prize": "Choose a rare relic.",
+  "flavour": "Somebody locked him in. They had their reasons.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a gaunt robed sorcerer bound to a throne by heavy chains, hands free and lit with power"
+  }
+}

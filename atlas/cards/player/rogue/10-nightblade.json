@@ -1,0 +1,22 @@
+{
+  "id": "p-C10-nightblade",
+  "name": "Nightblade",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 10. Counts in full against any card you have scouted.",
+  "flavour": "You will not hear the second step either.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a masked figure in dark fitted leathers poised on a rooftop beam with two curved knives, cloak trailing"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "d-HJ-pale-physician",
+  "name": "The Pale Physician",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Afflictions",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "Once a room, turns your mending into harm.",
+  "prize": "His satchel. Mend to full.",
+  "flavour": "He is very sorry and he is not going to stop.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a tall thin figure in a long waxed coat and a blank mask holding a tray of instruments"
+  }
+}

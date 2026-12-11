@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "status": "provisional",
+  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Change a block here and every prompt changes with it.",
+  "order": ["style", "deck", "band", "subject", "accent", "format", "avoid"],
+  "style": "Hand-carved woodcut print illustration for a sword and sorcery card game. Bold flat masses of ink, highlights cut away as bare paper, parallel hatching for shadow and form, slightly uneven hand-printed edges. Grounded medieval fantasy with worn, practical gear and a dry storybook mood. Two inks only: one near-black ink and one flat accent colour.",
+  "format": "Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Keep the top left corner and a thin strip along the top right quiet and uncluttered, because a rank and a badge are printed there. Simple ground: a floor line, a few hatched stones or an empty paper field.",
+  "avoid": "No text, letters, numbers, runes that read as writing, logos, signatures, watermarks, borders or card frames. No gradients, glows, soft shading, airbrushing, photorealism, 3D rendering or anime styling. No more than two inks. No modern objects. No gore.",
+  "decks": {
+    "player": "Printed positive: near-black ink on warm bone paper, the subject standing in open light.",
+    "dungeon": "Printed in reverse, as a white-line woodcut: the whole block is inked near-black and the subject is cut out of the dark in bone-coloured lines, as if seen by torchlight. The same picture language as the heroes, turned inside out."
+  },
+  "accents": {
+    "S": { "name": "iron red", "hex": "#a8322a", "player": "Accent colour: flat iron red, used only on cloth, plumes and one piece of trim.", "dungeon": "Accent colour: flat iron red, used only for eyes, mouths and blood-warm details." },
+    "C": { "name": "dusk violet", "hex": "#6d3f86", "player": "Accent colour: flat dusk violet, used only on hoods, sashes and one small detail.", "dungeon": "Accent colour: flat dusk violet, used only on the mechanism: the lock, the wire or the trigger." },
+    "D": { "name": "deep azure", "hex": "#2a5f92", "player": "Accent colour: flat deep azure, used only on robes' linings and on the magic itself.", "dungeon": "Accent colour: flat deep azure, used only on the enchantment: the flame, the marks or the glint." },
+    "H": { "name": "old gold", "hex": "#a87a14", "player": "Accent colour: flat old gold, used only on the holy light and one vestment detail.", "dungeon": "Accent colour: a sickly flat old gold, used only on the rot, the pallor or the grave goods." }
+  },
+  "bands": {
+    "player": {
+      "item": "A single object shown as a still life, centred, slightly from above, with no hands and no figure. Humble and well used.",
+      "person": "One figure shown three-quarter length, mid-task, turned a little to one side. A working professional, not a celebrity.",
+      "hero": "One full-length figure in a commanding pose that fills the frame, richer dress and gear than the ordinary ranks, a low viewpoint so they loom slightly.",
+      "relic": "A single legendary object, centred and upright, with straight carved rays behind it like a sunburst. Ancient, simple and unmistakable."
+    },
+    "dungeon": {
+      "hazard": "A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it.",
+      "threat": "One creature or mechanism filling most of the frame, caught in the moment before it acts.",
+      "lord": "A full-length ruler of its kind, looming over the viewer, with lesser versions of its kind small in the shadows.",
+      "legend": "One vast ancient thing dwarfing its surroundings, centred, with straight carved rays behind it like a dark sunburst."
+    }
+  }
+}

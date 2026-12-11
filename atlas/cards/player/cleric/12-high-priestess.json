@@ -1,0 +1,22 @@
+{
+  "id": "p-HQ-high-priestess",
+  "name": "The High Priestess",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "Q",
+  "value": 12,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 12. Once a room, bless an ally to count 4 more.",
+  "flavour": "When she speaks the candles lean in.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a serene priestess in layered ceremonial vestments and a tall headdress, both hands raised in blessing"
+  }
+}

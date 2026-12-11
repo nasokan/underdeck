@@ -1,0 +1,22 @@
+{
+  "id": "p-CQ-mistress-of-keys",
+  "name": "The Mistress of Keys",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "Q",
+  "value": 12,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 12. Locks of 10 or less open when she joins a room.",
+  "flavour": "Every door in the city owes her a favour.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "an elegant woman in a high-collared dark gown wearing a great ring of mismatched keys like a chatelaine, one key raised"
+  }
+}

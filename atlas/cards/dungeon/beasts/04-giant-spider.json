@@ -1,0 +1,21 @@
+{
+  "id": "d-S4-giant-spider",
+  "name": "Giant Spider",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Left alone: 2 harm, and one ally is webbed and misses the next room.",
+  "prize": "Silk. One item guards for 1 more.",
+  "flavour": "Patient in a way warm things are not.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a hound-sized spider descending on a thread above a web strung with husks"
+  }
+}

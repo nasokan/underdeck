@@ -1,0 +1,23 @@
+{
+  "id": "p-D6-apprentice",
+  "name": "Apprentice",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "6",
+  "value": 6,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer",
+    "burn"
+  ],
+  "rules": "Answers for 6. Can burn an item instead of burning out herself.",
+  "flavour": "Knows three spells and regrets two.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a young apprentice in ink-stained robes clutching an oversized book, a small flame held nervously over an open palm"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "p-DK-archmage",
+  "name": "The Archmage",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "K",
+  "value": 13,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "burn"
+  ],
+  "rules": "Answers for 13. Once a room, burns without being spent.",
+  "flavour": "Old enough to have made most of the mistakes personally.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "an aged archmage with a long beard and a heavy mantle, seated among orbiting motes, a gnarled staff across the knees"
+  }
+}

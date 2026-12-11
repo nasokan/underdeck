@@ -1,0 +1,22 @@
+{
+  "id": "p-S4-hand-axe",
+  "name": "Hand Axe",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. Add 4 to the bearer's next answer, then the axe is spent for the room.",
+  "flavour": "It leaves the hand easier than it comes back.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a short-hafted hand axe sunk into a chopping block, wedge-shaped head, leather-wrapped grip"
+  }
+}

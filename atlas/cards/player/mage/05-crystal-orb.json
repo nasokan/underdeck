@@ -1,0 +1,23 @@
+{
+  "id": "p-D5-crystal-orb",
+  "name": "Crystal Orb",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "5",
+  "value": 5,
+  "band": "item",
+  "type": "Item",
+  "stock": false,
+  "verbs": [
+    "equip",
+    "scout"
+  ],
+  "rules": "Equip. Once a room, the bearer scouts 2.",
+  "flavour": "It shows what is coming and never why.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a clear crystal sphere on a clawed bronze stand, a small distorted room visible inside it"
+  }
+}

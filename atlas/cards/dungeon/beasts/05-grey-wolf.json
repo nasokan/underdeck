@@ -1,0 +1,21 @@
+{
+  "id": "d-S5-grey-wolf",
+  "name": "Grey Wolf",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "5",
+  "value": 5,
+  "band": "hazard",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Left alone: 3 harm, and it follows you into the next room.",
+  "prize": "A pelt worth 4 gold.",
+  "flavour": "Hunger with a good memory.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a lean wolf with lowered head and bared teeth stepping out of a tunnel mouth"
+  }
+}

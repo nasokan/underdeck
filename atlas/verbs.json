@@ -1,0 +1,13 @@
+{
+  "status": "provisional",
+  "note": "Candidate shared verbs. Each mode defines a verb once. These are the dungeon's working definitions and none is confirmed.",
+  "verbs": {
+    "answer": { "class": "all", "text": "Send a card against a dungeon card. The matching class counts in full. Any other class counts half." },
+    "guard": { "class": "Fighter", "text": "Stand between a threat and the party, and soak harm up to the card's value." },
+    "scout": { "class": "Rogue", "text": "Look at that many face-down dungeon cards before you commit." },
+    "burn": { "class": "Mage", "text": "Deal the card's value to a dungeon card of any family at full strength. The card is then spent for the room." },
+    "mend": { "class": "Cleric", "text": "Restore that much health, or bring back a spent card where the text says so." },
+    "equip": { "class": "items", "text": "Attach an item to a person or hero. Its text applies to that bearer." },
+    "play": { "class": "items", "text": "Use the item once from your hand for its effect. It is spent for the room." }
+  }
+}

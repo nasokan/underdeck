@@ -1,0 +1,22 @@
+{
+  "id": "p-D4-spell-scroll",
+  "name": "Spell Scroll",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "burn"
+  ],
+  "rules": "Burn for 4. The scroll leaves the delve.",
+  "flavour": "Read it once, clearly, and stand back.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a rolled parchment scroll with a broken ribbon, one corner curling and smouldering"
+  }
+}

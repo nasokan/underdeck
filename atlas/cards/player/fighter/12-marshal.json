@@ -1,0 +1,22 @@
+{
+  "id": "p-SQ-marshal",
+  "name": "The Marshal",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "Q",
+  "value": 12,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 12. Once a room, another Fighter answers twice.",
+  "flavour": "She does not raise her voice. She does not need to.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a commanding woman in ornate plate with a fur-collared cloak, a baton of office in one gauntlet, a helm under her arm"
+  }
+}

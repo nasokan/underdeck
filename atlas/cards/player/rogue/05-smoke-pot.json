@@ -1,0 +1,22 @@
+{
+  "id": "p-C5-smoke-pot",
+  "name": "Smoke Pot",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "5",
+  "value": 5,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "play"
+  ],
+  "rules": "Leave the room without harm. Any prizes not yet taken stay behind.",
+  "flavour": "An argument you win by not being there.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a round clay pot with a lit fuse, thick smoke curling out of a vent in the lid"
+  }
+}

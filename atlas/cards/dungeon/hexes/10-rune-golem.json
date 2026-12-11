@@ -1,0 +1,21 @@
+{
+  "id": "d-D10-rune-golem",
+  "name": "Rune Golem",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Hex",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "7 harm. Only burn or a Mage's answer marks it.",
+  "prize": "Its heart, worth 10 gold.",
+  "flavour": "It was told to guard this door. No one has told it to stop.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a massive blocky stone figure cut with rows of marks, one fist raised"
+  }
+}

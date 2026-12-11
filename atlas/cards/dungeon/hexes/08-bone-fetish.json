@@ -1,0 +1,21 @@
+{
+  "id": "d-D8-bone-fetish",
+  "name": "Bone Fetish",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "8",
+  "value": 8,
+  "band": "threat",
+  "type": "Hex",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "While it hangs, mending does nothing.",
+  "prize": "7 gold.",
+  "flavour": "Small, ugly and listening.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a dangling charm of bones, feathers and knotted cord hung from a ceiling hook"
+  }
+}

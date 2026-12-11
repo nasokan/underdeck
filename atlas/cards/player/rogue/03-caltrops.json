@@ -1,0 +1,22 @@
+{
+  "id": "p-C3-caltrops",
+  "name": "Caltrops",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "3",
+  "value": 3,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "play"
+  ],
+  "rules": "Play on a Beast. It counts 3 less this room.",
+  "flavour": "Nothing gives chase with a nail in its foot.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a scattered handful of four-pointed iron caltrops spilling from a small cloth pouch"
+  }
+}

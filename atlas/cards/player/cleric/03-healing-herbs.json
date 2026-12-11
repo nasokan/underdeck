@@ -1,0 +1,22 @@
+{
+  "id": "p-H3-healing-herbs",
+  "name": "Healing Herbs",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "3",
+  "value": 3,
+  "band": "item",
+  "type": "Item",
+  "stock": false,
+  "verbs": [
+    "mend"
+  ],
+  "rules": "Mend 3. If you are at full health, keep the herbs.",
+  "flavour": "Bitter in the mouth, kind everywhere else.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a tied bunch of fresh medicinal herbs and flowers with a mortar and pestle"
+  }
+}

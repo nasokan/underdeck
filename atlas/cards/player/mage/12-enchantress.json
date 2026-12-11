@@ -1,0 +1,22 @@
+{
+  "id": "p-DQ-enchantress",
+  "name": "The Enchantress",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "Q",
+  "value": 12,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 12. One dungeon card of 8 or less does no harm and fights beside you this room.",
+  "flavour": "Nothing obeys her. Everything simply agrees.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a poised sorceress in a flowing embroidered gown, one hand extended, a great beast bowing its head beneath her palm"
+  }
+}

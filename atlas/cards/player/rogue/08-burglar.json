@@ -1,0 +1,22 @@
+{
+  "id": "p-C8-burglar",
+  "name": "Burglar",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "8",
+  "value": 8,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 8. Counts 2 more against Locks.",
+  "flavour": "Considers a door a suggestion.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a nimble burglar in soft boots working a lock on an iron-bound door, a sack over one shoulder"
+  }
+}

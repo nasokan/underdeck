@@ -1,0 +1,24 @@
+{
+  "id": "p-H8-hospitaller",
+  "name": "Hospitaller",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "8",
+  "value": 8,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer",
+    "guard",
+    "mend"
+  ],
+  "rules": "Answers for 8. Guard. Mend 2 after guarding.",
+  "flavour": "Binds the wound with one hand and holds the door with the other.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "an armoured healer in a mail coat and plain tabard kneeling to bind a wound, a shield slung on the back"
+  }
+}

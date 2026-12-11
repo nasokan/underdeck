@@ -1,0 +1,22 @@
+{
+  "id": "p-C4-grapnel",
+  "name": "Grapnel",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "play"
+  ],
+  "rules": "Pass a Trap without springing it. You do not take its prize.",
+  "flavour": "Over is usually safer than through.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a three-pronged grappling hook with a coil of knotted rope"
+  }
+}

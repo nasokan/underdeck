@@ -1,0 +1,22 @@
+{
+  "id": "p-D2-chalk",
+  "name": "Chalk",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "2",
+  "value": 2,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "play"
+  ],
+  "rules": "Draw a circle. One Hex cannot harm you this room.",
+  "flavour": "The first thing a mage learns is where to stand.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a stub of white chalk lying inside a half-drawn circle of simple marks on a slate floor"
+  }
+}

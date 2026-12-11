@@ -1,0 +1,21 @@
+{
+  "id": "d-S6-goblin-raider",
+  "name": "Goblin Raider",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "6",
+  "value": 6,
+  "band": "threat",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Left alone: steals one of your items.",
+  "prize": "Its loot. Draw an item from your deck.",
+  "flavour": "Takes what you drop and what you do not.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a wiry sharp-eared goblin with a notched blade and a sack of plunder, mid-lunge"
+  }
+}

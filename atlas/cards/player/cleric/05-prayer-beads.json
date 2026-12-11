@@ -1,0 +1,23 @@
+{
+  "id": "p-H5-prayer-beads",
+  "name": "Prayer Beads",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "5",
+  "value": 5,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "equip",
+    "mend"
+  ],
+  "rules": "Equip. The bearer mends 1 at the end of each room.",
+  "flavour": "Worn smooth by a hundred worried thumbs.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a looped string of wooden prayer beads with a small plain medallion, draped over a book"
+  }
+}

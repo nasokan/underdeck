@@ -1,0 +1,21 @@
+{
+  "id": "d-S9-troll",
+  "name": "Troll",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "9",
+  "value": 9,
+  "band": "threat",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Left alone: 6 harm. Returns next room unless it was burned.",
+  "prize": "The troll's hoard. 9 gold.",
+  "flavour": "Hit it again. Then again. Then run.",
+  "status": "provisional",
+  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "art": {
+    "subject": "a hunched long-armed troll with mossy hide dragging a tree-limb club under a low arch"
+  }
+}
