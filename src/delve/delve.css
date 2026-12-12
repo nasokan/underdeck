@@ -80,6 +80,7 @@ button:focus-visible { outline: 3px solid var(--blue-lit); outline-offset: 2px; 
 .mon .foot { background: var(--char); border-top: 2px solid var(--bone); }
 .mon.s-S, .mon.s-C, .mon.back { --acc: var(--blue); }
 .mon.s-D, .mon.s-H { --acc: var(--red); }
+.mon.risen .art { filter: grayscale(1) brightness(.62); }
 .mon.back .art { background: repeating-linear-gradient(135deg, var(--char) 0 7cqw, var(--blue) 7cqw 14cqw); }
 .mon.back .art::before { display: none; }
 .mon.back .big { color: var(--bone); right: auto; left: 50%; top: 14cqw; transform: translateX(-50%); font-size: 66cqw; text-shadow: 0 0 0 var(--char); -webkit-text-stroke: 1.5cqw var(--char); paint-order: stroke fill; }

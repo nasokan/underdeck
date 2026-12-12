@@ -77,7 +77,8 @@ function monCard(m: Monster, chip: string): string {
     </button>`;
   }
   const s = strength(G, m);
-  return `<button class="card mon s-${m.suit}${m.risen ? '' : artClass(`d-${m.suit}-${m.v}`)}" data-act="mon" data-id="${m.id}" aria-label="${esc(`${monName(m)}, counts ${s}. ${monCaption(m)}`)}">
+  const face = m.risen ? G.dungeon.flat().find(o => o.id === m.id)?.v ?? m.v : m.v;
+  return `<button class="card mon s-${m.suit}${m.risen ? ' risen' : ''}${artClass(`d-${m.suit}-${face}`)}" data-act="mon" data-id="${m.id}" aria-label="${esc(`${monName(m)}, counts ${s}. ${monCaption(m)}`)}">
     <span class="art"><span class="big">${KIND[m.suit][0]}</span></span>
     <span class="idx"><b>${s}</b><i>${GLYPH[m.suit]}</i></span>
     ${chip}
