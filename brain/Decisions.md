@@ -19,6 +19,10 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 ## The dungeon
 - Explore the shadow mechanic: your deck shapes the enemies.
 - A separate dungeon deck whose cards are inverses of the suits (monsters or beasts for spades, magic encounters, treasure, traps or chests), with rooms that mix ally cards from your deck and dungeon cards. Nish is "playing around with that idea".
+- One monster type per suit (December 11 and 12). Fighters are strong against Beasts, Mages against swarm or mob types, Rogues against human enemy types, Clerics against undead, whose heals and wards actually hurt them.
+- The Cleric-matched type is named Undead.
+- Nish liked: Undead keep a rise rule, Beasts are single big hitters, and Underdeck's Pack rule moves to the swarm type.
+- Open: a good faction for Rogues to match up against, and the name of the swarm type.
 
 ## Art
 - Try a future medieval style: "a design and fashion aesthetic that remixes medieval motifs, like blackletter type, illuminated manuscript borders, marginalia creatures, chainmail, and gothic symbolism, through modern graphic layouts, gritty textures." It does not need sci-fi or tech concepts visualised.

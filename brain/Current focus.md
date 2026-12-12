@@ -1,6 +1,6 @@
 # Current focus
 
-December 11, 2026.
+Updated December 12, 2026.
 
 Nish and Claude are in a question and answer design session on the dungeon, the most developed mode. It is aiming at three things:
 
@@ -11,6 +11,7 @@ Nish and Claude are in a question and answer design session on the dungeon, the 
 Also in motion: card art. An outside agent (Codex) makes the pictures from the atlas prompts. Its brief is [AGENTS.md](../AGENTS.md).
 
 Open questions with Nish:
+- Which faction do Rogues match up against, and what is the swarm type called?
 - Are you a hero with your own health, or is the party your health?
 - Do allies you find stay for the whole delve?
 

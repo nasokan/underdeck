@@ -12,4 +12,4 @@ Agents: start with [AGENTS.md](../AGENTS.md).
 - [Modes](Modes.md): each mode and its state
 - [Links](Links.md): pull requests, pages and files
 
-Last updated December 11, 2026.
+Last updated December 12, 2026.

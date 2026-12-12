@@ -16,7 +16,16 @@ Proposed bands: 2 to 5 items, 6 to 10 people, Jack to King heroes, Ace a legenda
 A slot can hold more than one face. The atlas has the stock 52 plus 8 alternates, for example a Berserker in the Knight's slot.
 
 ## Dungeon deck
-Nish's idea: a second deck of inverse-suit cards. Proposed families, each the thing one class exists to deal with: Beasts (♠), Traps and Locks (♣), Hexes (♦), Afflictions (♥). The atlas has a first 52.
+Nish's direction: a second deck with one monster type per suit.
+
+| Class | Strong against | Name | Notes |
+|---|---|---|---|
+| Fighter | Beasts | Beasts | Single big hitters. |
+| Mage | Swarm or mob types | open (Vermin proposed) | Takes Underdeck's Pack rule. |
+| Rogue | Human enemy types | open (Knaves proposed) | Nish wants a good faction here. |
+| Cleric | Undead | Undead (decided) | Rise again. Heals and wards hurt them. |
+
+The atlas still holds the earlier first pass (Beasts, Traps and Locks, Hexes, Afflictions). It will be reworked once the two open types are named.
 
 ## Files
 - One card: `atlas/cards/<player|dungeon>/<folder>/<value>-<name>.json`

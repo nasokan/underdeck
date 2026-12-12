@@ -5,7 +5,8 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Which suit is which class:** ♠ Fighters, ♣ Rogues, ♦ Mages, ♥ Clerics.
 - **Rank bands:** 2 to 5 are items, 6 to 10 are people, court cards are named heroes, the Ace is a legendary relic.
 - **Slots and faces:** the deck is 52 slots, each holding a swappable face.
-- **Dungeon families:** Beasts for spades, Traps and Locks for clubs, Hexes for diamonds, Afflictions for hearts. The matching class answers at full strength, any other at half.
+- **Dungeon type names not yet chosen:** the swarm type as Vermin; the Rogue-matched type as Knaves (humans carrying a face-down item a Rogue can peek at and steal), with Lurkers or Wardens as alternatives.
+- **Superseded:** the earlier mirror of Beasts, Traps and Locks, Hexes and Afflictions. The atlas dungeon cards still use it until the Rogue and swarm types are named. The matching class answers at full strength, any other at half.
 - **Dungeon bands:** 2 to 5 finds and small hazards, 6 to 10 threats, court cards floor lords, the Ace a legend.
 - **Verbs:** answer, guard, scout, burn, mend, equip, play. Definitions in `atlas/verbs.json`.
 - **Every card** in the atlas: its name, rules line, numbers and prize.
