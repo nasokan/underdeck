@@ -12,7 +12,7 @@ Also in motion: card art. An outside agent (Codex) makes the pictures from the a
 
 Open questions with Nish:
 - Party health: is there any, beside your own 20?
-- How does a room get its cards: dealt face up, or played from a hand?
+- What does each class do in a room? (The room deals three monsters and four allies face up.)
 - When do spent cards come back? (The fall-short trade is decided.)
 - Jokers come last. Nish sees them as wild draws with good or bad effects.
 - Are the Beast and Undead ladders from Underdeck right for this game?

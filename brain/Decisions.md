@@ -33,6 +33,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - Keep for future cards: a roach card, and the swaps Locust Cloud, Goblin Mob, The Hive and The Teeming Dark.
 - You have your own health, starting at 20. Nish said 20 "seems okay", so the number is tentative.
 - The trade when an ally falls short of a monster (December 12, "the trade feels right"): you either take the gap as damage on your own health, or the ally takes the blow and is wounded for the rest of the delve.
+- The room deals the cards (December 12, "Lets do the room deals"). As described to Nish: each room turns up three monsters from the dungeon deck and four allies from your deck, all face up. You match allies to monsters, one unused ally carries into the next room, and there is no held hand.
 - Jokers get figured out last. Nish sees them as wild cards you draw with varying good or bad effects, as in the game today.
 - Open, in Nish's words: party health, and "how do cards get used and dissapate and when".
 

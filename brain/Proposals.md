@@ -13,7 +13,7 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Beast and Undead ladders**, carried over from Underdeck and not reviewed for this game. Beasts: Dire Wolf 6 to 9, Cave Bear 10, Basilisk, Manticore, Wyrm, The Elder Beast. Undead: Skeleton 2 to 5, Ghoul 6 to 9, Wraith 10, Revenant, Banshee, Lich, Bone King.
 - **Card states:** a card is Ready, Spent (in the discard, back on a reshuffle) or Wounded (out for the delve).
 - **Using cards:** a clean win spends the card. Items are spent on use. Clerics heal you or restore wounded cards. Reshuffling costs health. (The fall-short trade itself is decided.)
-- **How a room gets its cards:** the room deals three monsters and four allies face up, or you hold a hand. Open.
+- **Class abilities in a room:** any ally fights one monster with its value. Fighters can join another ally's fight and add their value, the only stacking. A Mage fights every Vermin in the room at once. A Rogue flips a face-down Bandit before you commit and still fights. A Cleric can heal you for its value or restore a wounded ally in place of fighting, and Undead it kills do not rise.
 - **Every dungeon rules line and prize** in the atlas.
 
 Back to [Home](Home.md).
