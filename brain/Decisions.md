@@ -22,7 +22,8 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - One monster type per suit (December 11 and 12). Fighters are strong against Beasts, Mages against swarm or mob types, Rogues against human enemy types, Clerics against undead, whose heals and wards actually hurt them.
 - The Cleric-matched type is named Undead.
 - Nish liked: Undead keep a rise rule, Beasts are single big hitters, and Underdeck's Pack rule moves to the swarm type.
-- Open: a good faction for Rogues to match up against, and the name of the swarm type.
+- The Rogue-matched type is named Knaves (December 12). Their mechanic is open: Nish is not sold on Knaves carrying an extra face-down card.
+- Open: the name of the swarm type.
 
 ## Art
 - Try a future medieval style: "a design and fashion aesthetic that remixes medieval motifs, like blackletter type, illuminated manuscript borders, marginalia creatures, chainmail, and gothic symbolism, through modern graphic layouts, gritty textures." It does not need sci-fi or tech concepts visualised.
