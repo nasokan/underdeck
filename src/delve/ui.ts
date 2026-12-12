@@ -2,6 +2,7 @@
 import cardsJson from './gen/cards.json';
 import artJson from './gen/art.json';
 import { randomSeed } from '../rng';
+import { wallSvg } from './wall';
 import {
   Ally, CLASS, Delve, KIND, Monster, Suit, canJoin, fight, flip, isItem, isPerson, leave, naming, newDelve, preview, rank, settle, strength, tend, useItem,
 } from './rules';
@@ -315,6 +316,7 @@ function onClick(e: Event) {
 }
 
 export function boot() {
+  document.body.insertAdjacentHTML('afterbegin', wallSvg());
   naming.ally = allyName;
   naming.mon = m => { const n = monName(m); return n.startsWith('The ') ? n : `the ${n}`; };
   // Ink filters: borders drawn through these wobble like a pressed line, with three seeds so neighbours differ.
