@@ -12,7 +12,8 @@ Also in motion: card art. An outside agent (Codex) makes the pictures from the a
 
 Open questions with Nish:
 - Party health: is there any, beside your own 20?
-- How do cards get used up, and when do they come back?
+- How does a room get its cards: dealt face up, or played from a hand?
+- When do spent cards come back? (The fall-short trade is decided.)
 - Jokers come last. Nish sees them as wild draws with good or bad effects.
 - Are the Beast and Undead ladders from Underdeck right for this game?
 
