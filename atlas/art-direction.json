@@ -1,7 +1,7 @@
 {
-  "version": 3,
+  "version": 4,
   "status": "provisional",
-  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Change a block here and every prompt changes with it. Version 3 follows Nish's definition of future medieval: a design and fashion aesthetic that remixes medieval motifs through modern graphic layouts and gritty textures. It is not a sci-fi world; no technology is shown.",
+  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Change a block here and every prompt changes with it. Version 4 applies Nish's December 11 palette decision: red for hearts and diamonds, dark blue for spades and clubs. It also simplifies the motifs and reserves more quiet space, following Nish's approval of the first proof's art-direction recommendations. Future medieval remains a medieval design aesthetic, with no science-fiction world or modern technology.",
   "order": [
     "style",
     "motifs",
@@ -12,37 +12,37 @@
     "format",
     "avoid"
   ],
-  "style": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm black contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. Gritty print texture throughout: photocopy grain, rough halftone dots, worn ink, slight misregistration, scuffed paper. The setting is purely medieval sword and sorcery.",
-  "format": "Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Keep the top left corner and a thin strip along the top right quiet and uncluttered, because a rank and a badge are printed there.",
-  "avoid": "No legible text, letters, numbers, captions, logos, signatures or watermarks, and no full frame or border around the whole image. No science fiction, machinery, technology or modern objects. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No colour beyond black, bone and the one accent. No gore.",
+  "style": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery.",
+  "format": "Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Keep the entire top-left rank corner and a thin strip along the top right as quiet flat ground, with no border terminals, vines, emblems or details there. No legible text or numbers. No complete frame around the picture.",
+  "avoid": "No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore.",
   "decks": {
-    "player": "A pale bone paper ground with black ink, like a manuscript page restyled as a poster.",
-    "dungeon": "The inverse of the hero cards: a solid black ground with the subject in bone white, like a photocopied negative of a manuscript page. Heavier grain, harsher contrast, and the marginalia creature turned sinister."
+    "player": "A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining.",
+    "dungeon": "The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground."
   },
   "accents": {
     "S": {
-      "name": "vermilion",
-      "hex": "#c8372b",
-      "player": "Accent colour: vermilion, flat and saturated, the only colour besides black and bone, used for a large flat field or shape behind the figure, and heraldic cloth.",
-      "dungeon": "Accent colour: vermilion, the only colour besides black and bone, used for a flat shape behind the creature, and its eyes and mouth."
+      "name": "dark Prussian blue",
+      "hex": "#294f73",
+      "player": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     },
     "C": {
-      "name": "murex violet",
-      "hex": "#7a3f9a",
-      "player": "Accent colour: murex violet, flat and saturated, the only colour besides black and bone, used for one flat geometric field, and a hood, sash or key.",
-      "dungeon": "Accent colour: murex violet, the only colour besides black and bone, used for one flat geometric field, and the lock, wire or trigger."
+      "name": "dark Prussian blue",
+      "hex": "#294f73",
+      "player": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     },
     "D": {
-      "name": "lapis blue",
-      "hex": "#2b63b0",
-      "player": "Accent colour: lapis blue, flat and saturated, the only colour besides black and bone, used for one flat field, and the magic drawn as stars, rays and flames.",
-      "dungeon": "Accent colour: lapis blue, the only colour besides black and bone, used for one flat field, and the enchantment drawn as stars, rays and flames."
+      "name": "vermilion red",
+      "hex": "#c8372b",
+      "player": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     },
     "H": {
-      "name": "gilt gold",
-      "hex": "#c79a2e",
-      "player": "Accent colour: gilt gold, flat and saturated, the only colour besides black and bone, used for halos, rays and the illuminated border fragment.",
-      "dungeon": "Accent colour: gilt gold, the only colour besides black and bone, used for a tarnished version on halos turned to rot, pallor and grave goods."
+      "name": "vermilion red",
+      "hex": "#c8372b",
+      "player": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     }
   },
   "bands": {
@@ -60,6 +60,6 @@
     }
   },
   "direction": "future medieval",
-  "motifs": "Work in medieval motifs as graphic elements: a fragment of illuminated manuscript border with vine scrolls and ruled bars along one edge, one small odd marginalia creature tucked in a lower corner, chainmail rendered as a dense repeating pattern, and gothic symbols such as suns, moons, stars, open hands, eyes, keys, swords, pointed arches and thorns used large and flat like emblems.",
+  "motifs": "Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate.",
   "type_note": "Blackletter type belongs to the card frame and the game's layout, which are set in real type by the game. The pictures themselves carry no lettering, because image models garble it."
 }
