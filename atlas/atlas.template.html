@@ -148,7 +148,7 @@ function tile(c) {
 function deckView(deck) {
   const note = deck === 'player'
     ? 'The stock 52. Suit is the class and rank is the value. A slot can hold other faces, shown indented with a dashed edge.'
-    : 'The dungeon deck mirrors yours: each family is the thing one class exists to deal with. Printed in reverse, like the art. This first pass is being replaced: the new types are Beasts, a swarm type, Knaves and Undead.';
+    : 'The dungeon deck mirrors yours: each family is the thing one class exists to deal with. Printed in reverse, like the art. This first pass is being replaced: the new types are Beasts, a swarm type, Bandits and Undead.';
   const cols = SUITS.map((s) => {
     const mine = cards.filter((c) => c.deck === deck && c.suit === s && match(c));
     const bands = BANDS[deck].map(([b, label]) => {

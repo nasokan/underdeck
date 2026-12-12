@@ -22,10 +22,10 @@ Nish's direction: a second deck with one monster type per suit.
 |---|---|---|---|
 | Fighter | Beasts | Beasts | Single big hitters. |
 | Mage | Swarm or mob types | open (Vermin proposed) | Takes Underdeck's Pack rule. |
-| Rogue | Human enemy types | Knaves (decided) | Mechanic open. |
+| Rogue | Human enemy types | Bandits (decided) | Knave is a rank within them. Mechanic open. |
 | Cleric | Undead | Undead (decided) | Rise again. Heals and wards hurt them. |
 
-The atlas still holds the earlier first pass (Beasts, Traps and Locks, Hexes, Afflictions). It will be reworked once the swarm type is named and the Knave mechanic settles.
+The atlas still holds the earlier first pass (Beasts, Traps and Locks, Hexes, Afflictions). It will be reworked once the swarm type is named and the Bandit mechanic settles.
 
 ## Files
 - One card: `atlas/cards/<player|dungeon>/<folder>/<value>-<name>.json`
