@@ -1,0 +1,418 @@
+{
+ "p-S-2": {
+  "name": "Whetstone",
+  "flavour": "An edge is a promise you renew every night."
+ },
+ "p-S-3": {
+  "name": "Buckler",
+  "flavour": "Small enough to carry, large enough to matter once."
+ },
+ "p-S-4": {
+  "name": "Hand Axe",
+  "flavour": "It leaves the hand easier than it comes back."
+ },
+ "p-S-5": {
+  "name": "War Hammer",
+  "flavour": "Some doors only open one way."
+ },
+ "p-S-6": {
+  "name": "Squire",
+  "flavour": "Carries everything, complains about half of it."
+ },
+ "p-S-7": {
+  "name": "Man-at-Arms",
+  "flavour": "Paid by the day, loyal by the hour, steady all the same."
+ },
+ "p-S-8": {
+  "name": "Shieldbearer",
+  "flavour": "Stands where the blow will land."
+ },
+ "p-S-9": {
+  "name": "Sergeant",
+  "flavour": "Has a voice that carries over a rout."
+ },
+ "p-S-10": {
+  "name": "Knight",
+  "flavour": "Sworn, armoured and very hard to stop."
+ },
+ "p-S-11": {
+  "name": "The Banneret",
+  "flavour": "Where the banner stands, the line stands."
+ },
+ "p-S-12": {
+  "name": "The Marshal",
+  "flavour": "She does not raise her voice. She does not need to."
+ },
+ "p-S-13": {
+  "name": "The Warlord",
+  "flavour": "Kingdoms have been bought with less than his word."
+ },
+ "p-S-14": {
+  "name": "The Oathblade",
+  "flavour": "It has kept every promise made on it, including the bad ones."
+ },
+ "p-C-2": {
+  "name": "Lockpicks",
+  "flavour": "Six bent wires and a great deal of patience."
+ },
+ "p-C-3": {
+  "name": "Caltrops",
+  "flavour": "Nothing gives chase with a nail in its foot."
+ },
+ "p-C-4": {
+  "name": "Grapnel",
+  "flavour": "Over is usually safer than through."
+ },
+ "p-C-5": {
+  "name": "Smoke Pot",
+  "flavour": "An argument you win by not being there."
+ },
+ "p-C-6": {
+  "name": "Forger",
+  "flavour": "The seal is perfect. That is how you know."
+ },
+ "p-C-7": {
+  "name": "Lookout",
+  "flavour": "Sees it coming and says so, which is rarer."
+ },
+ "p-C-8": {
+  "name": "Locksmith",
+  "flavour": "Considers a door a suggestion."
+ },
+ "p-C-9": {
+  "name": "Smuggler",
+  "flavour": "Knows every way out, and what each one costs."
+ },
+ "p-C-10": {
+  "name": "Nightblade",
+  "flavour": "You will not hear the second step either."
+ },
+ "p-C-11": {
+  "name": "The Outrider",
+  "flavour": "Always a mile ahead and never surprised."
+ },
+ "p-C-12": {
+  "name": "The Mistress of Keys",
+  "flavour": "Every door in the city owes her a favour."
+ },
+ "p-C-13": {
+  "name": "The Spymaster",
+  "flavour": "Nothing happens in this city that he did not hear first."
+ },
+ "p-C-14": {
+  "name": "The Skeleton Key",
+  "flavour": "It was not made for any one door, which troubles the doors."
+ },
+ "p-D-2": {
+  "name": "Chalk",
+  "flavour": "The first thing a mage learns is where to stand."
+ },
+ "p-D-3": {
+  "name": "Tallow Candle",
+  "flavour": "Cheap light, honest shadows."
+ },
+ "p-D-4": {
+  "name": "Spell Scroll",
+  "flavour": "Read it once, clearly, and stand back."
+ },
+ "p-D-5": {
+  "name": "Wand",
+  "flavour": "A pointing finger that means it."
+ },
+ "p-D-6": {
+  "name": "Apprentice",
+  "flavour": "Knows three spells and regrets two."
+ },
+ "p-D-7": {
+  "name": "Hedge Witch",
+  "flavour": "Learned from no school and answers to none."
+ },
+ "p-D-8": {
+  "name": "Conjurer",
+  "flavour": "What he summons is real enough to bleed for him."
+ },
+ "p-D-9": {
+  "name": "Pyromancer",
+  "flavour": "Finds most problems are flammable."
+ },
+ "p-D-10": {
+  "name": "Magister",
+  "flavour": "Has read the book you are afraid of, and annotated it."
+ },
+ "p-D-11": {
+  "name": "The Stormcaller",
+  "flavour": "Weather is only an argument she is winning."
+ },
+ "p-D-12": {
+  "name": "The Enchantress",
+  "flavour": "Nothing obeys her. Everything simply agrees."
+ },
+ "p-D-13": {
+  "name": "The Archmage",
+  "flavour": "Old enough to have made most of the mistakes personally."
+ },
+ "p-D-14": {
+  "name": "The Unburnt Book",
+  "flavour": "Every library that held it is ash. It is not."
+ },
+ "p-H-2": {
+  "name": "Bandage",
+  "flavour": "Clean linen has saved more lives than swords."
+ },
+ "p-H-3": {
+  "name": "Holy Water",
+  "flavour": "Blessed at dawn, needed by dusk."
+ },
+ "p-H-4": {
+  "name": "Censer",
+  "flavour": "Smoke the sickness cannot follow."
+ },
+ "p-H-5": {
+  "name": "Prayer Beads",
+  "flavour": "Worn smooth by a hundred worried thumbs."
+ },
+ "p-H-6": {
+  "name": "Acolyte",
+  "flavour": "Still surprised each time the prayer works."
+ },
+ "p-H-7": {
+  "name": "Friar",
+  "flavour": "Walks everywhere and is welcome most places."
+ },
+ "p-H-8": {
+  "name": "Hospitaller",
+  "flavour": "Binds the wound with one hand and holds the door with the other."
+ },
+ "p-H-9": {
+  "name": "Exorcist",
+  "flavour": "Says the old words as if they were an eviction."
+ },
+ "p-H-10": {
+  "name": "Templar",
+  "flavour": "Prays before, during and after."
+ },
+ "p-H-11": {
+  "name": "The Abbot",
+  "flavour": "Keeps a quiet house and a long memory."
+ },
+ "p-H-12": {
+  "name": "The High Priestess",
+  "flavour": "When she speaks the candles lean in."
+ },
+ "p-H-13": {
+  "name": "The Hierophant",
+  "flavour": "Has buried kings and expects to bury more."
+ },
+ "p-H-14": {
+  "name": "The Dawn Chalice",
+  "flavour": "It has never been empty and nobody has seen it filled."
+ },
+ "d-S-2": {
+  "name": "Wild Boar",
+  "flavour": "It does not turn. It was never going to turn."
+ },
+ "d-S-3": {
+  "name": "Wild Boar",
+  "flavour": "It does not turn. It was never going to turn."
+ },
+ "d-S-4": {
+  "name": "Wild Boar",
+  "flavour": "It does not turn. It was never going to turn."
+ },
+ "d-S-5": {
+  "name": "Wild Boar",
+  "flavour": "It does not turn. It was never going to turn."
+ },
+ "d-S-6": {
+  "name": "Dire Wolf",
+  "flavour": "Hunger with a good memory."
+ },
+ "d-S-7": {
+  "name": "Dire Wolf",
+  "flavour": "Hunger with a good memory."
+ },
+ "d-S-8": {
+  "name": "Dire Wolf",
+  "flavour": "Hunger with a good memory."
+ },
+ "d-S-9": {
+  "name": "Dire Wolf",
+  "flavour": "Hunger with a good memory."
+ },
+ "d-S-10": {
+  "name": "Cave Bear",
+  "flavour": "You are standing in its bedroom."
+ },
+ "d-S-11": {
+  "name": "Basilisk",
+  "flavour": "Do not look. You looked."
+ },
+ "d-S-12": {
+  "name": "Manticore",
+  "flavour": "A lion's patience and a scorpion's manners."
+ },
+ "d-S-13": {
+  "name": "Wyrm",
+  "flavour": "All coil and appetite."
+ },
+ "d-S-14": {
+  "name": "The Elder Beast",
+  "flavour": "It was old when the dungeon was dug around it."
+ },
+ "d-C-2": {
+  "name": "Petty Thief",
+  "flavour": "Fast hands, slow wits."
+ },
+ "d-C-3": {
+  "name": "Petty Thief",
+  "flavour": "Fast hands, slow wits."
+ },
+ "d-C-4": {
+  "name": "Petty Thief",
+  "flavour": "Fast hands, slow wits."
+ },
+ "d-C-5": {
+  "name": "Petty Thief",
+  "flavour": "Fast hands, slow wits."
+ },
+ "d-C-6": {
+  "name": "Cutthroat",
+  "flavour": "Smiles first. That is the warning."
+ },
+ "d-C-7": {
+  "name": "Cutthroat",
+  "flavour": "Smiles first. That is the warning."
+ },
+ "d-C-8": {
+  "name": "Cutthroat",
+  "flavour": "Smiles first. That is the warning."
+ },
+ "d-C-9": {
+  "name": "Cutthroat",
+  "flavour": "Smiles first. That is the warning."
+ },
+ "d-C-10": {
+  "name": "Highwayman",
+  "flavour": "Polite, punctual and entirely without mercy."
+ },
+ "d-C-11": {
+  "name": "Knave",
+  "flavour": "Every court has one. This one has no court."
+ },
+ "d-C-12": {
+  "name": "Poisoner",
+  "flavour": "She pours for everyone. She drinks last."
+ },
+ "d-C-13": {
+  "name": "Bandit King",
+  "flavour": "Crowned himself. Nobody has argued twice."
+ },
+ "d-C-14": {
+  "name": "The Robber Baron",
+  "flavour": "He does not rob travellers. He robs roads."
+ },
+ "d-D-2": {
+  "name": "Rat Swarm",
+  "flavour": "You smell it before you see it."
+ },
+ "d-D-3": {
+  "name": "Rat Swarm",
+  "flavour": "You smell it before you see it."
+ },
+ "d-D-4": {
+  "name": "Rat Swarm",
+  "flavour": "You smell it before you see it."
+ },
+ "d-D-5": {
+  "name": "Rat Swarm",
+  "flavour": "You smell it before you see it."
+ },
+ "d-D-6": {
+  "name": "Bat Cloud",
+  "flavour": "The ceiling takes offence all at once."
+ },
+ "d-D-7": {
+  "name": "Bat Cloud",
+  "flavour": "The ceiling takes offence all at once."
+ },
+ "d-D-8": {
+  "name": "Bat Cloud",
+  "flavour": "The ceiling takes offence all at once."
+ },
+ "d-D-9": {
+  "name": "Bat Cloud",
+  "flavour": "The ceiling takes offence all at once."
+ },
+ "d-D-10": {
+  "name": "Spider Brood",
+  "flavour": "Patient in a way warm things are not."
+ },
+ "d-D-11": {
+  "name": "Imp Gang",
+  "flavour": "One is a nuisance. There is never one."
+ },
+ "d-D-12": {
+  "name": "The Brood Mother",
+  "flavour": "The whole floor is her nest. You have been felt."
+ },
+ "d-D-13": {
+  "name": "The Rat King",
+  "flavour": "Many tails, one knot, one terrible mind."
+ },
+ "d-D-14": {
+  "name": "The Plague",
+  "flavour": "It does not hate you. It has not noticed you."
+ },
+ "d-H-2": {
+  "name": "Skeleton",
+  "flavour": "It lies down between rooms out of habit."
+ },
+ "d-H-3": {
+  "name": "Skeleton",
+  "flavour": "It lies down between rooms out of habit."
+ },
+ "d-H-4": {
+  "name": "Skeleton",
+  "flavour": "It lies down between rooms out of habit."
+ },
+ "d-H-5": {
+  "name": "Skeleton",
+  "flavour": "It lies down between rooms out of habit."
+ },
+ "d-H-6": {
+  "name": "Ghoul",
+  "flavour": "It remembers being hungry and nothing else."
+ },
+ "d-H-7": {
+  "name": "Ghoul",
+  "flavour": "It remembers being hungry and nothing else."
+ },
+ "d-H-8": {
+  "name": "Ghoul",
+  "flavour": "It remembers being hungry and nothing else."
+ },
+ "d-H-9": {
+  "name": "Ghoul",
+  "flavour": "It remembers being hungry and nothing else."
+ },
+ "d-H-10": {
+  "name": "Wraith",
+  "flavour": "Cold comes off it like a held breath."
+ },
+ "d-H-11": {
+  "name": "Revenant",
+  "flavour": "He came back for one person. You will do."
+ },
+ "d-H-12": {
+  "name": "Banshee",
+  "flavour": "You will hear her two rooms before you see her."
+ },
+ "d-H-13": {
+  "name": "Lich",
+  "flavour": "Death was a door. He kept the key."
+ },
+ "d-H-14": {
+  "name": "Bone King",
+  "flavour": "He was buried with his whole court. They are still attending."
+ }
+}
