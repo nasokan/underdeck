@@ -15,9 +15,10 @@
   "rules": "Answers for 11. Scout 1. Takes one prize in each room before any answers.",
   "flavour": "Always a mile ahead and never surprised.",
   "status": "provisional",
-  "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
+  "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a lean masked scout in a wide-brimmed hat and long riding coat, a crossbow slung on the back, one hand shading the eyes"
   },
-  "formerly": "The Highwayman"
+  "formerly": "The Highwayman",
+  "nameStatus": "decided"
 }

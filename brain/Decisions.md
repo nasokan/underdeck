@@ -24,6 +24,8 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - Nish liked: Undead keep a rise rule, Beasts are single big hitters, and Underdeck's Pack rule moves to the swarm type.
 - The Rogue-matched type is named Bandits (December 12, replacing Knaves). Knave is one of the ranks within Bandits. Nish also floated Bandit King and Petty Thief as ranks. Their values are not set, and the Bandit mechanic is open: Nish is not sold on them carrying an extra face-down card.
 - Bandit rank names cannot cross over with Rogue card names. Where they do, the Rogue card gets a new name (December 12).
+- Rogue renames Nish liked (December 12): Locksmith (was Burglar), The Outrider (was The Highwayman), The Spymaster (was The Guildmaster). Urchin was rejected, so the Rogue 6 is open.
+- Bandit names: Nish rejected Footpad and The Prince of Thieves, then said "i like the bandit side" of the ladder as last shown: Petty Thief 2 to 5, Cutthroat 6 to 9, Highwayman 10, Knave as the Jack, Poisoner as the Queen, Bandit King as the King, The Robber Baron as the Ace.
 - Open: the name of the swarm type.
 
 ## Art

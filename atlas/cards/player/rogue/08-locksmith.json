@@ -15,9 +15,10 @@
   "rules": "Answers for 8. Counts 2 more against Locks.",
   "flavour": "Considers a door a suggestion.",
   "status": "provisional",
-  "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
+  "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a nimble locksmith in soft boots working a lock on an iron-bound door, a ring of picks at the belt"
   },
-  "formerly": "Burglar"
+  "formerly": "Burglar",
+  "nameStatus": "decided"
 }

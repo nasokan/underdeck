@@ -198,7 +198,7 @@ function open(id) {
   const row = (k, v, cls) => v ? `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd>` : '';
   dlg.innerHTML = `<div class="sheet tile-none" style="--suit:var(--${c.suit})">
     <div class="top"><div class="big">${c.rank}<small>${GLYPH[c.suit]}</small></div>
-      <div><h2>${esc(c.name)}</h2><div class="meta">${esc(c.type)} · ${esc(c.faction)} · ${c.deck} deck${c.stock ? '' : ' · alternate face'} <span class="pill ${c.status}">${c.status}</span></div></div>
+      <div><h2>${esc(c.name)}</h2><div class="meta">${esc(c.type)} · ${esc(c.faction)} · ${c.deck} deck${c.stock ? '' : ' · alternate face'} <span class="pill ${c.status}">${c.status}</span>${c.nameStatus === 'decided' ? ' <span class="pill decided">name decided</span>' : ''}</div></div>
       <button class="x" data-close aria-label="Close">✕</button></div>
     ${c.art.thumb ? `<img class="pic" src="${esc(c.art.thumb)}" alt="Card art for ${esc(c.name)}">` : ''}
     <dl>

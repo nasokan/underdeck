@@ -15,9 +15,10 @@
   "rules": "Answers for 13. At the start of each room, every Rogue in the party scouts 1.",
   "flavour": "Nothing happens in this city that he did not hear first.",
   "status": "provisional",
-  "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
+  "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a heavyset shrewd man in rich dark robes seated on a plain chair, ringed fingers steepled, shadowed attendants behind"
   },
-  "formerly": "The Guildmaster"
+  "formerly": "The Guildmaster",
+  "nameStatus": "decided"
 }
