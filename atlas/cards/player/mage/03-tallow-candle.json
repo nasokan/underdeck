@@ -10,13 +10,14 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "scout"
+    "play"
   ],
-  "rules": "Scout 1.",
+  "rules": "Play. Flip one face-down card.",
   "flavour": "Cheap light, honest shadows.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a short tallow candle in a pewter holder, flame leaning, wax pooled at the base"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

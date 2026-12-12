@@ -10,13 +10,14 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "burn"
+    "play"
   ],
-  "rules": "Burn for 4. The scroll leaves the delve.",
+  "rules": "Play. Every Vermin in the room counts 4 less this room.",
   "flavour": "Read it once, clearly, and stand back.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a rolled parchment scroll with a broken ribbon, one corner curling and smouldering"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

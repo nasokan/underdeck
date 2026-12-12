@@ -10,13 +10,15 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "join"
   ],
-  "rules": "Answers for 6. Can carry two items.",
+  "rules": "Fights for 6. Join. Can carry two items.",
   "flavour": "Carries everything, complains about half of it.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a young squire in a padded jack hauling a bundle of spare weapons and a shield on their back, eager, slightly overloaded"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,13 +10,15 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "burn"
   ],
-  "rules": "Answers for 12. One dungeon card of 8 or less does no harm and fights beside you this room.",
+  "rules": "Fights for 12. Burn. One monster of 8 or less fights beside you this room.",
   "flavour": "Nothing obeys her. Everything simply agrees.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a poised sorceress in a flowing embroidered gown, one hand extended, a great beast bowing its head beneath her palm"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

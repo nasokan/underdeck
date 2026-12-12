@@ -10,12 +10,13 @@
   "type": "Legend",
   "stock": true,
   "answeredBy": "Fighter",
-  "rules": "Hits the whole party for 14 each turn. Needs answers from two classes.",
+  "rules": "Takes two allies to fight. Each room it stands, you take 5 damage.",
   "prize": "Choose a legendary relic.",
   "flavour": "It was old when the dungeon was dug around it.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a vast horned primeval beast with a mossy hide, dwarfing the pillars around it"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

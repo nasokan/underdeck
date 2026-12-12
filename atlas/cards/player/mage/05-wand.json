@@ -12,11 +12,12 @@
   "verbs": [
     "equip"
   ],
-  "rules": "Equip. The bearer's burn counts 3 more.",
+  "rules": "Equip. The bearer fights for 3 more.",
   "flavour": "A pointing finger that means it.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a slim carved wooden wand with a metal ferrule, sparks at the tip, resting on a velvet cloth"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

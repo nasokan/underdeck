@@ -10,12 +10,13 @@
   "type": "Lord of Undead",
   "stock": true,
   "answeredBy": "Cleric",
-  "rules": "Rise. Allies of 6 or less flee the room.",
+  "rules": "Rise. Allies of 6 or less cannot fight her.",
   "prize": "A hero from your deck joins.",
   "flavour": "You will hear her two rooms before you see her.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a veiled spectral woman in a long trailing gown, hands over her face, hair floating"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

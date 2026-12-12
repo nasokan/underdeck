@@ -10,9 +10,10 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
+    "fight",
     "scout"
   ],
-  "rules": "Answers for 13. At the start of each room, every Rogue in the party scouts 1.",
+  "rules": "Fights for 13. Scout. Every Rogue in the room fights Bandits for 2 more.",
   "flavour": "Nothing happens in this city that he did not hear first.",
   "status": "provisional",
   "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
@@ -20,5 +21,6 @@
     "subject": "a heavyset shrewd man in rich dark robes seated on a plain chair, ringed fingers steepled, shadowed attendants behind"
   },
   "formerly": "The Guildmaster",
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

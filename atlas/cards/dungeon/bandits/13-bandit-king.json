@@ -10,7 +10,7 @@
   "type": "Lord of Bandits",
   "stock": true,
   "answeredBy": "Rogue",
-  "rules": "Enters face down. While he stands, every Bandit in the room counts 2 more.",
+  "rules": "Face down. While he stands, every Bandit in the room counts 2 more.",
   "prize": "A hero from your deck joins.",
   "flavour": "Crowned himself. Nobody has argued twice.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a burly outlaw chief seated on a heap of stolen chests in a dented stolen crown, an axe across the knees"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

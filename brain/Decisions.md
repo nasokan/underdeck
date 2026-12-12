@@ -34,6 +34,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - You have your own health, starting at 20. Nish said 20 "seems okay", so the number is tentative.
 - The trade when an ally falls short of a monster (December 12, "the trade feels right"): you either take the gap as damage on your own health, or the ally takes the blow and is wounded for the rest of the delve.
 - The room deals the cards (December 12, "Lets do the room deals"). As described to Nish: each room turns up three monsters from the dungeon deck and four allies from your deck, all face up. You match allies to monsters, one unused ally carries into the next room, and there is no held hand.
+- Class abilities, accepted "if you think theyre going to be balanced and challenging" (December 12), so subject to balance testing: any ally fights one monster with its value. Fighters can join another ally's fight and add their value, the only stacking. A Mage fights every Vermin in the room at once. A Rogue flips a face-down Bandit before you commit and still fights. A Cleric can heal you for its value or restore a wounded ally in place of fighting, and Undead it kills do not rise.
 - Jokers get figured out last. Nish sees them as wild cards you draw with varying good or bad effects, as in the game today.
 - Open, in Nish's words: party health, and "how do cards get used and dissapate and when".
 

@@ -10,12 +10,13 @@
   "type": "Beast",
   "stock": false,
   "answeredBy": "Fighter",
-  "rules": "Left alone: 2 harm, and one ally is webbed and misses the next room.",
+  "rules": "An ally who falls short against it misses the next room.",
   "prize": "Silk. One item guards for 1 more.",
   "flavour": "Patient in a way warm things are not.",
   "status": "provisional",
   "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
   "art": {
     "subject": "a hound-sized spider descending on a thread above a web strung with husks"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

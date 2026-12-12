@@ -10,13 +10,15 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
-    "guard"
+    "fight",
+    "join"
   ],
-  "rules": "Answers for 11. In the room where they join, every ally guards.",
+  "rules": "Fights for 11. Join. Every other ally in the room fights for 1 more.",
   "flavour": "Where the banner stands, the line stands.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a knight-captain on foot holding a tall swallow-tailed war banner in one hand and a sword in the other, cloak blown back"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,7 +10,7 @@
   "type": "Legend",
   "stock": true,
   "answeredBy": "Rogue",
-  "rules": "Enters face down. Takes half your gold when flipped. Needs answers from two classes.",
+  "rules": "Face down. Takes half your gold when flipped. Takes two allies to fight.",
   "prize": "Choose a legendary relic, and your gold back.",
   "flavour": "He does not rob travellers. He robs roads.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "an armoured noble in a fur mantle standing before a toll gate, a mailed fist resting on a great sword"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

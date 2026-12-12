@@ -10,14 +10,15 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer",
+    "fight",
     "mend"
   ],
-  "rules": "Answers for 7. Mend 3, or bring back one spent item.",
+  "rules": "Fights for 7. Mend. When he mends, also bring back one spent item.",
   "flavour": "Walks everywhere and is welcome most places.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a stout barefoot friar in a rope-belted habit with a walking staff and a satchel, one hand raised in greeting"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

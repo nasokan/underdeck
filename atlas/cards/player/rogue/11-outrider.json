@@ -10,9 +10,10 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
+    "fight",
     "scout"
   ],
-  "rules": "Answers for 11. Scout 1. Takes one prize in each room before any answers.",
+  "rules": "Fights for 11. Scout. See the whole next room before you choose who carries over.",
   "flavour": "Always a mile ahead and never surprised.",
   "status": "provisional",
   "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
@@ -20,5 +21,6 @@
     "subject": "a lean masked scout in a wide-brimmed hat and long riding coat, a crossbow slung on the back, one hand shading the eyes"
   },
   "formerly": "The Highwayman",
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

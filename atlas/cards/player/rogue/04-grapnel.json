@@ -12,12 +12,13 @@
   "verbs": [
     "play"
   ],
-  "rules": "Pass a Trap without springing it. You do not take its prize.",
+  "rules": "Play. Skip one monster. You do not take its prize.",
   "flavour": "Over is usually safer than through.",
   "status": "provisional",
   "basis": "Nish said the name Grapnel is fine (December 12). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a three-pronged grappling hook with a coil of knotted rope"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

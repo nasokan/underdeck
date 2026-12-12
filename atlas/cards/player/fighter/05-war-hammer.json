@@ -12,11 +12,12 @@
   "verbs": [
     "equip"
   ],
-  "rules": "Equip. The bearer counts 5 more against Beasts and Locks.",
+  "rules": "Equip. The bearer fights for 5 more against Beasts.",
   "flavour": "Some doors only open one way.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a heavy long-handled war hammer with a square face and a back spike, standing head-down on flagstones"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

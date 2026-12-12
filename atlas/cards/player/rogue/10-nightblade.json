@@ -10,14 +10,16 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "scout"
   ],
-  "rules": "Answers for 10. Counts in full against any card you have scouted.",
+  "rules": "Fights for 10. Scout. Fights for 3 more against a card she flipped.",
   "flavour": "You will not hear the second step either.",
   "status": "provisional",
   "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a masked figure in dark fitted leathers poised on a rooftop beam with two curved knives, cloak trailing"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,14 +10,16 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "scout"
   ],
-  "rules": "Answers for 12. Locks of 10 or less open when she joins a room.",
+  "rules": "Fights for 12. Scout. Every Bandit in her room enters face up.",
   "flavour": "Every door in the city owes her a favour.",
   "status": "provisional",
   "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "an elegant woman in a high-collared dark gown wearing a great ring of mismatched keys like a chatelaine, one key raised"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

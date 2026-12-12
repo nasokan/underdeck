@@ -12,11 +12,12 @@
   "verbs": [
     "play"
   ],
-  "rules": "Counts 6 against an Affliction, or 3 against anything else. Then it is spent.",
+  "rules": "Play. An Undead counts 6 less this room, or any other monster 3 less.",
   "flavour": "Blessed at dawn, needed by dusk.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a small stoppered glass flask of clear water with a plain cord, standing in a shaft of light"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

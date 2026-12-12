@@ -16,7 +16,7 @@
   "type": "Bandit",
   "stock": true,
   "answeredBy": "Rogue",
-  "rules": "Enters face down. Hits one ally for its value if anyone but a Rogue flips it.",
+  "rules": "Face down. If you fall short, you take the gap. You cannot wound the ally instead.",
   "prize": "A good knife. An item worth 3.",
   "flavour": "Smiles first. That is the warning.",
   "status": "provisional",
@@ -24,5 +24,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a lean scarred cutthroat leaning in a doorway with a knife half hidden behind the back"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

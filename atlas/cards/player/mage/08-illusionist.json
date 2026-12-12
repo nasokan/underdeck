@@ -10,13 +10,15 @@
   "type": "Person",
   "stock": false,
   "verbs": [
-    "answer"
+    "fight",
+    "burn"
   ],
-  "rules": "Answers for 8. One dungeon card strikes a decoy this room and does no harm.",
+  "rules": "Fights for 8. Burn. Once a room, a fight that falls short costs nothing.",
   "flavour": "The one you hit was never the one talking.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a slender mage in a patterned cloak surrounded by three fading copies of themself, one hand making a gesture"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,12 +10,13 @@
   "type": "Lord of Undead",
   "stock": true,
   "answeredBy": "Cleric",
-  "rules": "Rise. Each turn, raises one beaten Undead on this floor.",
+  "rules": "Rise. Each room he stands, he raises one beaten Undead.",
   "prize": "Choose a rare relic.",
   "flavour": "Death was a door. He kept the key.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a withered robed sorcerer-corpse in a tall ceremonial headdress, hollow eyes, a long staff"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

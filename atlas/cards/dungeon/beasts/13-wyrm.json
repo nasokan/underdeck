@@ -10,12 +10,13 @@
   "type": "Lord of Beasts",
   "stock": true,
   "answeredBy": "Fighter",
-  "rules": "Hits for 13. You cannot leave the room until it is answered.",
+  "rules": "You cannot leave the room until it is beaten.",
   "prize": "Choose a rare relic.",
   "flavour": "All coil and appetite.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a huge wingless serpent-dragon coiled through a row of stone arches"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

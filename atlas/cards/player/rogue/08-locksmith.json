@@ -10,9 +10,10 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "scout"
   ],
-  "rules": "Answers for 8. Counts 2 more against Locks.",
+  "rules": "Fights for 8. Scout. A Bandit he beats gives its prize twice.",
   "flavour": "Considers a door a suggestion.",
   "status": "provisional",
   "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
@@ -20,5 +21,6 @@
     "subject": "a nimble locksmith in soft boots working a lock on an iron-bound door, a ring of picks at the belt"
   },
   "formerly": "Burglar",
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

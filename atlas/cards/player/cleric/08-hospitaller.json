@@ -10,15 +10,15 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer",
-    "guard",
+    "fight",
     "mend"
   ],
-  "rules": "Answers for 8. Guard. Mend 2 after guarding.",
+  "rules": "Fights for 8. Mend. Can mend and still fight for 4.",
   "flavour": "Binds the wound with one hand and holds the door with the other.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "an armoured healer in a mail coat and plain tabard kneeling to bind a wound, a shield slung on the back"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

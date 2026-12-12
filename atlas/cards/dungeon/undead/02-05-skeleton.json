@@ -16,12 +16,13 @@
   "type": "Undead",
   "stock": true,
   "answeredBy": "Cleric",
-  "rules": "Mending counts as harm against it.",
+  "rules": "A Cleric's heal can be turned on it as damage.",
   "prize": "Grave goods worth its value in gold.",
   "flavour": "It lies down between rooms out of habit.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a skeleton in rotted mail pulling itself up from a shallow grave with a rusted sword"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }
