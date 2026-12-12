@@ -1,0 +1,40 @@
+// Scripted playthroughs of the delve. Usage: npm run delve:sim -- [runs] [knob=value ...] [--naive]
+// Example: npm run delve:sim -- 2000 beastBonus=2 rooms=10
+import { Cfg, DEFAULTS, KIND, Suit, newDelve } from '../src/delve/rules';
+import { choose, chooseNaive, playOut } from './delve-policy';
+
+const args = process.argv.slice(2);
+const runs = Number(args.find(a => /^\d+$/.test(a)) ?? 2000);
+const naive = args.includes('--naive');
+const cfg: Partial<Cfg> = {};
+for (const a of args.filter(x => x.includes('='))) {
+  const [k, v] = a.split('=');
+  if (!(k in DEFAULTS)) throw new Error(`unknown knob ${k}`);
+  (cfg as Record<string, unknown>)[k] = v.includes(',') ? v.split(',').map(Number) : Number(v);
+}
+
+export function report(runs: number, cfg: Partial<Cfg>, naive = false) {
+  const res = Array.from({ length: runs }, (_, i) => playOut(newDelve(`DELVE${i}`, cfg), naive ? chooseNaive : choose));
+  const c = { ...DEFAULTS, ...cfg };
+  const won = res.filter(g => g.over === 'won');
+  const avg = (f: (g: (typeof res)[number]) => number, of = res) => (of.length ? of.reduce((n, g) => n + f(g), 0) / of.length : 0);
+  const deaths = Array.from({ length: c.rooms }, (_, i) => res.filter(g => g.over === 'dead' && g.room === i + 1).length);
+  const dmg = (s: Suit) => avg(g => g.stats.dmg[s]);
+  return {
+    win: won.length / runs, deaths,
+    hpWon: avg(g => g.hp, won), close: won.filter(g => g.hp <= 5).length / Math.max(1, won.length),
+    wounds: avg(g => g.stats.wounds), healed: avg(g => g.stats.healed), reshuffles: avg(g => g.stats.reshuffles),
+    rose: avg(g => g.stats.rose), leftover: avg(g => g.stats.leftover),
+    dmg: Object.fromEntries((['S', 'C', 'D', 'H'] as Suit[]).map(s => [KIND[s], +dmg(s).toFixed(1)])),
+  };
+}
+
+if (process.argv[1]?.endsWith('delve-sim.ts')) {
+  const r = report(runs, cfg, naive);
+  const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+  console.log(`${runs} ${naive ? 'naive' : 'planner'} delves${Object.keys(cfg).length ? ' with ' + JSON.stringify(cfg) : ''}`);
+  console.log(`  won: ${pct(r.win)}   health left when winning: ${r.hpWon.toFixed(1)}   wins at 5 health or less: ${pct(r.close)}`);
+  console.log(`  deaths by room: ${r.deaths.map((n, i) => `${i + 1}:${pct(n / runs)}`).join('  ')}`);
+  console.log(`  per delve: wounds ${r.wounds.toFixed(1)}, healed ${r.healed.toFixed(1)}, reshuffles ${r.reshuffles.toFixed(2)}, Undead risen ${r.rose.toFixed(1)}, hits from monsters left standing ${r.leftover.toFixed(1)}`);
+  console.log(`  damage taken by type: ${JSON.stringify(r.dmg)}`);
+}

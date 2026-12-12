@@ -72,3 +72,7 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 - `rulesVersion` is 3; v2 saves must keep loading (`migrateGame`). Extra localStorage keys: `underdeck-codex-v1`, `underdeck-hints-v1`, `underdeck-sound-v1`.
 - Hints are one-line margin notes shown once each. Do not grow them into a tutorial mode.
 - The planner's curio ranks are deliberately below the common Glory engines; see docs/PLAYTEST.md before changing them or `LATE_GROWTH`.
+
+## The Delve (dungeon mode prototype)
+- Separate page `delve.html`, code in `src/delve/`, rules pure in `src/delve/rules.ts` with knobs on `Cfg`. See [docs/DELVE.md](docs/DELVE.md) for what Nish decided, what is a default, and the balance numbers.
+- Change a default only with `npm run delve:sim` evidence, and keep the scripted player blind to face-down Bandits and the draw.
