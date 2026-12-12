@@ -45,3 +45,12 @@ Findings to weigh:
 - Monsters left standing do most of the damage (20 a delve), because items cannot fight. The people floor in the party is the biggest single lever.
 - A wound gets cheaper as the delve goes on and is free in the last room, since the card would not have come back anyway.
 - The planner is a careful player with no foresight past the room. Treat 63% as a ceiling for a first-time human.
+
+## Look and feel
+The screen is laid out like the cards. The dungeon is a black field, your side is a sheet of bone paper, and one red and one blue do all the colour work: red is harm and health, blue is help (a join, a safe pick).
+- **One screen a turn.** Card width comes from the window's height as well as its width (`--cw` in `delve.css`), so monsters, your cards and the buttons fit without scrolling from about 600px tall, at the 750px side pane and on a phone.
+- **Nothing is a clean vector box.** Frames, slips and the paper edge are drawn through the `#ink0` to `#ink2` SVG filters added in `ui.ts`, so lines wobble like a pressed edge and neighbours differ. A print grain sits over the whole page. Cards sit a fraction of a degree off square.
+- **Health** is a row of mail rings that break. **The route** is a run of arches. **The rubric** (the line with the red paragraph mark) always says what a tap will do, and under it what just happened, using card names.
+- **Outcomes are stamped on the monster** before you commit: Wins, Short by 3, Unknown.
+- Rank and suit sit straight on the art, in the suit colour on bare paper or in bone with a dark edge where colour runs under them (`field` in `gen/art.json`).
+- Ruled out: boxed stat tiles, a coloured bar down the left of a callout, hard offset shadows, glows, rounded panels, tick emoji, all-caps labels.

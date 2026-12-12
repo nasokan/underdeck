@@ -53,8 +53,15 @@ export interface Delve {
 export const isItem = (a: Ally) => a.v <= 5 || a.v === 14;
 export const isPerson = (a: Ally) => !isItem(a);
 
+/** How the log names cards. The screen swaps in the atlas names; rules and tests keep the plain ones. */
+export const naming = {
+  ally: (a: Ally): string => `${CLASS[a.suit]} ${rank(a.v)}`,
+  mon: (m: Monster): string => `the ${KIND[m.suit]} ${rank(m.v)}`,
+};
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+
 const RANK: Record<number, string> = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
-export const rank = (v: number) => RANK[v] ?? String(v);
+export function rank(v: number): string { return RANK[v] ?? String(v); }
 
 /** What a monster counts for right now. A face-down Bandit still has a strength; the UI must not show it. */
 export function strength(g: Delve, m: Monster): number {
@@ -107,9 +114,9 @@ export function newDelve(seed: string, cfg: Partial<Cfg> = {}): Delve {
 
 function hurt(g: Delve, n: number, by: Monster, why: string) {
   if (n <= 0) return;
-  g.hp -= n;
+  g.hp = Math.max(0, g.hp - n);
   g.stats.dmg[by.suit] += n;
-  if (g.hp <= 0 && !g.over) { g.hp = 0; g.over = 'dead'; g.cause = why; }
+  if (g.hp <= 0 && !g.over) { g.over = 'dead'; g.cause = why; }
 }
 
 function deal(g: Delve, carry: Ally | null) {
@@ -183,16 +190,16 @@ export function fight(g: Delve, leadId: number, monsterId: number, joinIds: numb
   g.monsters.push(...risen);
   g.stats.rose += risen.length;
   joins.forEach(a => spend(g, a!));
-  const names = targets.length > 1 ? `${targets.length} Vermin` : `the ${KIND[m.suit]} ${rank(m.v)}`;
+  const names = targets.length > 1 ? `${targets.length} Vermin` : naming.mon(m);
   if (gap > 0) {
     g.allies = g.allies.filter(x => x !== lead);
     g.pending = { leadId: lead.id, lead, gap };
     // Remember who struck, for the damage tally and the cause of death.
     (g.pending as Pending & { by: Monster }).by = m;
-    g.log.push(`${CLASS[lead.suit]} ${rank(lead.v)} fell ${gap} short of ${names}.`);
+    g.log.push(`${cap(naming.ally(lead))} fell ${gap} short of ${names}.`);
   } else {
     spend(g, lead);
-    g.log.push(`${CLASS[lead.suit]} ${rank(lead.v)} beat ${names}.`);
+    g.log.push(`${cap(naming.ally(lead))} beat ${names}.`);
   }
   if (risen.length) g.log.push(risen.length > 1 ? 'The Undead rise again at half strength.' : 'The Undead rises again at half strength.');
   return true;
@@ -206,10 +213,10 @@ export function settle(g: Delve, take: 'damage' | 'wound'): boolean {
   if (take === 'wound') {
     g.wounded.push(p.lead);
     g.stats.wounds++;
-    g.log.push(`${CLASS[p.lead.suit]} ${rank(p.lead.v)} took the blow and is wounded.`);
+    g.log.push(`${cap(naming.ally(p.lead))} took the blow and is wounded.`);
   } else {
     g.discard.push(p.lead);
-    hurt(g, p.gap, p.by, `Killed in room ${g.room}, ${p.gap} short against ${KIND[p.by.suit] === 'Vermin' ? 'Vermin' : `the ${KIND[p.by.suit]} ${rank(p.by.v)}`}.`);
+    hurt(g, p.gap, p.by, `Killed in room ${g.room}, ${p.gap} short against ${naming.mon(p.by)}.`);
     g.log.push(`You took ${p.gap} damage.`);
   }
   return true;
@@ -222,7 +229,7 @@ export function flip(g: Delve, rogueId: number, monsterId: number): boolean {
   if (!a || !m || a.suit !== 'C' || !isPerson(a) || !m.hidden || g.flipped.includes(a.id)) return false;
   m.hidden = false;
   g.flipped.push(a.id);
-  g.log.push(`Rogue ${rank(a.v)} turned up the Bandit ${rank(m.v)}.`);
+  g.log.push(`${cap(naming.ally(a))} turned up ${naming.mon(m)}.`);
   return true;
 }
 
@@ -236,19 +243,19 @@ export function useItem(g: Delve, itemId: number, monsterId?: number): boolean {
   if (a.suit === 'H') {
     const n = Math.min(a.v, g.cfg.health - g.hp);
     g.hp += n; g.stats.healed += n;
-    g.log.push(`Cleric item ${rank(a.v)} healed you for ${n}.`);
+    g.log.push(`${cap(naming.ally(a))} healed you for ${n}.`);
   } else if (a.suit === 'D') {
     const vermin = g.monsters.filter(m => m.suit === 'D');
     if (!vermin.length) return false;
     vermin.forEach(m => { m.weak += a.v; });
     vermin.filter(m => m.v - m.weak <= 0).forEach(m => fell(g, m));
-    g.log.push(`Mage item ${rank(a.v)} burned every Vermin for ${a.v}.`);
+    g.log.push(`${cap(naming.ally(a))} burned every Vermin for ${a.v}.`);
   } else if (a.suit === 'C') {
     const m = monsterId === undefined ? undefined : mon(g, monsterId);
     if (!m || m.suit !== 'C') return false;
     m.hidden = false; m.weak += a.v;
     if (m.v - m.weak <= 0) fell(g, m);
-    g.log.push(`Rogue item ${rank(a.v)} turned up the Bandit ${rank(m.v)} and cut it down by ${a.v}.`);
+    g.log.push(`${cap(naming.ally(a))} turned up ${naming.mon(m)} and cut it down by ${a.v}.`);
   } else return false;
   spend(g, a);
   return true;
@@ -262,13 +269,13 @@ export function tend(g: Delve, clericId: number, what: 'heal' | 'restore'): bool
   if (what === 'heal') {
     const n = Math.min(a.v, g.cfg.healCap, g.cfg.health - g.hp);
     g.hp += n; g.stats.healed += n;
-    g.log.push(`Cleric ${rank(a.v)} healed you for ${n}.`);
+    g.log.push(`${cap(naming.ally(a))} healed you for ${n}.`);
   } else {
     if (!g.wounded.length) return false;
     const w = g.wounded.reduce((b, x) => (x.v > b.v ? x : b));
     g.wounded = g.wounded.filter(x => x !== w);
     g.discard.push(w);
-    g.log.push(`Cleric ${rank(a.v)} restored ${CLASS[w.suit]} ${rank(w.v)}.`);
+    g.log.push(`${cap(naming.ally(a))} restored ${naming.ally(w)}.`);
   }
   spend(g, a);
   return true;
@@ -283,8 +290,8 @@ export function leave(g: Delve, carryId: number | null = null): boolean {
   const strs = g.monsters.map(m => strength(g, m));
   g.monsters.forEach((m, i) => {
     m.hidden = false;
-    if (strs[i] > 0) { g.stats.leftover += strs[i]; g.log.push(`The ${KIND[m.suit]} ${rank(m.v)} hit you for ${strs[i]} as you left.`); }
-    hurt(g, strs[i], m, `Killed in room ${g.room} by the ${KIND[m.suit]} ${rank(m.v)} you left standing.`);
+    if (strs[i] > 0) { g.stats.leftover += strs[i]; g.log.push(`${cap(naming.mon(m))} hit you for ${strs[i]} as you left.`); }
+    hurt(g, strs[i], m, `Killed in room ${g.room} by ${naming.mon(m)}, left standing.`);
   });
   if (g.over) return true;
   g.monsters = [];

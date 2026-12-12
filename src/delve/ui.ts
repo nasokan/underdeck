@@ -3,7 +3,7 @@ import cardsJson from './gen/cards.json';
 import artJson from './gen/art.json';
 import { randomSeed } from '../rng';
 import {
-  Ally, CLASS, Delve, KIND, Monster, Suit, canJoin, fight, flip, isItem, isPerson, leave, newDelve, preview, rank, settle, strength, tend, useItem,
+  Ally, CLASS, Delve, KIND, Monster, Suit, canJoin, fight, flip, isItem, isPerson, leave, naming, newDelve, preview, rank, settle, strength, tend, useItem,
 } from './rules';
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
@@ -223,38 +223,37 @@ function endSheet(): string {
 
 function render() {
   const app = document.getElementById('app')!;
-  const hurtNow = G.hp < lastHp;
+  const was = lastHp;
   lastHp = G.hp;
-  const pips = Array.from({ length: G.cfg.rooms }, (_, i) => `<i class="${i + 1 < G.room || G.over === 'won' ? 'done' : i + 1 === G.room ? 'now' : ''}"></i>`).join('');
-  const head = `<header class="top">
+  const arches = Array.from({ length: G.cfg.rooms }, (_, i) => `<i class="${i + 1 < G.room || G.over === 'won' ? 'done' : i + 1 === G.room ? 'now' : ''}"></i>`).join('');
+  // Health is a row of mail rings. Rings lost on this turn break with a flash.
+  const rings = Array.from({ length: G.cfg.health }, (_, i) => `<i class="${i < G.hp ? '' : i < was ? 'lost now' : 'lost'}"></i>`).join('');
+  const wounded = G.wounded.length ? `<span class="warn" title="${esc(G.wounded.map(allyName).join(', '))}"><b>${G.wounded.length}</b> wounded</span>` : '<span><b>0</b> wounded</span>';
+  const head = `<header class="mast">
     <h1>The Delve</h1>
-    <div class="where"><span>Room ${Math.min(G.room, G.cfg.rooms)} of ${G.cfg.rooms}</span><span class="pips" aria-hidden="true">${pips}</span></div>
+    <div class="where"><span class="arches" aria-hidden="true">${arches}</span><span>Room ${Math.min(G.room, G.cfg.rooms)} of ${G.cfg.rooms}</span></div>
     <div class="tools"><button class="link" data-act="rules">Rules</button><button class="link" data-act="abandon">${abandon ? 'Tap again to restart' : 'New delve'}</button></div>
   </header>
-  <div class="vitals${hurtNow ? ' hit' : ''}">
-    <div class="hp" role="img" aria-label="Health ${G.hp} of ${G.cfg.health}"><b>${G.hp}</b><span>health</span><div class="bar"><i style="width:${(G.hp / G.cfg.health) * 100}%"></i></div></div>
-    <div class="stat"><b>${G.deck.length}</b><span>in deck</span></div>
-    <div class="stat"><b>${G.discard.length}</b><span>spent</span></div>
-    <div class="stat${G.wounded.length ? ' warn' : ''}"><b>${G.wounded.length}</b><span>wounded</span></div>
-    <div class="stat"><b>${G.gold}</b><span>gold</span></div>
+  <div class="life${G.hp < was ? ' hit' : ''}">
+    <div class="hp" role="img" aria-label="Health ${G.hp} of ${G.cfg.health}"><b>${G.hp}</b><span class="mail">${rings}</span></div>
+    <div class="ledger"><span><b>${G.deck.length}</b> in deck</span><span><b>${G.discard.length}</b> spent</span>${wounded}<span><b>${G.gold}</b> gold</span></div>
   </div>`;
   let body: string;
   if (G.over) body = endSheet();
   else {
     const c = chips();
-    const wounded = G.wounded.length ? `<p class="wounded">Wounded: ${G.wounded.map(w => `${esc(allyName(w))} ${rank(w.v)}${GLYPH[w.suit]}`).join(', ')}</p>` : '';
+    const last = G.log[G.log.length - 1];
+    const empty = Array.from({ length: Math.max(0, G.cfg.monstersPerRoom - G.monsters.length) }, () => '<div class="slot" aria-hidden="true"><span>Beaten</span></div>').join('');
     body = `<section class="dungeon" aria-label="Monsters in this room">
-      <div class="row mons">${G.monsters.map(m => monCard(m, c.get(m.id) ?? '')).join('') || '<p class="clear">The room is clear.</p>'}</div>
+      <div class="row mons">${G.monsters.map(m => monCard(m, c.get(m.id) ?? '')).join('')}${empty}</div>
     </section>
-    <p class="hint${nudge ? ' nudge' : ''}" aria-live="polite">${hint()}</p>
     <section class="party" aria-label="Your cards">
+      <div class="rubric${nudge ? ' nudge' : ''}" aria-live="polite"><p class="do">${hint()}</p>${last && !G.pending ? `<p class="was">${esc(last)}</p>` : ''}</div>
       <div class="row allies">${G.allies.map(a => allyCard(a)).join('') || '<p class="clear">No cards left in this room.</p>'}</div>
       ${actions()}
-      ${wounded}
-    </section>
-    <ol class="log" aria-label="What just happened">${G.log.slice(-3).reverse().map(l => `<li>${esc(l)}</li>`).join('')}</ol>`;
+    </section>`;
   }
-  app.innerHTML = `<div class="delve">${head}${body}</div>${modal === 'rules' ? rules() : modal === 'carry' ? carrySheet() : ''}`;
+  app.innerHTML = `<div class="delve${G.over ? ' is-over' : ''}">${head}${body}</div>${modal === 'rules' ? rules() : modal === 'carry' ? carrySheet() : ''}`;
   if (modal) (app.querySelector('.sheet .btn') as HTMLElement | null)?.focus();
   nudge = '';
 }
@@ -316,6 +315,11 @@ function onClick(e: Event) {
 }
 
 export function boot() {
+  naming.ally = allyName;
+  naming.mon = m => { const n = monName(m); return n.startsWith('The ') ? n : `the ${n}`; };
+  // Ink filters: borders drawn through these wobble like a pressed line, with three seeds so neighbours differ.
+  document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" aria-hidden="true" style="position:absolute">${[3, 11, 27].map((seed, i) =>
+    `<filter id="ink${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')}</svg>`);
   const css = Object.entries(ART.img).map(([k, d]) => `.art-${k} .art{background-image:url(${d})}`).join('\n');
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   try {
