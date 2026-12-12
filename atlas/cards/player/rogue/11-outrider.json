@@ -1,0 +1,23 @@
+{
+  "id": "p-CJ-outrider",
+  "name": "The Outrider",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "J",
+  "value": 11,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "scout"
+  ],
+  "rules": "Answers for 11. Scout 1. Takes one prize in each room before any answers.",
+  "flavour": "Always a mile ahead and never surprised.",
+  "status": "provisional",
+  "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
+  "art": {
+    "subject": "a lean masked scout in a wide-brimmed hat and long riding coat, a crossbow slung on the back, one hand shading the eyes"
+  },
+  "formerly": "The Highwayman"
+}

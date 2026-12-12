@@ -1,0 +1,23 @@
+{
+  "id": "p-C8-locksmith",
+  "name": "Locksmith",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "8",
+  "value": 8,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "answer"
+  ],
+  "rules": "Answers for 8. Counts 2 more against Locks.",
+  "flavour": "Considers a door a suggestion.",
+  "status": "provisional",
+  "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
+  "art": {
+    "subject": "a nimble locksmith in soft boots working a lock on an iron-bound door, a ring of picks at the belt"
+  },
+  "formerly": "Burglar"
+}

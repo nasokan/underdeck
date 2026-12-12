@@ -673,8 +673,8 @@
    "file": "atlas/cards/player/rogue/05-smoke-pot.json"
   },
   {
-   "id": "p-C6-cutpurse",
-   "name": "Cutpurse",
+   "id": "p-C6-urchin",
+   "name": "Urchin",
    "deck": "player",
    "suit": "C",
    "faction": "Rogue",
@@ -689,14 +689,15 @@
    "rules": "Answers for 6. Takes the prize from one dungeon card of 6 or less without answering it.",
    "flavour": "You had it a moment ago.",
    "status": "provisional",
-   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+   "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
    "art": {
     "subject": "a slight hooded youth slipping through a crowd with a small knife and a cut purse-string in hand, glancing back",
-    "image": "atlas/art/player/rogue/06-cutpurse.png",
+    "image": "atlas/art/player/rogue/06-urchin.png",
     "hasImage": false,
     "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. One figure shown three-quarter length, mid-task, turned a little to one side. A working professional, not a celebrity. Subject: a slight hooded youth slipping through a crowd with a small knife and a cut purse-string in hand, glancing back. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
    },
-   "file": "atlas/cards/player/rogue/06-cutpurse.json"
+   "formerly": "Cutpurse",
+   "file": "atlas/cards/player/rogue/06-urchin.json"
   },
   {
    "id": "p-C7-lookout",
@@ -725,8 +726,8 @@
    "file": "atlas/cards/player/rogue/07-lookout.json"
   },
   {
-   "id": "p-C8-burglar",
-   "name": "Burglar",
+   "id": "p-C8-locksmith",
+   "name": "Locksmith",
    "deck": "player",
    "suit": "C",
    "faction": "Rogue",
@@ -741,15 +742,16 @@
    "rules": "Answers for 8. Counts 2 more against Locks.",
    "flavour": "Considers a door a suggestion.",
    "status": "provisional",
-   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+   "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
    "art": {
-    "subject": "a nimble burglar in soft boots working a lock on an iron-bound door, a sack over one shoulder",
-    "image": "atlas/art/player/rogue/08-burglar.png",
+    "subject": "a nimble locksmith in soft boots working a lock on an iron-bound door, a ring of picks at the belt",
+    "image": "atlas/art/player/rogue/08-locksmith.png",
     "hasImage": true,
-    "thumb": "art/player/rogue/08-burglar.jpg",
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. One figure shown three-quarter length, mid-task, turned a little to one side. A working professional, not a celebrity. Subject: a nimble burglar in soft boots working a lock on an iron-bound door, a sack over one shoulder. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
+    "thumb": "art/player/rogue/08-locksmith.jpg",
+    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. One figure shown three-quarter length, mid-task, turned a little to one side. A working professional, not a celebrity. Subject: a nimble locksmith in soft boots working a lock on an iron-bound door, a ring of picks at the belt. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
    },
-   "file": "atlas/cards/player/rogue/08-burglar.json"
+   "formerly": "Burglar",
+   "file": "atlas/cards/player/rogue/08-locksmith.json"
   },
   {
    "id": "p-C9-trapsmith",
@@ -830,8 +832,8 @@
    "file": "atlas/cards/player/rogue/10-nightblade.json"
   },
   {
-   "id": "p-CJ-highwayman",
-   "name": "The Highwayman",
+   "id": "p-CJ-outrider",
+   "name": "The Outrider",
    "deck": "player",
    "suit": "C",
    "faction": "Rogue",
@@ -844,16 +846,17 @@
     "scout"
    ],
    "rules": "Answers for 11. Scout 1. Takes one prize in each room before any answers.",
-   "flavour": "Polite, punctual and entirely without mercy.",
+   "flavour": "Always a mile ahead and never surprised.",
    "status": "provisional",
-   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+   "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
    "art": {
-    "subject": "a dashing masked rider on foot in a wide-brimmed hat and long coat, a crossbow levelled, a strongbox at their feet",
-    "image": "atlas/art/player/rogue/11-highwayman.png",
+    "subject": "a lean masked scout in a wide-brimmed hat and long riding coat, a crossbow slung on the back, one hand shading the eyes",
+    "image": "atlas/art/player/rogue/11-outrider.png",
     "hasImage": false,
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. One full-length figure in a commanding pose that fills the frame, richer dress and gear than the ordinary ranks, a low viewpoint so they loom slightly. Subject: a dashing masked rider on foot in a wide-brimmed hat and long coat, a crossbow levelled, a strongbox at their feet. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
+    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. One full-length figure in a commanding pose that fills the frame, richer dress and gear than the ordinary ranks, a low viewpoint so they loom slightly. Subject: a lean masked scout in a wide-brimmed hat and long riding coat, a crossbow slung on the back, one hand shading the eyes. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
    },
-   "file": "atlas/cards/player/rogue/11-highwayman.json"
+   "formerly": "The Highwayman",
+   "file": "atlas/cards/player/rogue/11-outrider.json"
   },
   {
    "id": "p-CQ-mistress-of-keys",
@@ -882,8 +885,8 @@
    "file": "atlas/cards/player/rogue/12-mistress-of-keys.json"
   },
   {
-   "id": "p-CK-guildmaster",
-   "name": "The Guildmaster",
+   "id": "p-CK-spymaster",
+   "name": "The Spymaster",
    "deck": "player",
    "suit": "C",
    "faction": "Rogue",
@@ -896,16 +899,17 @@
     "scout"
    ],
    "rules": "Answers for 13. At the start of each room, every Rogue in the party scouts 1.",
-   "flavour": "Nothing is stolen in this city without his blessing.",
+   "flavour": "Nothing happens in this city that he did not hear first.",
    "status": "provisional",
-   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+   "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
    "art": {
     "subject": "a heavyset shrewd man in rich dark robes seated on a plain chair, ringed fingers steepled, shadowed attendants behind",
-    "image": "atlas/art/player/rogue/13-guildmaster.png",
+    "image": "atlas/art/player/rogue/13-spymaster.png",
     "hasImage": false,
     "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. One full-length figure in a commanding pose that fills the frame, richer dress and gear than the ordinary ranks, a low viewpoint so they loom slightly. Subject: a heavyset shrewd man in rich dark robes seated on a plain chair, ringed fingers steepled, shadowed attendants behind. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
    },
-   "file": "atlas/cards/player/rogue/13-guildmaster.json"
+   "formerly": "The Guildmaster",
+   "file": "atlas/cards/player/rogue/13-spymaster.json"
   },
   {
    "id": "p-CA-skeleton-key",

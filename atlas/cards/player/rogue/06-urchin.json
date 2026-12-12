@@ -1,6 +1,6 @@
 {
-  "id": "p-C6-cutpurse",
-  "name": "Cutpurse",
+  "id": "p-C6-urchin",
+  "name": "Urchin",
   "deck": "player",
   "suit": "C",
   "faction": "Rogue",
@@ -15,8 +15,9 @@
   "rules": "Answers for 6. Takes the prize from one dungeon card of 6 or less without answering it.",
   "flavour": "You had it a moment ago.",
   "status": "provisional",
-  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "basis": "Renamed so no Rogue card shares a name or meaning with a Bandit rank (Nish's rule). The new name is a proposal Nish has not seen.",
   "art": {
     "subject": "a slight hooded youth slipping through a crowd with a small knife and a cut purse-string in hand, glancing back"
-  }
+  },
+  "formerly": "Cutpurse"
 }

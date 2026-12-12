@@ -23,6 +23,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - The Cleric-matched type is named Undead.
 - Nish liked: Undead keep a rise rule, Beasts are single big hitters, and Underdeck's Pack rule moves to the swarm type.
 - The Rogue-matched type is named Bandits (December 12, replacing Knaves). Knave is one of the ranks within Bandits. Nish also floated Bandit King and Petty Thief as ranks. Their values are not set, and the Bandit mechanic is open: Nish is not sold on them carrying an extra face-down card.
+- Bandit rank names cannot cross over with Rogue card names. Where they do, the Rogue card gets a new name (December 12).
 - Open: the name of the swarm type.
 
 ## Art
