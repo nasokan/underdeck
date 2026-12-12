@@ -15,8 +15,9 @@
   "rules": "Answers for 7. Scout 2.",
   "flavour": "Sees it coming and says so, which is rarer.",
   "status": "provisional",
-  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a wiry figure crouched on a ledge shading their eyes with one hand, a shuttered lantern at their side"
-  }
+  },
+  "nameStatus": "decided"
 }

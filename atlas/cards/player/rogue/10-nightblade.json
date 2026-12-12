@@ -15,8 +15,9 @@
   "rules": "Answers for 10. Counts in full against any card you have scouted.",
   "flavour": "You will not hear the second step either.",
   "status": "provisional",
-  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a masked figure in dark fitted leathers poised on a rooftop beam with two curved knives, cloak trailing"
-  }
+  },
+  "nameStatus": "decided"
 }

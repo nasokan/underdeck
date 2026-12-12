@@ -15,9 +15,10 @@
   "rules": "Answers for 6. Takes the prize from one dungeon card of 6 or less without answering it.",
   "flavour": "The seal is perfect. That is how you know.",
   "status": "provisional",
-  "basis": "The Rogue 6 is open. Cutpurse clashed with the Bandits and Nish rejected Urchin. Forger is a placeholder Nish has not confirmed; Prowler, Fence and Tumbler are alternatives.",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a careful forger at a slanted desk with wax seals, a quill and a half-copied key, checking the work against a candle"
   },
-  "formerly": "Cutpurse"
+  "formerly": "Cutpurse",
+  "nameStatus": "decided"
 }

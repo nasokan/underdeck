@@ -15,8 +15,9 @@
   "rules": "Leave the room without harm. Any prizes not yet taken stay behind.",
   "flavour": "An argument you win by not being there.",
   "status": "provisional",
-  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a round clay pot with a lit fuse, thick smoke curling out of a vent in the lid"
-  }
+  },
+  "nameStatus": "decided"
 }
