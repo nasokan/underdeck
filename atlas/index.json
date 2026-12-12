@@ -595,8 +595,8 @@
    "file": "atlas/cards/player/rogue/03-caltrops.json"
   },
   {
-   "id": "p-C4-grappling-hook",
-   "name": "Grappling Hook",
+   "id": "p-C4-grapnel",
+   "name": "Grapnel",
    "deck": "player",
    "suit": "C",
    "faction": "Rogue",
@@ -611,15 +611,15 @@
    "rules": "Pass a Trap without springing it. You do not take its prize.",
    "flavour": "Over is usually safer than through.",
    "status": "provisional",
-   "basis": "Renamed from Grapnel because Nish asked what a grapnel was. The new name is not confirmed.",
+   "basis": "Nish said the name Grapnel is fine (December 12). Rules text and numbers are still a first proposal.",
    "art": {
     "subject": "a three-pronged grappling hook with a coil of knotted rope",
-    "image": "atlas/art/player/rogue/04-grappling-hook.png",
+    "image": "atlas/art/player/rogue/04-grapnel.png",
     "hasImage": false,
     "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining. A single object shown as a still life, centred, slightly from above, with no hands and no figure. Humble and well used. Subject: a three-pronged grappling hook with a coil of knotted rope. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
    },
-   "formerly": "Grapnel",
-   "file": "atlas/cards/player/rogue/04-grappling-hook.json"
+   "nameStatus": "decided",
+   "file": "atlas/cards/player/rogue/04-grapnel.json"
   },
   {
    "id": "p-C4-poison-vial",

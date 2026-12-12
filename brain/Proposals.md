@@ -7,7 +7,6 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Slots and faces:** the deck is 52 slots, each holding a swappable face.
 - **Swarm type name:** Vermin.
 - **Rogue 6:** Forger as a placeholder for the old Cutpurse, with Prowler, Fence or Tumbler as alternatives.
-- **Grapnel renamed Grappling Hook**, since the old word was unclear.
 - **Bandit mechanic, none confirmed:** the Bandit card itself enters face down; Bandits steal from you; Bandits ambush. Nish doubted the earlier idea of them carrying an extra face-down item.
 - **Superseded:** the earlier mirror of Beasts, Traps and Locks, Hexes and Afflictions. The atlas dungeon cards still use it until the Rogue and swarm types are named. The matching class answers at full strength, any other at half.
 - **Dungeon bands:** 2 to 5 finds and small hazards, 6 to 10 threats, court cards floor lords, the Ace a legend.

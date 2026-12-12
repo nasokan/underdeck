@@ -1,6 +1,6 @@
 {
-  "id": "p-C4-grappling-hook",
-  "name": "Grappling Hook",
+  "id": "p-C4-grapnel",
+  "name": "Grapnel",
   "deck": "player",
   "suit": "C",
   "faction": "Rogue",
@@ -15,9 +15,9 @@
   "rules": "Pass a Trap without springing it. You do not take its prize.",
   "flavour": "Over is usually safer than through.",
   "status": "provisional",
-  "basis": "Renamed from Grapnel because Nish asked what a grapnel was. The new name is not confirmed.",
+  "basis": "Nish said the name Grapnel is fine (December 12). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a three-pronged grappling hook with a coil of knotted rope"
   },
-  "formerly": "Grapnel"
+  "nameStatus": "decided"
 }
