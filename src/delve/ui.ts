@@ -7,7 +7,7 @@ import {
 } from './rules';
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
-const ART = artJson as { of: Record<string, string>; img: Record<string, string> };
+const ART = artJson as { of: Record<string, string>; img: Record<string, string>; field: string[] };
 const SAVE = 'underdeck-delve-v1';
 const SEEN = 'underdeck-delve-rules-seen-v1';
 const GLYPH: Record<Suit, string> = { S: '♠︎', C: '♣︎', D: '♦︎', H: '♥︎' };
@@ -34,7 +34,8 @@ const monName = (m: Monster) => {
   const n = CARDS[`d-${m.suit}-${orig}`]?.name ?? KIND[m.suit];
   return m.risen ? `Risen ${n.replace(/^The /, '')}` : n;
 };
-const artClass = (key: string) => (ART.of[key] ? ` has-art art-${ART.of[key]}` : '');
+// `on-field` marks a player card whose art runs colour or ink under the rank and suit.
+const artClass = (key: string) => (ART.of[key] ? ` has-art art-${ART.of[key]}${ART.field.includes(ART.of[key]) ? ' on-field' : ''}` : '');
 
 function allyCaption(a: Ally): string {
   const item = isItem(a);

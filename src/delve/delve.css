@@ -51,6 +51,8 @@ button:focus-visible { outline: 3px solid var(--blue-lit); outline-offset: 2px; 
 .card .art { position: absolute; inset: 0; background-size: cover; background-position: center; display: block; }
 .card .idx { position: absolute; left: 0; top: 0; width: 30%; height: 32%; padding: 5cqw 0 0 5cqw; display: flex; flex-direction: column; align-items: flex-start; }
 .card .idx b { font-family: var(--index); font-size: 20cqw; line-height: 1; letter-spacing: -.04em; }
+/* The rank and suit sit straight on the art. A thin halo in the card's ground colour keeps them readable over ink or accent. */
+.card .idx b, .card .idx i { -webkit-text-stroke: 3cqw var(--halo); paint-order: stroke fill; }
 .card .idx i { font-style: normal; font-size: 16cqw; line-height: 1.05; }
 .card .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5cqw 5cqw 4.5cqw; display: block; }
 .card .nm { display: block; font-family: var(--title); font-size: max(9.4cqw, 12px); line-height: 1.05; }
@@ -62,7 +64,9 @@ button:focus-visible { outline: 3px solid var(--blue-lit); outline-offset: 2px; 
 .ally .art { background-color: var(--bone); }
 .ally:not(.has-art) .art::before { content: ''; position: absolute; inset: 0; background: var(--acc); clip-path: polygon(46% 0, 100% 0, 100% 78%, 0 100%, 0 62%); }
 .ally:not(.has-art) .big { color: var(--bone); font-family: var(--index); right: 8cqw; top: 22cqw; }
-.ally .idx { background: var(--bone); color: var(--acc); }
+.ally .idx { color: var(--acc); --halo: var(--bone); }
+.ally:not(.has-art) .idx { background: var(--bone); }
+.ally.on-field .idx { color: var(--bone); --halo: var(--ink); }
 .ally .foot { background: var(--bone); border-top: 2px solid var(--ink); }
 .ally.is-item .foot { border-top-style: dashed; }
 .ally.s-S, .ally.s-C { --acc: var(--blue); }
@@ -76,7 +80,8 @@ button:focus-visible { outline: 3px solid var(--blue-lit); outline-offset: 2px; 
 .mon .art { background-color: var(--char); }
 .mon:not(.has-art) .art::before { content: ''; position: absolute; width: 96cqw; height: 96cqw; right: -30cqw; top: 16cqw; border-radius: 50%; background: var(--acc); }
 .mon:not(.has-art) .big { color: var(--bone); right: 9cqw; top: 26cqw; font-size: 58cqw; }
-.mon .idx { background: var(--char); }
+.mon .idx { --halo: var(--char); }
+.mon:not(.has-art) .idx { background: var(--char); }
 .mon .foot { background: var(--char); border-top: 2px solid var(--bone); }
 .mon.s-S, .mon.s-C, .mon.back { --acc: var(--blue); }
 .mon.s-D, .mon.s-H { --acc: var(--red); }
