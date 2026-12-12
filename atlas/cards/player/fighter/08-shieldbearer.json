@@ -1,0 +1,24 @@
+{
+  "id": "p-S8-shieldbearer",
+  "name": "Shieldbearer",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "8",
+  "value": 8,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "join"
+  ],
+  "rules": "Fights for 8. Join. If a fight he joins falls short, he can be wounded in place of the other ally.",
+  "flavour": "Stands where the blow will land.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a broad soldier braced behind a large kite shield, feet set wide, head lowered behind the rim"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

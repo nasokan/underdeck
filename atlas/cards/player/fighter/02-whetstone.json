@@ -1,0 +1,23 @@
+{
+  "id": "p-S2-whetstone",
+  "name": "Whetstone",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "2",
+  "value": 2,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. The bearer fights for 2 more this room.",
+  "flavour": "An edge is a promise you renew every night.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a worn grey whetstone resting on a folded oilcloth beside a small flask of oil, a faint curl of steel filings"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

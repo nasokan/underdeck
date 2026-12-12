@@ -1,0 +1,114 @@
+{
+  "version": 5,
+  "status": "provisional",
+  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Version 5 adds a measured number-and-suit safe zone at Nish's request. Version 4 established red for hearts and diamonds, dark blue for spades and clubs, fewer motifs and more quiet space. Future medieval is a medieval design aesthetic, with no science-fiction world or modern technology. Existing proof illustrations were generated from version 4; the version 5 layout proof applies a separate typeset index over them.",
+  "order": [
+    "style",
+    "motifs",
+    "deck",
+    "band",
+    "subject",
+    "accent",
+    "format",
+    "avoid"
+  ],
+  "style": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery.",
+  "format": "Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture.",
+  "avoid": "No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore.",
+  "decks": {
+    "player": "A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining.",
+    "dungeon": "The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground."
+  },
+  "accents": {
+    "S": {
+      "name": "dark Prussian blue",
+      "hex": "#294f73",
+      "player": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+    },
+    "C": {
+      "name": "dark Prussian blue",
+      "hex": "#294f73",
+      "player": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+    },
+    "D": {
+      "name": "vermilion red",
+      "hex": "#c8372b",
+      "player": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+    },
+    "H": {
+      "name": "vermilion red",
+      "hex": "#c8372b",
+      "player": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
+      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+    }
+  },
+  "bands": {
+    "player": {
+      "item": "A single object shown as a still life, centred, slightly from above, with no hands and no figure. Humble and well used.",
+      "person": "One figure shown three-quarter length, mid-task, turned a little to one side. A working professional, not a celebrity.",
+      "hero": "One full-length figure in a commanding pose that fills the frame, richer dress and gear than the ordinary ranks, a low viewpoint so they loom slightly.",
+      "relic": "A single legendary object, centred and upright, with straight rays behind it like a sunburst. Ancient, simple and unmistakable."
+    },
+    "dungeon": {
+      "hazard": "A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it.",
+      "threat": "One creature or mechanism filling most of the frame, caught in the moment before it acts.",
+      "lord": "A full-length ruler of its kind, looming over the viewer, with lesser versions of its kind small in the shadows.",
+      "legend": "One vast ancient thing dwarfing its surroundings, centred, with straight carved rays behind it like a dark sunburst."
+    }
+  },
+  "direction": "future medieval",
+  "motifs": "Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate.",
+  "type_note": "The number and suit are a separate typeset layer, never generated into the picture. Stack a clear bold rank above a recognisable suit in the protected upper-left zone. Use red/blue index ink on pale player cards and bone index ink on dark dungeon cards. Put an opaque matching deck-ground knockout beneath the index so image texture and future art cannot impair contrast. Decorative blackletter belongs to titles, not the numeric index. See atlas/art/layout/README.md and the reusable proof CSS.",
+  "layout": {
+    "status": "provisional",
+    "coordinate_system": "Fractions of the full 5:7 card width and height; origin is top-left.",
+    "index_safe_zone": {
+      "x": 0,
+      "y": 0,
+      "width": 0.3,
+      "height": 0.32,
+      "pixels_at_1500x2100": [
+        0,
+        0,
+        450,
+        672
+      ]
+    },
+    "index_typesetting": {
+      "left_in_card_widths": 0.05,
+      "top_in_card_widths": 0.05,
+      "width_in_card_widths": 0.24,
+      "rank_font_size_in_card_widths": 0.2,
+      "suit_font_size_in_card_widths": 0.18,
+      "line_height": 1,
+      "font": "Georgia bold with serif fallback; suit glyphs in text presentation",
+      "order": [
+        "rank",
+        "suit"
+      ],
+      "opaque_ground_backing": true
+    },
+    "index_ink": {
+      "player": {
+        "S": "#294f73",
+        "C": "#294f73",
+        "D": "#c8372b",
+        "H": "#c8372b"
+      },
+      "dungeon": "#f1eadc"
+    },
+    "index_ground": {
+      "player": "#f1eadc",
+      "dungeon": "#11151a"
+    },
+    "proof_card_widths_css_px": [
+      250,
+      120,
+      60
+    ],
+    "note": "This defines a proposed card-art integration contract, not a change to live game code. No bottom-right index is assumed by the current atlas."
+  }
+}

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "sim": "tsx scripts/sim.ts",
-    "playtest": "tsx scripts/playtest.ts"
+    "playtest": "tsx scripts/playtest.ts",
+    "atlas": "node scripts/build-atlas.mjs"
   },
   "devDependencies": {
     "@fontsource/germania-one": "^5.3.1",

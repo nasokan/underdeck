@@ -1,0 +1,25 @@
+{
+  "id": "p-C10-nightblade",
+  "name": "Nightblade",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "scout"
+  ],
+  "rules": "Fights for 10. Scout. Fights for 3 more against a card she flipped.",
+  "flavour": "You will not hear the second step either.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a masked figure in dark fitted leathers poised on a rooftop beam with two curved knives, cloak trailing"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

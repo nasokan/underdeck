@@ -1,0 +1,22 @@
+{
+  "id": "d-C8-false-chest",
+  "name": "False Chest",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "8",
+  "value": 8,
+  "band": "threat",
+  "type": "Trap",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "Looks like an Iron Chest until scouted. Opened unscouted: 5 harm.",
+  "prize": "8 gold.",
+  "flavour": "The lock is real. So are the teeth.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "an iron-bound chest whose lid gapes slightly to show a row of spring-loaded spikes"
+  },
+  "shelved": true
+}

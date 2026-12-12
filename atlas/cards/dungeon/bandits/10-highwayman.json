@@ -1,0 +1,23 @@
+{
+  "id": "d-C10-highwayman",
+  "name": "Highwayman",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Bandit",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Face down. Takes one prize from the room unless he is beaten first.",
+  "prize": "His strongbox. 10 gold.",
+  "flavour": "Polite, punctual and entirely without mercy.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a masked robber in a wide-brimmed hat and long coat with a crossbow levelled, a strongbox at the feet"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "d-DQ-hive",
+  "name": "The Hive",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "Q",
+  "value": 12,
+  "band": "lord",
+  "type": "Lord of Vermin",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Pack.",
+  "prize": "Honey. Mend to full.",
+  "flavour": "It hums one note, and the note is you.",
+  "status": "provisional",
+  "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+  "art": {
+    "subject": "a huge papery hive hanging in a vault with a haze of wasps around it"
+  }
+}

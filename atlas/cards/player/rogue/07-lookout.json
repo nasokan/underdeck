@@ -1,0 +1,25 @@
+{
+  "id": "p-C7-lookout",
+  "name": "Lookout",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "7",
+  "value": 7,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "scout"
+  ],
+  "rules": "Fights for 7. Scout. See the next room's monsters before you choose who carries over.",
+  "flavour": "Sees it coming and says so, which is rarer.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a wiry figure crouched on a ledge shading their eyes with one hand, a shuttered lantern at their side"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

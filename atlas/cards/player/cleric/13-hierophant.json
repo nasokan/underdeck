@@ -1,0 +1,24 @@
+{
+  "id": "p-HK-hierophant",
+  "name": "The Hierophant",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "K",
+  "value": 13,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "mend"
+  ],
+  "rules": "Fights for 13. Mend. When he mends, he restores every wounded ally.",
+  "flavour": "Has buried kings and expects to bury more.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "an ancient high priest enthroned in heavy vestments with a tall staff of office, eyes closed, one hand lifted"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

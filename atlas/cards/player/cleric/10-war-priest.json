@@ -1,0 +1,24 @@
+{
+  "id": "p-H10-war-priest",
+  "name": "War Priest",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": false,
+  "verbs": [
+    "fight",
+    "mend"
+  ],
+  "rules": "Fights for 10. Mend. Heal 2 whenever he wins a fight.",
+  "flavour": "The sermon is short and mostly hammer.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a broad bearded priest in scale armour with a heavy hammer on one shoulder and a lantern held out ahead"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

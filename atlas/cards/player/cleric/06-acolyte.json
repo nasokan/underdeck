@@ -1,0 +1,24 @@
+{
+  "id": "p-H6-acolyte",
+  "name": "Acolyte",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "6",
+  "value": 6,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "mend"
+  ],
+  "rules": "Fights for 6. Mend.",
+  "flavour": "Still surprised each time the prayer works.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a young acolyte in a plain robe carrying a candle in both hands, hood down, an earnest face"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "d-C2-5-petty-thief",
+  "name": "Petty Thief",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "2",
+  "ranks": [
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "value": 2,
+  "band": "hazard",
+  "type": "Bandit",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Face down. Left unbeaten, takes gold equal to its value.",
+  "prize": "Gold equal to its value.",
+  "flavour": "Fast hands, slow wits.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a scrawny thief clutching a stolen purse and looking back over one shoulder"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

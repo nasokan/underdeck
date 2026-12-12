@@ -1,0 +1,24 @@
+{
+  "id": "p-S7-man-at-arms",
+  "name": "Man-at-Arms",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "7",
+  "value": 7,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "join"
+  ],
+  "rules": "Fights for 7. Join.",
+  "flavour": "Paid by the day, loyal by the hour, steady all the same.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a weathered foot soldier in a kettle helm and mail shirt holding a spear upright, shield at rest"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

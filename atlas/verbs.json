@@ -1,0 +1,39 @@
+{
+  "status": "provisional",
+  "note": "The dungeon's verbs and keywords. Nish accepted the four class abilities on December 12, subject to balance testing. Numbers may change once the playable delve is tested.",
+  "verbs": {
+    "fight": {
+      "class": "all",
+      "text": "An ally fights one monster with its value. If it falls short, you either take the gap as damage on your own health, or the ally takes the blow and is wounded for the rest of the delve."
+    },
+    "join": {
+      "class": "Fighter",
+      "text": "A Fighter can join another ally's fight and add its value. This is the only way values stack."
+    },
+    "scout": {
+      "class": "Rogue",
+      "text": "A Rogue flips a face-down Bandit before you commit, and still fights."
+    },
+    "burn": {
+      "class": "Mage",
+      "text": "A Mage fights every Vermin in the room at once."
+    },
+    "mend": {
+      "class": "Cleric",
+      "text": "In place of fighting, a Cleric heals you for its value or restores a wounded ally. Undead a Cleric beats do not rise."
+    },
+    "equip": {
+      "class": "items",
+      "text": "Attach an item to an ally in the room. Its text applies to that bearer."
+    },
+    "play": {
+      "class": "items",
+      "text": "Use the item once for its effect. It is then spent."
+    }
+  },
+  "keywords": {
+    "pack": "Vermin. Counts 1 more for each other face-up Vermin in the room.",
+    "rise": "Undead. Beaten once, it returns in the next room at half value and cannot rise again. It does not rise if a Cleric beat it.",
+    "face down": "Bandits. The card enters the room face down. Its back shows it is a Bandit but hides its value. A Rogue can flip it first."
+  }
+}

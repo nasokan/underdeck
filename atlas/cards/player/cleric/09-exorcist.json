@@ -1,0 +1,24 @@
+{
+  "id": "p-H9-exorcist",
+  "name": "Exorcist",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "9",
+  "value": 9,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "mend"
+  ],
+  "rules": "Fights for 9. Mend. An Undead he beats leaves the dungeon deck for the delve.",
+  "flavour": "Says the old words as if they were an eviction.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a gaunt priest in a long dark cassock holding a bell high in one hand and an open book in the other, stole flying"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

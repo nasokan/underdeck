@@ -1,0 +1,25 @@
+{
+  "id": "p-CQ-mistress-of-keys",
+  "name": "The Mistress of Keys",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "Q",
+  "value": 12,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "scout"
+  ],
+  "rules": "Fights for 12. Scout. Every Bandit in her room enters face up.",
+  "flavour": "Every door in the city owes her a favour.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "an elegant woman in a high-collared dark gown wearing a great ring of mismatched keys like a chatelaine, one key raised"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

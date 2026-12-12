@@ -1,0 +1,24 @@
+{
+  "id": "p-D7-hedge-witch",
+  "name": "Hedge Witch",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "7",
+  "value": 7,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "burn"
+  ],
+  "rules": "Fights for 7. Burn. A monster of 5 or less that she beats becomes an item for the delve.",
+  "flavour": "Learned from no school and answers to none.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a country witch in a patched shawl with bundles of herbs and charms at her belt, a crooked staff, a knowing look"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

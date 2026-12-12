@@ -1,0 +1,22 @@
+{
+  "id": "d-CJ-gatekeeper",
+  "name": "The Gatekeeper",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Locks",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "Nobody leaves the room until he is answered.",
+  "prize": "His ring. Locks of 5 or less open free on this floor.",
+  "flavour": "He does not want what is behind the door. He wants the door.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a huge hooded gaoler with a ring of keys and a studded cudgel in front of a barred door"
+  },
+  "shelved": true
+}

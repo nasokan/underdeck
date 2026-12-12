@@ -1,0 +1,24 @@
+{
+  "id": "p-C5-smoke-pot",
+  "name": "Smoke Pot",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "5",
+  "value": 5,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "play"
+  ],
+  "rules": "Play. Leave the room with no more fights. Prizes not yet taken stay behind.",
+  "flavour": "An argument you win by not being there.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a round clay pot with a lit fuse, thick smoke curling out of a vent in the lid"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

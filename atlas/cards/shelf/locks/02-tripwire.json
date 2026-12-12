@@ -1,0 +1,22 @@
+{
+  "id": "d-C2-tripwire",
+  "name": "Tripwire",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "2",
+  "value": 2,
+  "band": "hazard",
+  "type": "Trap",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "Sprung if you answer anything else first: 1 harm.",
+  "prize": "1 gold of good wire.",
+  "flavour": "Ankle height, hair thin, already too late.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a taut wire stretched low across a corridor to a small bell and a peg"
+  },
+  "shelved": true
+}

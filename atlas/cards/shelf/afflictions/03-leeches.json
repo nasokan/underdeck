@@ -1,0 +1,22 @@
+{
+  "id": "d-H3-leeches",
+  "name": "Leeches",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "3",
+  "value": 3,
+  "band": "hazard",
+  "type": "Affliction",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "Left alone: mending restores 1 less.",
+  "prize": "A jar of leeches. An item that mends 2.",
+  "flavour": "The pool was perfectly still. That was the clue.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a still black pool with a cluster of leeches along a pale root at its edge"
+  },
+  "shelved": true
+}

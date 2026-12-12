@@ -1,0 +1,22 @@
+{
+  "id": "d-D7-walking-armour",
+  "name": "Walking Armour",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "7",
+  "value": 7,
+  "band": "threat",
+  "type": "Hex",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "4 harm. Ignores guard from items.",
+  "prize": "A suit of plate. An item that guards for 4.",
+  "flavour": "Nobody is home. It is coming anyway.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "an empty suit of plate armour striding forward with a sword, darkness visible through the visor"
+  },
+  "shelved": true
+}

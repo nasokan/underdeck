@@ -1,0 +1,22 @@
+{
+  "id": "d-C10-clockwork-vault",
+  "name": "Clockwork Vault",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Lock",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "Fail the answer and it seals for the rest of the delve.",
+  "prize": "Two items of your choice from your deck.",
+  "flavour": "It was built by someone who hated thieves personally.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a round vault door covered in interlocking gears, dials and three keyholes"
+  },
+  "shelved": true
+}

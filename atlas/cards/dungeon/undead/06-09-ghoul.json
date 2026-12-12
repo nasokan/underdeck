@@ -1,0 +1,28 @@
+{
+  "id": "d-H6-9-ghoul",
+  "name": "Ghoul",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Undead",
+  "rank": "6",
+  "ranks": [
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "value": 6,
+  "band": "threat",
+  "type": "Undead",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "You cannot heal in a room where it stands.",
+  "prize": "5 gold.",
+  "flavour": "It remembers being hungry and nothing else.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a hunched hairless corpse-eater with long claws crouched over an open tomb"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

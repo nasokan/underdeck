@@ -1,0 +1,23 @@
+{
+  "id": "p-S10-berserker",
+  "name": "Berserker",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": false,
+  "verbs": [
+    "fight"
+  ],
+  "rules": "Fights for 10, and for 3 more while carrying no item. Cannot join.",
+  "flavour": "Left the armour at home on purpose.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a bare-armed wild-haired warrior mid-charge with a great two-handed axe, wolf pelt over one shoulder"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

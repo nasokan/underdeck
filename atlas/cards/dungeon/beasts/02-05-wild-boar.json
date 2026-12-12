@@ -1,0 +1,29 @@
+{
+  "id": "d-S2-5-wild-boar",
+  "name": "Wild Boar",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "2",
+  "ranks": [
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "value": 2,
+  "band": "hazard",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "No special rule.",
+  "prize": "Meat. Mend 2.",
+  "flavour": "It does not turn. It was never going to turn.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a massive bristling boar with curved tusks charging head-on through a narrow passage"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

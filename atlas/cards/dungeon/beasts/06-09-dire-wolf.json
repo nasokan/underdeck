@@ -1,0 +1,28 @@
+{
+  "id": "d-S6-9-dire-wolf",
+  "name": "Dire Wolf",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "6",
+  "ranks": [
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "value": 6,
+  "band": "threat",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Left unbeaten, it follows you into the next room.",
+  "prize": "A pelt worth its value in gold.",
+  "flavour": "Hunger with a good memory.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a huge lean wolf with lowered head and bared teeth stepping out of a tunnel mouth"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

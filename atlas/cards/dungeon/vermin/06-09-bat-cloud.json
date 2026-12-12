@@ -1,0 +1,29 @@
+{
+  "id": "d-D6-9-bat-cloud",
+  "name": "Bat Cloud",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "6",
+  "ranks": [
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "value": 6,
+  "band": "threat",
+  "type": "Vermin",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Pack. Left unbeaten, it follows you into the next room.",
+  "prize": "Gold equal to its value.",
+  "flavour": "The ceiling takes offence all at once.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a burst of bats pouring from a crack in a cave roof"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

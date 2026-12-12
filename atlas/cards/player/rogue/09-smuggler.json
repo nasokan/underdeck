@@ -1,0 +1,25 @@
+{
+  "id": "p-C9-smuggler",
+  "name": "Smuggler",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "9",
+  "value": 9,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "scout"
+  ],
+  "rules": "Fights for 9. Scout. Carry one extra ally into the next room.",
+  "flavour": "Knows every way out, and what each one costs.",
+  "status": "provisional",
+  "basis": "Nish agreed Smuggler is the stock Rogue 9 with Trapsmith as its alternate face (December 12). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a weather-beaten smuggler in a long coat carrying a covered lantern and a strapped crate through a low tunnel"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

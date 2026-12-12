@@ -1,0 +1,24 @@
+{
+  "id": "p-D6-apprentice",
+  "name": "Apprentice",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "6",
+  "value": 6,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "burn"
+  ],
+  "rules": "Fights for 6. Burn.",
+  "flavour": "Knows three spells and regrets two.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a young apprentice in ink-stained robes clutching an oversized book, a small flame held nervously over an open palm"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

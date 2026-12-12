@@ -1,0 +1,24 @@
+{
+  "id": "p-SK-warlord",
+  "name": "The Warlord",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "K",
+  "value": 13,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "join"
+  ],
+  "rules": "Fights for 13. Join. Can fight two Beasts in one room.",
+  "flavour": "Kingdoms have been bought with less than his word.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a towering lord of war in heavy lamellar and plate, a greatsword across his shoulders, trophies hung at his belt"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "d-DJ-hag",
+  "name": "The Hag",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Hexes",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Swaps the values of your strongest and weakest allies.",
+  "prize": "A charm. One card counts 1 more for the delve.",
+  "flavour": "She will bargain. That is the trap.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a stooped ancient woman over a cauldron with long nails, a ladle and a sly sidelong smile"
+  },
+  "shelved": true
+}

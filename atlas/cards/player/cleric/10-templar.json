@@ -1,0 +1,24 @@
+{
+  "id": "p-H10-templar",
+  "name": "Templar",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "10",
+  "value": 10,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "mend"
+  ],
+  "rules": "Fights for 10. Mend. Fights Undead for 3 more.",
+  "flavour": "Prays before, during and after.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a warrior-priest in plate under a long plain mantle, flanged mace raised, a prayer book chained at the hip"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

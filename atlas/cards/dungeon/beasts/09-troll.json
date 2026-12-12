@@ -1,0 +1,22 @@
+{
+  "id": "d-S9-troll",
+  "name": "Troll",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "9",
+  "value": 9,
+  "band": "threat",
+  "type": "Beast",
+  "stock": false,
+  "answeredBy": "Fighter",
+  "rules": "Left unbeaten, it returns next room at full value.",
+  "prize": "The troll's hoard. 9 gold.",
+  "flavour": "Hit it again. Then again. Then run.",
+  "status": "provisional",
+  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
+  "art": {
+    "subject": "a hunched long-armed troll with mossy hide dragging a tree-limb club under a low arch"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

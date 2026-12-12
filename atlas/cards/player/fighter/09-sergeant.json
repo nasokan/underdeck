@@ -1,0 +1,24 @@
+{
+  "id": "p-S9-sergeant",
+  "name": "Sergeant",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "9",
+  "value": 9,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "join"
+  ],
+  "rules": "Fights for 9. Join. Other Fighters in the room fight for 1 more.",
+  "flavour": "Has a voice that carries over a rout.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a scarred veteran sergeant in half plate pointing forward with a mace, mouth open mid-order, a short cloak"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

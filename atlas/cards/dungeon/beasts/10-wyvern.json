@@ -1,0 +1,22 @@
+{
+  "id": "d-S10-wyvern",
+  "name": "Wyvern",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Beast",
+  "stock": false,
+  "answeredBy": "Fighter",
+  "rules": "If you fall short, the gap is doubled.",
+  "prize": "A sting. An item that burns for 5.",
+  "flavour": "All wing, tooth and grudge.",
+  "status": "provisional",
+  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
+  "art": {
+    "subject": "a two-legged winged wyvern coiled on a broken pillar, barbed tail raised, jaws wide"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "p-C4-poison-vial",
+  "name": "Poison Vial",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": false,
+  "verbs": [
+    "equip"
+  ],
+  "rules": "Equip. The bearer fights for 4 more against one Beast, then the vial is spent.",
+  "flavour": "A little goes a long way down.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a small stoppered glass vial of dark liquid with a wax seal, a single drop on a dagger tip beside it"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

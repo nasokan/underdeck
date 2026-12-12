@@ -1,0 +1,24 @@
+{
+  "id": "p-DJ-stormcaller",
+  "name": "The Stormcaller",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "J",
+  "value": 11,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "burn"
+  ],
+  "rules": "Fights for 11. Burn. Every monster in the room counts 2 less.",
+  "flavour": "Weather is only an argument she is winning.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a mage on a high rock with staff raised into forked lightning, robes and hair whipped by wind"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}
