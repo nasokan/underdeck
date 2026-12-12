@@ -1,0 +1,22 @@
+{
+  "id": "d-DK-chained-sorcerer",
+  "name": "The Chained Sorcerer",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Hexes",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Each turn, casts the bite of the top card of the dungeon deck.",
+  "prize": "Choose a rare relic.",
+  "flavour": "Somebody locked him in. They had their reasons.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a gaunt robed sorcerer bound to a throne by heavy chains, hands free and lit with power"
+  },
+  "shelved": true
+}

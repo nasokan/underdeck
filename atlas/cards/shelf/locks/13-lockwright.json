@@ -1,0 +1,22 @@
+{
+  "id": "d-CK-lockwright",
+  "name": "The Lockwright",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Locks",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "While he works, every room on this floor gains a Lock.",
+  "prize": "A hero from your deck joins.",
+  "flavour": "He made the vaults. He made the keys. He kept the keys.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a grim master smith in a leather apron at a bench of half-built locks, a great key held like a sceptre"
+  },
+  "shelved": true
+}

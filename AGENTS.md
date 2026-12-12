@@ -19,7 +19,7 @@ Make one illustration per card from the prompts in the atlas. Do not write or ch
 4. Format: PNG, portrait 5:7, 1500 by 2100 pixels or larger. No legible text or numbers and no full frame around the image. Fragments of illuminated border inside the picture are wanted.
 5. Extra takes sit beside the pick as `10-knight.v2.png`, `10-knight.v3.png`. The file with no suffix is the one the game will use.
 6. Order of work: stock cards first (`"stock": true`). Start with a test sheet of eight, one item or hazard and one person or threat from each of two player suits and two dungeon families, and stop for Nish to check the look before the full run of 112.
-7. Dungeon cards: make Beasts only for now. The other three dungeon families are being replaced (see [brain/Card model.md](brain/Card%20model.md)).
+7. Dungeon faces can cover several ranks (Petty Thief is 2 to 5). That is one picture, saved under the range name, such as `atlas/art/dungeon/bandits/02-05-petty-thief.png`. Skip cards with `"shelved": true`.
 8. Original work only. Do not imitate a specific existing game or a named living artist.
 
 ## Sync

@@ -1,0 +1,21 @@
+{
+  "id": "d-SA-elder-beast",
+  "name": "The Elder Beast",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Hits the whole party for 14 each turn. Needs answers from two classes.",
+  "prize": "Choose a legendary relic.",
+  "flavour": "It was old when the dungeon was dug around it.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a vast horned primeval beast with a mossy hide, dwarfing the pillars around it"
+  }
+}

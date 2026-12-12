@@ -1,0 +1,21 @@
+{
+  "id": "d-HK-lich",
+  "name": "Lich",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Undead",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Undead",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "Rise. Each turn, raises one beaten Undead on this floor.",
+  "prize": "Choose a rare relic.",
+  "flavour": "Death was a door. He kept the key.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a withered robed sorcerer-corpse in a tall ceremonial headdress, hollow eyes, a long staff"
+  }
+}

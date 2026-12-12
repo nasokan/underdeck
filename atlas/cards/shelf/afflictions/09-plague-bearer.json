@@ -1,0 +1,22 @@
+{
+  "id": "d-H9-plague-bearer",
+  "name": "Plague Bearer",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "9",
+  "value": 9,
+  "band": "threat",
+  "type": "Affliction",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "Every ally who answers it takes a Fever.",
+  "prize": "Physic. Mend 6.",
+  "flavour": "It walks from town to town and the bells follow.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a shrouded bloated figure with a handbell and a cart, flies around it"
+  },
+  "shelved": true
+}

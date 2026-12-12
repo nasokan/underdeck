@@ -1,0 +1,22 @@
+{
+  "id": "d-CA-robber-baron",
+  "name": "The Robber Baron",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Enters face down. Takes half your gold when flipped. Needs answers from two classes.",
+  "prize": "Choose a legendary relic, and your gold back.",
+  "flavour": "He does not rob travellers. He robs roads.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "an armoured noble in a fur mantle standing before a toll gate, a mailed fist resting on a great sword"
+  }
+}

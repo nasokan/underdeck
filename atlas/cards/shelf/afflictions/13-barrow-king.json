@@ -1,0 +1,22 @@
+{
+  "id": "d-HK-barrow-king",
+  "name": "The Barrow King",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Afflictions",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "Raises every beaten Affliction on this floor again.",
+  "prize": "Choose a rare relic.",
+  "flavour": "He was buried with his whole court. They are still attending.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a withered king on a stone seat in a burial mound, a corroded circlet, dead retainers kneeling"
+  },
+  "shelved": true
+}

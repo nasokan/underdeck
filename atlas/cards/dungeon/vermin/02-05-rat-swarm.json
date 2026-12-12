@@ -1,0 +1,28 @@
+{
+  "id": "d-D2-5-rat-swarm",
+  "name": "Rat Swarm",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "2",
+  "ranks": [
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "value": 2,
+  "band": "hazard",
+  "type": "Vermin",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Pack.",
+  "prize": "Gold equal to its value.",
+  "flavour": "You smell it before you see it.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a heap of rags and bones swarming with rats, eyes glinting"
+  }
+}

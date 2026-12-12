@@ -1,0 +1,22 @@
+{
+  "id": "d-CQ-poisoner",
+  "name": "Poisoner",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "Q",
+  "value": 12,
+  "band": "lord",
+  "type": "Lord of Bandits",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Enters face down. The ally who answers her takes 2 harm at the start of each room until mended.",
+  "prize": "Antidote. Mend 6.",
+  "flavour": "She pours for everyone. She drinks last.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a composed woman in a dark gown pouring from a slim vial into a goblet with a calm smile"
+  }
+}

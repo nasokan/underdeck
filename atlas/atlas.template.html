@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deck atlas</title>
-<meta name="claude:search" content="Deck atlas is a browsable index of every card in a sword and sorcery card game built on a standard 52-card deck: the player deck of Fighters, Rogues, Mages and Clerics, and a mirrored dungeon deck of Beasts, Traps and Locks, Hexes and Afflictions. Open a card to read its rules, flavour and a ready-to-copy image generation prompt. It looks like an inked parchment ledger. Also a card gallery, card database or art prompt sheet.">
+<meta name="claude:search" content="Deck atlas is a browsable index of every card in a sword and sorcery card game built on a standard 52-card deck: the player deck of Fighters, Rogues, Mages and Clerics, and a dungeon deck of Beasts, Bandits, Vermin and Undead. Open a card to read its rules, flavour and a ready-to-copy image generation prompt. It looks like an inked parchment ledger. Also a card gallery, card database or art prompt sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Germania+One&family=New+Rocker&family=Overlock:ital,wght@0,400;0,700;0,900;1,400&display=swap">
 <style>
 :root {
@@ -47,6 +47,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, .tile:focus-visible 
 .tile { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 8px; text-align: left; width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-left: 5px solid var(--suit); padding: 6px 8px; cursor: pointer; box-shadow: 2px 2px 0 rgba(36, 33, 28, .35); }
 .tile:hover { box-shadow: 3px 3px 0 var(--ink); }
 .tile .rk { font: 24px/1 var(--num); color: var(--suit); text-align: center; grid-row: span 2; }
+.tile .rk .rg { font-size: 16px; white-space: nowrap; }
+.sheet .big .rg { font-size: 28px; white-space: nowrap; }
 .tile .rk small { display: block; font-size: 15px; }
 .tile .th { grid-column: 3; grid-row: 1 / span 2; width: 46px; aspect-ratio: 5 / 7; object-fit: cover; border: 1px solid var(--ink); align-self: start; }
 .tile .nm, .tile .tx { grid-column: 2; }
@@ -109,6 +111,7 @@ dialog::backdrop { background: rgba(36, 33, 28, .55); }
     <a href="#player">Player deck</a>
     <a href="#dungeon">Dungeon deck</a>
     <a href="#mirror">Mirror</a>
+    <a href="#shelf">Shelf</a>
     <a href="#art">Art direction</a>
     <a href="#verbs">Verbs</a>
     <input id="q" type="search" placeholder="Search cards" aria-label="Search cards">
@@ -123,34 +126,36 @@ const SUITS = ['S', 'C', 'D', 'H'], GLYPH = { S: '♠', C: '♣', D: '♦', H: '
 const RANKS = ['A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'];
 const BANDS = {
   player: [['relic', 'Ace: legendary relic'], ['hero', 'Court: heroes'], ['person', '6 to 10: people'], ['item', '2 to 5: items']],
-  dungeon: [['legend', 'Ace: legend'], ['lord', 'Court: floor lords'], ['threat', '6 to 10: threats'], ['hazard', '2 to 5: finds and small hazards']],
+  dungeon: [['legend', 'Ace: legend'], ['lord', 'Court: lords'], ['threat', '6 to 10: threats'], ['hazard', '2 to 5: lesser kinds']],
 };
 const WHO = {
   player: { S: 'Force and holding the line. Guard.', C: 'Seeing ahead and taking prizes. Scout.', D: 'Spending power for a big effect. Burn.', H: 'Keeping the party standing. Mend.' },
-  dungeon: { S: 'Monsters beaten by force. Fighters answer in full.', C: 'Snares to disarm and chests to open. Rogues answer in full.', D: 'Curses and enchanted things. Mages answer in full.', H: 'Sickness and the restless dead. Clerics answer in full.' },
+  dungeon: { S: 'Single big hitters. Fighters are strong against them.', C: 'Human enemies that enter face down. Rogues are strong against them.', D: 'Swarms that grow with the Pack rule. Mages are strong against them.', H: 'The dead, who rise again. Clerics are strong against them, and mending hurts them.' },
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const byId = Object.fromEntries(cards.map((c) => [c.id, c]));
 const main = document.getElementById('main'), q = document.getElementById('q'), dlg = document.getElementById('dlg');
-const VIEWS = ['player', 'dungeon', 'mirror', 'art', 'verbs'];
+const VIEWS = ['player', 'dungeon', 'mirror', 'shelf', 'art', 'verbs'];
 const view = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'player'; };
 const match = (c) => { const t = q.value.trim().toLowerCase(); return !t || [c.name, c.type, c.faction, c.rules, c.prize || '', c.flavour, (c.verbs || []).join(' ')].join(' ').toLowerCase().includes(t); };
-const factionOf = (deck, s) => cards.find((c) => c.deck === deck && c.suit === s).faction;
+const live = cards.filter((c) => !c.shelved);
+const factionOf = (deck, s) => live.find((c) => c.deck === deck && c.suit === s && c.stock).faction;
+const rk = (c) => (c.ranks ? `<span class="rg">${c.ranks[0]}–${c.ranks[c.ranks.length - 1]}</span>` : c.rank);
 
 function tile(c) {
   return `<button class="tile ${c.suit}${c.stock ? '' : ' alt'}" data-id="${c.id}">
-    <span class="rk">${c.rank}<small>${GLYPH[c.suit]}</small></span>
+    <span class="rk">${rk(c)}<small>${GLYPH[c.suit]}</small></span>
     ${c.art.thumb ? `<img class="th" src="${esc(c.art.thumb)}" alt="" loading="lazy">` : ''}
     <span class="nm">${esc(c.name)}</span>
-    <span class="tx">${c.stock ? '' : '<span class="tag">Alternate face.</span> '}${esc(c.rules)}${c.prize ? ` <b>Prize:</b> ${esc(c.prize)}` : ''}</span>
+    <span class="tx">${c.shelved || c.stock ? '' : '<span class="tag">Alternate face.</span> '}${esc(c.rules)}${c.prize ? ` <b>Prize:</b> ${esc(c.prize)}` : ''}</span>
   </button>`;
 }
 function deckView(deck) {
   const note = deck === 'player'
     ? 'The stock 52. Suit is the class and rank is the value. A slot can hold other faces, shown indented with a dashed edge.'
-    : 'The dungeon deck mirrors yours: each family is the thing one class exists to deal with. Printed in reverse, like the art. This first pass is being replaced: the new types are Beasts, a swarm type, Bandits and Undead.';
+    : 'One monster type per suit, each the kind of enemy one class is strong against. A name can cover several ranks, such as Petty Thief from 2 to 5. Printed in reverse, like the art.';
   const cols = SUITS.map((s) => {
-    const mine = cards.filter((c) => c.deck === deck && c.suit === s && match(c));
+    const mine = live.filter((c) => c.deck === deck && c.suit === s && match(c));
     const bands = BANDS[deck].map(([b, label]) => {
       const list = mine.filter((c) => c.band === b).sort((a, z) => z.value - a.value || z.stock - a.stock);
       return list.length ? `<div class="band">${label}</div><div class="list">${list.map(tile).join('')}</div>` : '';
@@ -160,13 +165,18 @@ function deckView(deck) {
   return `<p class="note">${note} <span class="pill">provisional</span> Everything here is a first pass until it is confirmed.</p><div class="cols ${deck}">${cols}</div>`;
 }
 function mirrorView() {
-  const stock = (deck, s, r) => cards.find((c) => c.deck === deck && c.suit === s && c.rank === r && c.stock);
+  const stock = (deck, s, r) => live.find((c) => c.deck === deck && c.suit === s && (c.ranks || [c.rank]).includes(r) && c.stock);
   const rows = RANKS.map((r) => `<tr><td class="r">${r}</td>${SUITS.map((s) => {
     const p = stock('player', s, r), d = stock('dungeon', s, r);
     return `<td><button class="p" data-id="${p.id}">${esc(p.name)}</button><button class="d" data-id="${d.id}">${esc(d.name)}</button></td>`;
   }).join('')}</tr>`).join('');
   return `<p class="note">Each slot in your deck beside the dungeon card that mirrors it. Your card is on top.</p>
   <div class="scroll"><table><thead><tr><th></th>${SUITS.map((s) => `<th style="color:var(--${s})">${GLYPH[s]} ${esc(factionOf('player', s))} and ${esc(factionOf('dungeon', s))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function shelfView() {
+  const list = cards.filter((c) => c.shelved);
+  return `<p class="note">Cards set aside for later. These come from the first dungeon pass, before the four monster types. They fill no slot in either deck.</p>
+  <div class="cols dungeon">${[...new Set(list.map((c) => c.faction))].map((f) => `<section class="col"><h2>${esc(f)}</h2><div class="list">${list.filter((c) => c.faction === f).map(tile).join('')}</div></section>`).join('')}</div>`;
 }
 function artView() {
   const bandRows = (deck) => Object.entries(art.bands[deck]).map(([k, v]) => `<p><b>${k}.</b> ${esc(v)}</p>`).join('');
@@ -185,26 +195,26 @@ function artView() {
 }
 function verbsView() {
   return `<p class="note">Candidate shared verbs with the dungeon's working definitions. None is confirmed.</p>
-  <div class="blocks">${Object.entries(verbs).map(([k, v]) => `<div class="block"><h3>${k[0].toUpperCase() + k.slice(1)}</h3><p>${esc(v.text)}</p><p class="meta" style="color:var(--ink-soft)">Home: ${esc(v.class)}. On ${cards.filter((c) => (c.verbs || []).includes(k)).length} cards.</p></div>`).join('')}</div>`;
+  <div class="blocks">${Object.entries(DATA.keywords || {}).map(([k, t]) => `<div class="block"><h3>${k[0].toUpperCase() + k.slice(1)}</h3><p>${esc(t)}</p><p style="color:var(--ink-soft)">Dungeon keyword.</p></div>`).join('')}${Object.entries(verbs).map(([k, v]) => `<div class="block"><h3>${k[0].toUpperCase() + k.slice(1)}</h3><p>${esc(v.text)}</p><p class="meta" style="color:var(--ink-soft)">Home: ${esc(v.class)}. On ${cards.filter((c) => (c.verbs || []).includes(k)).length} cards.</p></div>`).join('')}</div>`;
 }
 function render() {
   const v = view();
   document.querySelectorAll('#nav a').forEach((a) => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   q.hidden = v !== 'player' && v !== 'dungeon';
-  main.innerHTML = v === 'mirror' ? mirrorView() : v === 'art' ? artView() : v === 'verbs' ? verbsView() : deckView(v);
+  main.innerHTML = v === 'mirror' ? mirrorView() : v === 'shelf' ? shelfView() : v === 'art' ? artView() : v === 'verbs' ? verbsView() : deckView(v);
 }
 function open(id) {
   const c = byId[id]; if (!c) return;
   const row = (k, v, cls) => v ? `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd>` : '';
   dlg.innerHTML = `<div class="sheet tile-none" style="--suit:var(--${c.suit})">
-    <div class="top"><div class="big">${c.rank}<small>${GLYPH[c.suit]}</small></div>
-      <div><h2>${esc(c.name)}</h2><div class="meta">${esc(c.type)} · ${esc(c.faction)} · ${c.deck} deck${c.stock ? '' : ' · alternate face'} <span class="pill ${c.status}">${c.status}</span>${c.nameStatus === 'decided' ? ' <span class="pill decided">name decided</span>' : ''}</div></div>
+    <div class="top"><div class="big">${rk(c)}<small>${GLYPH[c.suit]}</small></div>
+      <div><h2>${esc(c.name)}</h2><div class="meta">${esc(c.type)} · ${esc(c.faction)} · ${c.deck} deck${c.shelved ? ' · shelved' : c.stock ? '' : ' · alternate face'} <span class="pill ${c.status}">${c.status}</span>${c.nameStatus === 'decided' ? ' <span class="pill decided">name decided</span>' : ''}</div></div>
       <button class="x" data-close aria-label="Close">✕</button></div>
     ${c.art.thumb ? `<img class="pic" src="${esc(c.art.thumb)}" alt="Card art for ${esc(c.name)}">` : ''}
     <dl>
       ${row('Rules', esc(c.rules))}
       ${row('Prize', c.prize && esc(c.prize))}
-      ${row('Answered by', c.answeredBy && esc(c.answeredBy) + 's in full, others at half')}
+      ${row('Weak to', c.answeredBy && esc(c.answeredBy) + 's')}
       ${row('Verbs', c.verbs && c.verbs.map(esc).join(', '))}
       ${row('Flavour', esc(c.flavour), 'fl')}
       ${row('Rests on', esc(c.basis || ''))}
@@ -227,8 +237,8 @@ document.addEventListener('click', async (e) => {
 });
 q.addEventListener('input', render);
 addEventListener('hashchange', render);
-const n = (deck, stock) => cards.filter((c) => c.deck === deck && c.stock === stock).length;
-document.getElementById('sub').textContent = `${n('player', true)} player cards and ${n('player', false)} alternate faces, ${n('dungeon', true)} dungeon cards. ${cards.filter((c) => c.art.hasImage).length} have art so far. Select a card for its picture and image prompt.`;
+const n = (deck, stock) => live.filter((c) => c.deck === deck && c.stock === stock).length;
+document.getElementById('sub').textContent = `${n('player', true)} player cards and ${n('player', false)} alternate faces, ${n('dungeon', true)} dungeon faces covering 52 slots and ${n('dungeon', false)} alternates. ${cards.filter((c) => c.art.hasImage).length} have art so far. Select a card for its picture and image prompt.`;
 render();
 </script>
 </body>

@@ -1,0 +1,22 @@
+{
+  "id": "d-C6-swinging-blade",
+  "name": "Swinging Blade",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "6",
+  "value": 6,
+  "band": "threat",
+  "type": "Trap",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "4 harm to the first ally through.",
+  "prize": "Good steel worth 5 gold.",
+  "flavour": "It keeps perfect time.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a great crescent blade on a pendulum arm sweeping across a narrow hall"
+  },
+  "shelved": true
+}

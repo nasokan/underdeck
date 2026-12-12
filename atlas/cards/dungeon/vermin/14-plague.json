@@ -1,0 +1,22 @@
+{
+  "id": "d-DA-plague",
+  "name": "The Plague",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Each turn, adds a Rat Swarm to the room. Needs answers from two classes.",
+  "prize": "Choose a legendary relic.",
+  "flavour": "It does not hate you. It has not noticed you.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a towering column of swarming vermin and flies in the rough shape of a hooded figure"
+  }
+}

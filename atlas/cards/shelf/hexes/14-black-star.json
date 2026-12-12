@@ -1,0 +1,22 @@
+{
+  "id": "d-DA-black-star",
+  "name": "The Black Star",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Each turn, one ally leaves the delve.",
+  "prize": "Choose a legendary relic.",
+  "flavour": "It fell before there was anyone to see it fall.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a faceted black stone floating above a cracked plinth, loose rubble lifting toward it, straight rays behind it"
+  },
+  "shelved": true
+}

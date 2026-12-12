@@ -9,7 +9,8 @@ Nothing here is loaded by the game yet. `index.json` is shaped so a build can lo
 | Path | What it is |
 |---|---|
 | `cards/player/<class>/<value>-<name>.json` | One player card. Classes: `fighter` ♠, `rogue` ♣, `mage` ♦, `cleric` ♥. |
-| `cards/dungeon/<family>/<value>-<name>.json` | One dungeon card. Families: `beasts` ♠, `locks` ♣, `hexes` ♦, `afflictions` ♥. |
+| `cards/dungeon/<type>/<value>-<name>.json` | One dungeon face. Types: `beasts` ♠, `bandits` ♣, `vermin` ♦, `undead` ♥. A face that covers several ranks is named by its range, such as `02-05-petty-thief.json`, and lists them in `ranks`. |
+| `cards/shelf/<old family>/` | Cards set aside for later (`"shelved": true`). They fill no slot. Their art is under `art/shelf/`. |
 | `art-direction.json` | The shared art blocks every prompt is built from: style, deck treatment, accent per suit, framing per rank band, format, what to avoid. |
 | `verbs.json` | The candidate shared verbs and their working dungeon definitions. |
 | `atlas.template.html` | The page shell. The build drops the data into it. |
@@ -69,6 +70,6 @@ After `npm run atlas`, run `python3 scripts/atlas-thumbs.py` (needs Pillow). It 
 
 ## Status on December 11, 2026
 Decided by Nish: a standard 52, suits as Fighter, Rogue, Mage and Cleric, higher cards are cooler (a Knight is a high spade), low cards can be items, no fixed identity per slot.
-Provisional: which suit is which class, the rank bands, every name, every rules line and number, the whole dungeon deck and its four families, and the verbs.
+Provisional on December 11: which suit is which class, the rank bands, every name, every rules line and number, and the verbs. See the December 12 note below for what has been settled since.
 
-December 12: Nish set the dungeon deck to one monster type per suit: Beasts for Fighters, a swarm type for Mages, a human faction for Rogues, and Undead for Clerics. Undead and Bandits (the human faction, with Knave as one of its ranks) are the settled names; the Bandit mechanic is open. The dungeon card files still hold the earlier families and will be reworked when the other two are named. Art agents should hold off on dungeon cards other than Beasts.
+December 12: the dungeon deck was rebuilt as one monster type per suit, all named by Nish: Beasts (Fighters), Bandits (Rogues), Vermin (Mages) and Undead (Clerics). The Bandit and Vermin ladders and all Rogue names are approved by Nish (`"nameStatus": "decided"`). The Beast and Undead ladders are carried over from Underdeck and not yet reviewed. Every rules line, prize and number is still provisional. The first pass (Traps and Locks, Hexes, Afflictions) is on the shelf.

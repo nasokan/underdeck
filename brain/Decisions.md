@@ -29,7 +29,10 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - The Rogue 9 is Smuggler, with Trapsmith as its alternate face. All Rogue names are settled.
 - Bandit names: Nish rejected Footpad and The Prince of Thieves, then said "i like the bandit side" of the ladder as last shown: Petty Thief 2 to 5, Cutthroat 6 to 9, Highwayman 10, Knave as the Jack, Poisoner as the Queen, Bandit King as the King, The Robber Baron as the Ace.
 - Bandits are face down (December 12). How that plays is Claude's wording and sits under Proposals.
-- Open: the name of the swarm type.
+- The swarm type is Vermin, with the Pack rule, and its ladder is approved (December 12, "this works"): Rat Swarm 2 to 5, Bat Cloud 6 to 9, Spider Brood 10, Imp Gang as the Jack, The Brood Mother as the Queen, The Rat King as the King, The Plague as the Ace. Wild Boar is the new Beast for 2 to 5.
+- Keep for future cards: a roach card, and the swaps Locust Cloud, Goblin Mob, The Hive and The Teeming Dark.
+- You have your own health, starting at 20. Nish said 20 "seems okay", so the number is tentative.
+- Open, in Nish's words: party health, "how do cards get used and dissapate and when", and how Jokers work.
 
 ## Art
 - Try a future medieval style: "a design and fashion aesthetic that remixes medieval motifs, like blackletter type, illuminated manuscript borders, marginalia creatures, chainmail, and gothic symbolism, through modern graphic layouts, gritty textures." It does not need sci-fi or tech concepts visualised.

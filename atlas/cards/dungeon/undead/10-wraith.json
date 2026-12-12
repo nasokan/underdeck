@@ -1,0 +1,21 @@
+{
+  "id": "d-H10-wraith",
+  "name": "Wraith",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Undead",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Undead",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "Hits for 10 and passes through guard.",
+  "prize": "A silver token. An item that counts 6 against Undead.",
+  "flavour": "Cold comes off it like a held breath.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a tattered hooded spectre with no face drifting through a wall, hands reaching"
+  }
+}

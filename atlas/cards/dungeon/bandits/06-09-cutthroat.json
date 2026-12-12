@@ -1,0 +1,28 @@
+{
+  "id": "d-C6-9-cutthroat",
+  "name": "Cutthroat",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "6",
+  "ranks": [
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "value": 6,
+  "band": "threat",
+  "type": "Bandit",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Enters face down. Hits one ally for its value if anyone but a Rogue flips it.",
+  "prize": "A good knife. An item worth 3.",
+  "flavour": "Smiles first. That is the warning.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a lean scarred cutthroat leaning in a doorway with a knife half hidden behind the back"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "d-SJ-basilisk",
+  "name": "Basilisk",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Beasts",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Hits for 11. An ally who answers it and fails is turned to stone for the room.",
+  "prize": "A stone eye. An item that stops one dungeon card for a room.",
+  "flavour": "Do not look. You looked.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a thick-bodied serpent-lizard with a crest of spines and one fixed glaring eye, coiled among broken statues"
+  }
+}

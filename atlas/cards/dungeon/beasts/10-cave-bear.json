@@ -1,0 +1,21 @@
+{
+  "id": "d-S10-cave-bear",
+  "name": "Cave Bear",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Beast",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "Hits one ally for 10.",
+  "prize": "A hide worth 8 gold.",
+  "flavour": "You are standing in its bedroom.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a huge shaggy bear rearing on its hind legs in a cave, claws spread"
+  }
+}

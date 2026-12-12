@@ -1,0 +1,22 @@
+{
+  "id": "d-C7-barred-gate",
+  "name": "Barred Gate",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "7",
+  "value": 7,
+  "band": "threat",
+  "type": "Lock",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "Face-down cards in this room cannot be reached until it is open.",
+  "prize": "Whatever lies behind it.",
+  "flavour": "Built to keep something in. Possibly you.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a heavy portcullis of iron bars across an archway, a locked winch beside it"
+  },
+  "shelved": true
+}

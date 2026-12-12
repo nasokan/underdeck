@@ -1,0 +1,22 @@
+{
+  "id": "d-DJ-imp-gang",
+  "name": "Imp Gang",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Vermin",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Pack. Steals one of your items when it enters.",
+  "prize": "Its loot. Draw an item from your deck.",
+  "flavour": "One is a nuisance. There is never one.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a tumbling gang of small horned imps clutching stolen trinkets and climbing over each other"
+  }
+}

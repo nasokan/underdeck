@@ -1,0 +1,22 @@
+{
+  "id": "d-D3-whispering-rune",
+  "name": "Whispering Rune",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "3",
+  "value": 3,
+  "band": "hazard",
+  "type": "Hex",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Left alone: one ally counts 2 less next room.",
+  "prize": "A rubbing. An item that burns for 3.",
+  "flavour": "It says your name slightly wrong.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a single angular rune carved in a stone slab, thin lines like breath rising off it"
+  },
+  "shelved": true
+}

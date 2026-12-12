@@ -8,13 +8,13 @@
   "value": 9,
   "band": "threat",
   "type": "Beast",
-  "stock": true,
+  "stock": false,
   "answeredBy": "Fighter",
   "rules": "Left alone: 6 harm. Returns next room unless it was burned.",
   "prize": "The troll's hoard. 9 gold.",
   "flavour": "Hit it again. Then again. Then run.",
   "status": "provisional",
-  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
   "art": {
     "subject": "a hunched long-armed troll with mossy hide dragging a tree-limb club under a low arch"
   }

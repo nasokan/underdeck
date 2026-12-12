@@ -1,0 +1,28 @@
+{
+  "id": "d-D6-9-bat-cloud",
+  "name": "Bat Cloud",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "6",
+  "ranks": [
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "value": 6,
+  "band": "threat",
+  "type": "Vermin",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Pack. Left alone, your next scout fails.",
+  "prize": "Gold equal to its value.",
+  "flavour": "The ceiling takes offence all at once.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a burst of bats pouring from a crack in a cave roof"
+  }
+}

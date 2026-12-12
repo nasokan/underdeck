@@ -13,19 +13,21 @@ A standard 52. Suit is the class and rank is the value. See [Decisions](Decision
 | ♥ | Cleric | Keeping the party standing. Mend. |
 
 Proposed bands: 2 to 5 items, 6 to 10 people, Jack to King heroes, Ace a legendary relic.
-A slot can hold more than one face. The atlas has the stock 52 plus 8 alternates, for example a Berserker in the Knight's slot.
+A slot can hold more than one face. The atlas has the stock 52 plus alternates, for example a Berserker in the Knight's slot.
 
 ## Dungeon deck
-Nish's direction: a second deck with one monster type per suit.
+One monster type per suit, all named by Nish. A name can cover several ranks.
 
-| Class | Strong against | Name | Notes |
-|---|---|---|---|
-| Fighter | Beasts | Beasts | Single big hitters. |
-| Mage | Swarm or mob types | open (Vermin proposed) | Takes Underdeck's Pack rule. |
-| Rogue | Human enemy types | Bandits (decided) | Knave is a rank within them. They are face down. |
-| Cleric | Undead | Undead (decided) | Rise again. Heals and wards hurt them. |
+| Suit | Type | Weak to | Trait | Ladder |
+|---|---|---|---|---|
+| ♠ | Beasts | Fighters | Single big hitters | Wild Boar 2 to 5, then Dire Wolf, Cave Bear, Basilisk, Manticore, Wyrm, The Elder Beast (not reviewed) |
+| ♣ | Bandits | Rogues | Face down | Petty Thief 2 to 5, Cutthroat 6 to 9, Highwayman 10, Knave, Poisoner, Bandit King, The Robber Baron (approved) |
+| ♦ | Vermin | Mages | Pack | Rat Swarm 2 to 5, Bat Cloud 6 to 9, Spider Brood 10, Imp Gang, The Brood Mother, The Rat King, The Plague (approved) |
+| ♥ | Undead | Clerics, whose heals and wards hurt them | Rise | Skeleton 2 to 5, Ghoul 6 to 9, Wraith 10, Revenant, Banshee, Lich, Bone King (not reviewed) |
 
-The atlas still holds the earlier first pass (Beasts, Traps and Locks, Hexes, Afflictions). It will be reworked once the swarm type is named .
+Bandit rank names must not cross over with Rogue card names.
+You have your own health, starting at 20 (tentative). Party health, how cards are used up, and Jokers are open.
+The first dungeon pass (Traps and Locks, Hexes, Afflictions) is on the shelf under `atlas/cards/shelf/`.
 
 ## Files
 - One card: `atlas/cards/<player|dungeon>/<folder>/<value>-<name>.json`

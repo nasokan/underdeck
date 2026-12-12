@@ -11,9 +11,10 @@ Nish and Claude are in a question and answer design session on the dungeon, the 
 Also in motion: card art. An outside agent (Codex) makes the pictures from the atlas prompts. Its brief is [AGENTS.md](../AGENTS.md).
 
 Open questions with Nish:
-- What is the swarm type called, and is its ladder right? (Rogue names are settled and Bandits are face down.)
-- Are you a hero with your own health, or is the party your health?
-- Do allies you find stay for the whole delve?
+- Party health: is there any, beside your own 20?
+- How do cards get used up, and when do they come back?
+- How do Jokers work?
+- Are the Beast and Undead ladders from Underdeck right for this game?
 
 On hold: Fulldeck, the Labyrinth and the Maze. See [Modes](Modes.md).
 

@@ -8,13 +8,13 @@
   "value": 4,
   "band": "hazard",
   "type": "Beast",
-  "stock": true,
+  "stock": false,
   "answeredBy": "Fighter",
   "rules": "Left alone: 2 harm, and one ally is webbed and misses the next room.",
   "prize": "Silk. One item guards for 1 more.",
   "flavour": "Patient in a way warm things are not.",
   "status": "provisional",
-  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
   "art": {
     "subject": "a hound-sized spider descending on a thread above a web strung with husks"
   }

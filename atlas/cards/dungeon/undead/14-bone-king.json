@@ -1,0 +1,21 @@
+{
+  "id": "d-HA-bone-king",
+  "name": "Bone King",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Undead",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "Rise. Raises every beaten Undead on this floor. Needs answers from two classes.",
+  "prize": "Choose a legendary relic.",
+  "flavour": "He was buried with his whole court. They are still attending.",
+  "status": "provisional",
+  "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
+  "art": {
+    "subject": "a withered king on a stone seat in a burial mound, a corroded circlet, dead retainers kneeling"
+  }
+}

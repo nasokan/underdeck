@@ -1,0 +1,21 @@
+{
+  "id": "d-DJ-goblin-mob",
+  "name": "Goblin Mob",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Vermin",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Pack.",
+  "prize": "Its loot. Draw an item from your deck.",
+  "flavour": "Brave in direct proportion to their number.",
+  "status": "provisional",
+  "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+  "art": {
+    "subject": "a jostling mob of small sharp-eared goblins with clubs and pot lids"
+  }
+}

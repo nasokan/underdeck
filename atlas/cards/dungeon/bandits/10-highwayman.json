@@ -1,0 +1,22 @@
+{
+  "id": "d-C10-highwayman",
+  "name": "Highwayman",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "10",
+  "value": 10,
+  "band": "threat",
+  "type": "Bandit",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Enters face down. Takes one prize from the room before you can.",
+  "prize": "His strongbox. 10 gold.",
+  "flavour": "Polite, punctual and entirely without mercy.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a masked robber in a wide-brimmed hat and long coat with a crossbow levelled, a strongbox at the feet"
+  }
+}

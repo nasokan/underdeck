@@ -1,0 +1,22 @@
+{
+  "id": "d-H4-spore-cloud",
+  "name": "Spore Cloud",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Affliction",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "Left alone: 1 harm to every ally.",
+  "prize": "Dried caps worth 3 gold.",
+  "flavour": "Hold your breath. Longer than that.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a cluster of tall fungi bursting into a drifting cloud of spores in a tight passage"
+  },
+  "shelved": true
+}

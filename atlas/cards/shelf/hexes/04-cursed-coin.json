@@ -1,0 +1,22 @@
+{
+  "id": "d-D4-cursed-coin",
+  "name": "Cursed Coin",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Hex",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Take it unanswered: 4 gold now, then 2 harm each room.",
+  "prize": "4 clean gold.",
+  "flavour": "Somebody paid a great deal to be rid of it.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a single thick coin on a flagstone with a cracked face, thin smoke coming off it"
+  },
+  "shelved": true
+}

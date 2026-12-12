@@ -8,13 +8,13 @@
   "value": 10,
   "band": "threat",
   "type": "Beast",
-  "stock": true,
+  "stock": false,
   "answeredBy": "Fighter",
   "rules": "Left alone: 7 harm, split across two allies.",
   "prize": "A sting. An item that burns for 5.",
   "flavour": "All wing, tooth and grudge.",
   "status": "provisional",
-  "basis": "The mirrored dungeon deck is Nish's idea under discussion. This family, card and its numbers are a first proposal.",
+  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
   "art": {
     "subject": "a two-legged winged wyvern coiled on a broken pillar, barbed tail raised, jaws wide"
   }

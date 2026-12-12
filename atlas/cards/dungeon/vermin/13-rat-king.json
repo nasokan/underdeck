@@ -1,0 +1,22 @@
+{
+  "id": "d-DK-rat-king",
+  "name": "The Rat King",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Vermin",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Pack. While he stands, every Vermin in the room counts 2 more.",
+  "prize": "A hero from your deck joins.",
+  "flavour": "Many tails, one knot, one terrible mind.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
+  "art": {
+    "subject": "a mass of rats knotted together by their tails, wearing a crown of twisted wire and small bones"
+  }
+}
