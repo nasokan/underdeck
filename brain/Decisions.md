@@ -26,7 +26,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - Bandit rank names cannot cross over with Rogue card names. Where they do, the Rogue card gets a new name (December 12).
 - Rogue renames Nish liked (December 12): Locksmith (was Burglar), The Outrider (was The Highwayman), The Spymaster (was The Guildmaster). Urchin was rejected. Grapnel keeps its name.
 - Nish then approved the rest of the Rogue names ("the rest works for me"): Lockpicks, Caltrops, Grapnel, Smoke Pot, Forger at 6, Lookout, Locksmith, Nightblade, The Outrider, The Mistress of Keys, The Spymaster, The Skeleton Key.
-- Open: the Rogue 9. Nish would keep Trapsmith but sees two -smith names with Locksmith, so is weighing Smuggler.
+- The Rogue 9 is Smuggler, with Trapsmith as its alternate face. All Rogue names are settled.
 - Bandit names: Nish rejected Footpad and The Prince of Thieves, then said "i like the bandit side" of the ladder as last shown: Petty Thief 2 to 5, Cutthroat 6 to 9, Highwayman 10, Knave as the Jack, Poisoner as the Queen, Bandit King as the King, The Robber Baron as the Ace.
 - Open: the name of the swarm type.
 

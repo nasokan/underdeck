@@ -11,7 +11,7 @@ Nish and Claude are in a question and answer design session on the dungeon, the 
 Also in motion: card art. An outside agent (Codex) makes the pictures from the atlas prompts. Its brief is [AGENTS.md](../AGENTS.md).
 
 Open questions with Nish:
-- How do Bandits work, and what is the swarm type called?
+- How do Bandits work, and what is the swarm type called? (Rogue card names are settled.)
 - Are you a hero with your own health, or is the party your health?
 - Do allies you find stay for the whole delve?
 

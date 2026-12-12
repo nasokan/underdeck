@@ -8,15 +8,16 @@
   "value": 9,
   "band": "person",
   "type": "Person",
-  "stock": true,
+  "stock": false,
   "verbs": [
     "answer"
   ],
   "rules": "Answers for 9. A Trap the Trapsmith disarms becomes an item for the rest of the delve.",
   "flavour": "Takes them apart to see why they wanted to kill her.",
   "status": "provisional",
-  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "basis": "Nish agreed Smuggler is the stock Rogue 9 with Trapsmith as its alternate face (December 12). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a keen-eyed artisan kneeling over a dismantled spring trap with fine tools, loupe pushed up on the forehead"
-  }
+  },
+  "nameStatus": "decided"
 }

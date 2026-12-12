@@ -8,15 +8,16 @@
   "value": 9,
   "band": "person",
   "type": "Person",
-  "stock": false,
+  "stock": true,
   "verbs": [
     "answer"
   ],
   "rules": "Answers for 9. Carry one extra prize out of each room.",
   "flavour": "Knows every way out, and what each one costs.",
   "status": "provisional",
-  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "basis": "Nish agreed Smuggler is the stock Rogue 9 with Trapsmith as its alternate face (December 12). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a weather-beaten smuggler in a long coat carrying a covered lantern and a strapped crate through a low tunnel"
-  }
+  },
+  "nameStatus": "decided"
 }
