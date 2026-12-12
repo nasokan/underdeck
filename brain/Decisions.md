@@ -28,6 +28,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - Nish then approved the rest of the Rogue names ("the rest works for me"): Lockpicks, Caltrops, Grapnel, Smoke Pot, Forger at 6, Lookout, Locksmith, Nightblade, The Outrider, The Mistress of Keys, The Spymaster, The Skeleton Key.
 - The Rogue 9 is Smuggler, with Trapsmith as its alternate face. All Rogue names are settled.
 - Bandit names: Nish rejected Footpad and The Prince of Thieves, then said "i like the bandit side" of the ladder as last shown: Petty Thief 2 to 5, Cutthroat 6 to 9, Highwayman 10, Knave as the Jack, Poisoner as the Queen, Bandit King as the King, The Robber Baron as the Ace.
+- Bandits are face down (December 12). How that plays is Claude's wording and sits under Proposals.
 - Open: the name of the swarm type.
 
 ## Art
