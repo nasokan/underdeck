@@ -13,7 +13,7 @@ Also in motion: card art. An outside agent (Codex) makes the pictures from the a
 Open questions with Nish:
 - Party health: is there any, beside your own 20?
 - How do cards get used up, and when do they come back?
-- How do Jokers work?
+- Jokers come last. Nish sees them as wild draws with good or bad effects.
 - Are the Beast and Undead ladders from Underdeck right for this game?
 
 On hold: Fulldeck, the Labyrinth and the Maze. See [Modes](Modes.md).

@@ -13,7 +13,6 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Beast and Undead ladders**, carried over from Underdeck and not reviewed for this game. Beasts: Dire Wolf 6 to 9, Cave Bear 10, Basilisk, Manticore, Wyrm, The Elder Beast. Undead: Skeleton 2 to 5, Ghoul 6 to 9, Wraith 10, Revenant, Banshee, Lich, Bone King.
 - **Card states:** a card is Ready, Spent (in the discard, back on a reshuffle) or Wounded (out for the delve).
 - **Using cards:** a clean win spends the card. Falling short lets you take the gap as damage or wound the card instead. Items are spent on use. Clerics heal you or restore wounded cards. Reshuffling costs health.
-- **The Joker:** the hero card. Wild across classes, copies its partner's value, cannot be wounded. You start with one and earn the second.
 - **Every dungeon rules line and prize** in the atlas.
 
 Back to [Home](Home.md).
