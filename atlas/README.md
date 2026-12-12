@@ -59,6 +59,9 @@ You need only this repository. Work on the branch `claude/project-thread-lbkusz`
 7. Do not edit prompts in `index.json`; it is generated. To change one picture, edit that card's `art.subject`. To change the look of all of them, edit `art-direction.json`. Then run `npm run atlas` and commit.
 8. Commit images with the message `Add card art: <card names>` and push to the same branch. After a run, `npm run atlas` marks which cards have art (`art.hasImage`).
 
+## Showing art in the page
+After `npm run atlas`, run `python3 scripts/atlas-thumbs.py` (needs Pillow). It writes small JPEG copies to `dist-atlas/art/`, which the page loads from beside `index.html`. Publish `index.html` together with those files.
+
 ## Adding or changing a card
 1. Add or edit a file under `cards/`.
 2. Run `npm run atlas`. It fails with a list if a field is missing, a verb is unknown, or a slot has no stock card or more than one.

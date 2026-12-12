@@ -51,7 +51,10 @@ export function loadAtlas() {
     if (!c.art?.subject) errors.push(`${file}: missing art.subject`);
     // Finished art lives beside the cards: atlas/cards/player/fighter/10-knight.json -> atlas/art/player/fighter/10-knight.png
     const image = file.replace('atlas/cards/', 'atlas/art/').replace(/\.json$/, '.png');
-    return { ...c, file, art: { ...c.art, image, hasImage: existsSync(image), prompt: errors.length ? '' : promptFor(c, art) } };
+    const hasImage = existsSync(image);
+    // The page shows a small copy made by scripts/atlas-thumbs.py, at this path beside index.html.
+    const thumb = hasImage ? image.replace('atlas/art/', 'art/').replace(/\.png$/, '.jpg') : undefined;
+    return { ...c, file, art: { ...c.art, image, hasImage, thumb, prompt: errors.length ? '' : promptFor(c, art) } };
   });
   for (const deck of ['player', 'dungeon']) for (const s of SUITS) for (const r of RANKS) {
     const n = cards.filter((c) => c.deck === deck && c.suit === s && c.rank === r && c.stock).length;
