@@ -23,17 +23,20 @@ export interface Cfg {
   mageCap: number;         // most Vermin one Mage fights at once
   healCap: number;         // most one Cleric heals at once
   tiers: [number, number]; // rooms that draw from the low and the middle third of the dungeon
+  itemsLead: number;       // decided by Nish: 1, an item can fight alone with its number (0: items only do their trick)
+  carry: number;           // unused allies that come along to the next room
+  itemsWound: number;      // 1 lets an item take the blow when it falls short (0: only a person can; with an item you take the gap)
 }
 
 export const DEFAULTS: Cfg = {
   health: 20, rooms: 8, monstersPerRoom: 3, alliesPerRoom: 4,
-  partyPerClass: 5, partyPeopleMin: 3,
+  partyPerClass: 5, partyPeopleMin: 2,
   packBonus: 1, beastBonus: 0, riseDivisor: 2, reshuffleCost: 0, mageCap: 99, healCap: 99,
-  tiers: [3, 3],
+  tiers: [3, 3], itemsLead: 1, carry: 1, itemsWound: 0,
 };
 
 export interface Pending { leadId: number; lead: Ally; gap: number }
-export interface Stats { dmg: Record<Suit, number>; wounds: number; healed: number; reshuffles: number; clean: number; rose: number; leftover: number }
+export interface Stats { dmg: Record<Suit, number>; wounds: number; healed: number; reshuffles: number; clean: number; rose: number; leftover: number; dealt?: number; idle?: number; idleItems?: number; idleRooms?: number; shortRooms?: number; cantLead?: number }
 
 export interface Delve {
   seed: string; cfg: Cfg;
@@ -108,7 +111,7 @@ export function newDelve(seed: string, cfg: Partial<Cfg> = {}): Delve {
     over: null, cause: '', log: [], shuffles: 0,
     stats: { dmg: { S: 0, C: 0, D: 0, H: 0 }, wounds: 0, healed: 0, reshuffles: 0, clean: 0, rose: 0, leftover: 0 },
   };
-  deal(g, null);
+  deal(g, []);
   return g;
 }
 
@@ -119,10 +122,11 @@ function hurt(g: Delve, n: number, by: Monster, why: string) {
   if (g.hp <= 0 && !g.over) { g.over = 'dead'; g.cause = why; }
 }
 
-function deal(g: Delve, carry: Ally | null) {
+function deal(g: Delve, carry: Ally[]) {
   g.room++;
   g.monsters = g.dungeon[g.room - 1].map(m => ({ ...m }));
-  g.allies = carry ? [carry] : [];
+  g.allies = [...carry];
+  g.stats.dealt = (g.stats.dealt ?? 0) + carry.length;
   g.flipped = [];
   while (g.allies.length < g.cfg.alliesPerRoom) {
     if (!g.deck.length) {
@@ -134,7 +138,12 @@ function deal(g: Delve, carry: Ally | null) {
       if (g.cfg.reshuffleCost) { g.hp = Math.max(1, g.hp - g.cfg.reshuffleCost); }
     }
     g.allies.push(g.deck.pop()!);
+    g.stats.dealt = (g.stats.dealt ?? 0) + 1;
   }
+  // How the deal looks before any play: cards that cannot lead a fight, and rooms with fewer leaders than monsters.
+  const leaders = g.allies.filter(a => canLead(a, g.cfg)).length;
+  g.stats.cantLead = (g.stats.cantLead ?? 0) + g.allies.length - leaders;
+  if (leaders < g.monsters.length) g.stats.shortRooms = (g.stats.shortRooms ?? 0) + 1;
 }
 
 const ally = (g: Delve, id: number) => g.allies.find(a => a.id === id);
@@ -148,14 +157,14 @@ export function targetsOf(g: Delve, lead: Ally, m: Monster): Monster[] {
   return [m];
 }
 
-export const canLead = (a: Ally) => isPerson(a);
+export const canLead = (a: Ally, cfg?: Cfg) => isPerson(a) || !!cfg?.itemsLead;
 export const canJoin = (a: Ally) => a.suit === 'S';
 
 export interface Preview { power: number; targets: { m: Monster; str: number | null; gap: number | null; rises: boolean }[]; gap: number | null }
 /** What a fight would do. Strength and gap are null for a face-down Bandit: the player commits blind. */
 export function preview(g: Delve, leadId: number, monsterId: number, joinIds: number[]): Preview | null {
   const lead = ally(g, leadId), m = mon(g, monsterId);
-  if (!lead || !m || !canLead(lead)) return null;
+  if (!lead || !m || !canLead(lead, g.cfg)) return null;
   const joins = joinIds.map(id => ally(g, id)).filter((a): a is Ally => !!a && a !== lead && canJoin(a));
   const power = lead.v + joins.reduce((n, a) => n + a.v, 0);
   const targets = targetsOf(g, lead, m).map(t => {
@@ -169,7 +178,7 @@ export function preview(g: Delve, leadId: number, monsterId: number, joinIds: nu
 export function fight(g: Delve, leadId: number, monsterId: number, joinIds: number[] = []): boolean {
   if (!open(g)) return false;
   const lead = ally(g, leadId), m = mon(g, monsterId);
-  if (!lead || !m || !canLead(lead)) return false;
+  if (!lead || !m || !canLead(lead, g.cfg)) return false;
   const joins = [...new Set(joinIds)].map(id => ally(g, id));
   if (joins.some(a => !a || a === lead || !canJoin(a))) return false;
   const power = lead.v + joins.reduce((n, a) => n + a!.v, 0);
@@ -205,10 +214,14 @@ export function fight(g: Delve, leadId: number, monsterId: number, joinIds: numb
   return true;
 }
 
+/** Whether the pending ally may take the blow. An item cannot, unless the knob allows it. */
+export const canWound = (g: Delve) => !!g.pending && (isPerson(g.pending.lead) || !!g.cfg.itemsWound);
+
 /** The trade Nish decided: take the gap as damage, or the ally takes the blow and is wounded for the delve. */
 export function settle(g: Delve, take: 'damage' | 'wound'): boolean {
   const p = g.pending as (Pending & { by: Monster }) | null;
   if (!p || g.over) return false;
+  if (take === 'wound' && !canWound(g)) return false;
   g.pending = null;
   if (take === 'wound') {
     g.wounded.push(p.lead);
@@ -285,7 +298,7 @@ export function tend(g: Delve, clericId: number, what: 'heal' | 'restore'): bool
 export const leftover = (g: Delve) => g.monsters.reduce((n, m) => n + strength(g, m), 0);
 
 /** Leave the room. Standing monsters hit in full, one unused ally comes along, the rest are spent. */
-export function leave(g: Delve, carryId: number | null = null): boolean {
+export function leave(g: Delve, carryId: number | number[] | null = null): boolean {
   if (!open(g)) return false;
   const strs = g.monsters.map(m => strength(g, m));
   g.monsters.forEach((m, i) => {
@@ -295,8 +308,14 @@ export function leave(g: Delve, carryId: number | null = null): boolean {
   });
   if (g.over) return true;
   g.monsters = [];
-  const carry = (carryId === null ? undefined : ally(g, carryId)) ?? null;
-  g.allies.filter(a => a !== carry).forEach(a => g.discard.push(a));
+  const ids = (carryId === null ? [] : Array.isArray(carryId) ? carryId : [carryId]).slice(0, g.cfg.carry);
+  const carry = ids.map(id => ally(g, id)).filter((a): a is Ally => !!a);
+  // Cards that sat out the whole room: neither played nor brought along.
+  const idle = g.allies.filter(a => !carry.includes(a));
+  g.stats.idle = (g.stats.idle ?? 0) + idle.length;
+  g.stats.idleItems = (g.stats.idleItems ?? 0) + idle.filter(isItem).length;
+  if (idle.length) g.stats.idleRooms = (g.stats.idleRooms ?? 0) + 1;
+  idle.forEach(a => g.discard.push(a));
   g.allies = [];
   if (g.room >= g.cfg.rooms) { g.over = 'won'; return true; }
   deal(g, carry);

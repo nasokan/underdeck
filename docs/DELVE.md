@@ -21,10 +21,12 @@ npm run delve:assets      # refresh card names and small art from the atlas (nee
 ## Decided by Nish
 Own health starting at 20 (tentative). The room deals three monsters and four allies face up, one unused ally carries over, no hand. Falling short: take the gap as damage or the ally is wounded for the delve. Beasts, Vermin (pack), Bandits (face down), Undead (rise). Class abilities: Fighters join a fight, a Mage fights every Vermin, a Rogue flips a Bandit and still fights, a Cleric heals or restores in place of fighting and its Undead kills stay down.
 
+Items fight alone with their number (December 12, "sure lets items fight alone"), after Nish found item-heavy rooms left them with useless cards.
+
 ## Defaults chosen for this build (Claude's, all easy to change)
 - **Length:** 8 rooms, 24 monsters drawn from the 52 and sorted so rooms get harder (rooms 1 to 3 weakest, 7 and 8 strongest).
-- **Party:** 20 cards, five per class, at least three of them people. With all 52 a card shows up once at most, so a wound would cost nothing. Twenty cards cycle about once in eight rooms.
-- **Items** (2 to 5 and the Ace) cannot lead a fight. Each does a small version of its class trick: a Fighter item adds its number to a fight, a Rogue item turns up a Bandit and cuts it by its number, a Mage item burns every Vermin for its number, a Cleric item heals you.
+- **Party:** 20 cards, five per class, at least two of them people (three before items could fight). With all 52 a card shows up once at most, so a wound would cost nothing. Twenty cards cycle about once in eight rooms.
+- **Items** (2 to 5 and the Ace) fight with their number, or do a small version of their class trick: a Rogue item turns up a Bandit and cuts it by its number, a Mage item burns every Vermin for its number, a Cleric item heals you. A Fighter item can join a fight like any Fighter. **An item cannot take the blow** (`itemsWound`): if it falls short you take the gap. Without that limit every monster can be removed by wounding a spare 2, and the scripted player wins every delve.
 - **After a clean win** the card is spent. Spent cards shuffle back when the deck runs out, at no cost. Wounded cards do not come back unless a Cleric restores one (the strongest).
 - **Rise:** every Undead rises once at half its number, rounded down, in the same room, unless a Cleric led the fight.
 - **Leaving:** a monster still standing hits for its full number.
@@ -32,7 +34,18 @@ Own health starting at 20 (tentative). The room deals three monsters and four al
 - **Mage:** no cap. **Beasts:** no bonus. **Pack:** +1 per other Vermin.
 - **Not in this build:** Jokers, the shadow mechanic, card rules text from the atlas beyond the class tricks.
 
-## Balance evidence (5,000 seeded delves each, December 12)
+## Balance after items fight alone (December 12, later)
+| Setting | Planner wins | Careless player wins |
+|---|---|---|
+| Before: items cannot fight, 3 people a class | 63% | 3% |
+| Items fight, items may take the blow, 3 people | 100% | not run |
+| Items fight, cannot take the blow, 3 people | 97% | 42% |
+| **Current: items fight, cannot take the blow, 2 people** | **92%** | **28%** |
+| Items fight, cannot take the blow, no people floor | 78% | 13% |
+
+Before the change 26% of dealt cards could not lead a fight and 27% of rooms were dealt fewer leaders than monsters; both are now zero, and hits from monsters left standing fell from 20 a delve to 4. Other options tested and not adopted: dealing five allies (98% for the planner even under the old rules), carrying two (no gain while the room still holds four: 90%).
+
+## Balance evidence for the first build (5,000 seeded delves each, December 12)
 | Player | Wins | Notes |
 |---|---|---|
 | Scripted planner, defaults | 63% | No deaths before room 4; most in rooms 7 and 8. 16% of wins end on 5 health or less. About 3 wounds a delve. |

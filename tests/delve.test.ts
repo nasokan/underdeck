@@ -11,13 +11,13 @@ function stage(allies: Ally[], monsters: Monster[]): Delve {
 }
 
 describe('delve rules', () => {
-  it('builds the same delve from the same seed, with 20 cards and at least 3 people a class', () => {
+  it('builds the same delve from the same seed, with 20 cards and at least 2 people a class', () => {
     const a = newDelve('SEED1'), b = newDelve('SEED1');
     expect(a.allies).toEqual(b.allies);
     expect(a.dungeon).toEqual(b.dungeon);
     const party = [...a.deck, ...a.allies];
     expect(party).toHaveLength(20);
-    for (const s of ['S', 'C', 'D', 'H']) expect(party.filter(c => c.suit === s && c.v >= 6 && c.v <= 13).length).toBeGreaterThanOrEqual(3);
+    for (const s of ['S', 'C', 'D', 'H']) expect(party.filter(c => c.suit === s && c.v >= 6 && c.v <= 13).length).toBeGreaterThanOrEqual(2);
     expect(a.dungeon.flat()).toHaveLength(24);
   });
 
@@ -46,9 +46,20 @@ describe('delve rules', () => {
     expect(h.discard.map(c => c.id)).not.toContain(1);
   });
 
-  it('items cannot lead a fight, and only Fighter cards join one', () => {
+  it('an item fights alone but cannot take the blow', () => {
+    const g = stage([A(1, 'S', 4)], [M(101, 'S', 12)]);
+    expect(fight(g, 1, 101)).toBe(true);
+    expect(g.pending?.gap).toBe(8);
+    expect(settle(g, 'wound')).toBe(false);
+    expect(settle(g, 'damage')).toBe(true);
+    expect(g.hp).toBe(12);
+    const old = stage([A(1, 'S', 4)], [M(101, 'S', 12)]);
+    old.cfg = { ...old.cfg, itemsLead: 0 };
+    expect(fight(old, 1, 101)).toBe(false);
+  });
+
+  it('only Fighter cards join a fight', () => {
     const g = stage([A(1, 'S', 4), A(2, 'C', 8), A(3, 'D', 7)], [M(101, 'S', 12)]);
-    expect(fight(g, 1, 101)).toBe(false);
     expect(fight(g, 2, 101, [3])).toBe(false);
     expect(fight(g, 2, 101, [1])).toBe(true);
     expect(g.pending).toBeNull();

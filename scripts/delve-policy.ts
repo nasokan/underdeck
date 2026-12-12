@@ -2,7 +2,7 @@
 // picks the best by a simple score. It sees only what a player sees: a face-down Bandit is planned
 // against a guess, and nothing about later rooms or the draw is read.
 import {
-  Ally, Delve, Monster, canJoin, canLead, fight, flip, isItem, isPerson, leave, leftover, settle, strength, targetsOf, tend, useItem,
+  Ally, Delve, Monster, canJoin, canLead, canWound, fight, flip, isItem, isPerson, leave, leftover, settle, strength, targetsOf, tend, useItem,
 } from '../src/delve/rules';
 
 export type Act =
@@ -11,7 +11,7 @@ export type Act =
   | { t: 'flip'; rogue: number; mon: number }
   | { t: 'item'; id: number; mon?: number }
   | { t: 'tend'; id: number; what: 'heal' | 'restore' }
-  | { t: 'leave'; carry: number | null };
+  | { t: 'leave'; carry: number[] };
 
 export function apply(g: Delve, a: Act): boolean {
   switch (a.t) {
@@ -38,9 +38,9 @@ function clone(g: Delve): Delve {
 
 const subsets = <T>(a: T[]): T[][] => a.reduce<T[][]>((acc, x) => acc.concat(acc.map(s => [...s, x])), [[]]);
 
-function carryOf(g: Delve): Ally | null {
-  // Carry the card most worth having next room: people over items, then value.
-  return g.allies.reduce<Ally | null>((b, a) => (!b || worth(a) > worth(b) ? a : b), null);
+function carryOf(g: Delve): Ally[] {
+  // Carry the cards most worth having next room: people over items, then value.
+  return [...g.allies].sort((a, b) => worth(b) - worth(a)).slice(0, g.cfg.carry);
 }
 const worth = (a: Ally) => (isPerson(a) ? a.v : a.v === 14 ? 12 : a.v * 0.6);
 
@@ -54,14 +54,14 @@ function leaveScore(g: Delve, start: Delve): number {
   const c = carryOf(g);
   // Health is worth a little more when low, so the bot heals before it is desperate.
   const safety = hp >= 10 ? 0 : -(10 - hp) * 0.6;
-  return hp + safety - wounds + restored + (c && g.room < g.cfg.rooms ? worth(c) * 0.25 : 0) + g.gold * 0.01;
+  return hp + safety - wounds + restored + (g.room < g.cfg.rooms ? c.reduce((n, a) => n + worth(a), 0) * 0.25 : 0) + g.gold * 0.01;
 }
 
 function moves(g: Delve): Act[] {
-  if (g.pending) return [{ t: 'settle', take: 'damage' }, { t: 'settle', take: 'wound' }];
+  if (g.pending) return canWound(g) ? [{ t: 'settle', take: 'damage' }, { t: 'settle', take: 'wound' }] : [{ t: 'settle', take: 'damage' }];
   const out: Act[] = [];
   const joiners = g.allies.filter(canJoin);
-  for (const lead of g.allies.filter(canLead)) {
+  for (const lead of g.allies.filter(a => canLead(a, g.cfg))) {
     const seenVermin = new Set<string>();
     for (const m of g.monsters) {
       const ts = targetsOf(g, lead, m);
@@ -92,7 +92,7 @@ function moves(g: Delve): Act[] {
 
 function search(g: Delve, start: Delve): { score: number; act: Act } {
   let best = g.pending ? { score: -Infinity, act: { t: 'settle', take: 'damage' } as Act }
-    : { score: leaveScore(g, start), act: { t: 'leave', carry: carryOf(g)?.id ?? null } as Act };
+    : { score: leaveScore(g, start), act: { t: 'leave', carry: carryOf(g).map(a => a.id) } as Act };
   for (const act of moves(g)) {
     const n = clone(g);
     if (!apply(n, act)) continue;
@@ -116,12 +116,12 @@ export function choose(g: Delve): Act {
 
 /** A weaker player for comparison: strongest ally at the strongest monster, no tricks, always takes damage. */
 export function chooseNaive(g: Delve): Act {
-  if (g.pending) return { t: 'settle', take: g.pending.gap >= g.hp ? 'wound' : 'damage' };
-  const lead = g.allies.filter(canLead).sort((a, b) => b.v - a.v)[0];
+  if (g.pending) return { t: 'settle', take: g.pending.gap >= g.hp && canWound(g) ? 'wound' : 'damage' };
+  const lead = g.allies.filter(a => canLead(a, g.cfg)).sort((a, b) => b.v - a.v)[0];
   const seen = (m: Monster) => (m.hidden ? 8 : strength(g, m));
   const m = [...g.monsters].sort((a, b) => seen(b) - seen(a))[0];
   if (lead && m) return { t: 'fight', lead: lead.id, mon: m.id, joins: [] };
-  return { t: 'leave', carry: carryOf(g)?.id ?? null };
+  return { t: 'leave', carry: carryOf(g).map(a => a.id) };
 }
 
 export function playOut(g: Delve, pick: (g: Delve) => Act = choose): Delve {

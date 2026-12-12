@@ -4,7 +4,7 @@ import artJson from './gen/art.json';
 import { randomSeed } from '../rng';
 import { wallSvg } from './wall';
 import {
-  Ally, CLASS, Delve, KIND, Monster, Suit, canJoin, fight, flip, isItem, isPerson, leave, naming, newDelve, preview, rank, settle, strength, tend, useItem,
+  Ally, CLASS, Delve, KIND, Monster, Suit, canJoin, canWound, fight, flip, isItem, isPerson, leave, naming, newDelve, preview, rank, settle, strength, tend, useItem,
 } from './rules';
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
@@ -41,10 +41,10 @@ const artClass = (key: string) => (ART.of[key] ? ` has-art art-${ART.of[key]}${A
 function allyCaption(a: Ally): string {
   const item = isItem(a);
   switch (a.suit) {
-    case 'S': return item ? `Item. Adds ${a.v} to a fight` : 'Fights, or joins a fight';
-    case 'C': return item ? `Item. Turns up a Bandit and cuts it by ${a.v}` : 'Fights. Turns up a Bandit first';
-    case 'D': return item ? `Item. Burns every Vermin for ${a.v}` : 'Fights every Vermin at once';
-    case 'H': return item ? `Item. Heals you ${a.v}` : 'Fights, heals or restores';
+    case 'S': return item ? 'Item. Fights, or joins a fight' : 'Fights, or joins a fight';
+    case 'C': return item ? `Item. Fights, or cuts a Bandit by ${a.v}` : 'Fights. Turns up a Bandit first';
+    case 'D': return item ? `Item. Fights, or burns all Vermin for ${a.v}` : 'Fights every Vermin at once';
+    case 'H': return item ? `Item. Fights, or heals you ${a.v}` : 'Fights, heals or restores';
   }
 }
 function monCaption(m: Monster): string {
@@ -93,7 +93,7 @@ function chips(): Map<number, string> {
   const out = new Map<number, string>();
   const a = G.allies.find(x => x.id === lead);
   if (a) {
-    const canFlip = a.suit === 'C' && !G.flipped.includes(a.id);
+    const canFlip = a.suit === 'C' && isPerson(a) && !G.flipped.includes(a.id);
     for (const m of G.monsters) {
       if (m.hidden && canFlip) { out.set(m.id, '<span class="chip">Tap to turn up</span>'); continue; }
       const p = preview(G, a.id, m.id, joins);
@@ -125,10 +125,11 @@ function hint(): string {
   if (a) {
     const power = a.v + joins.reduce((n, id) => n + (G.allies.find(x => x.id === id)?.v ?? 0), 0);
     const more = G.allies.some(x => x !== a && canJoin(x) && !joins.includes(x.id)) ? ' Tap a Fighter card to add it.' : '';
-    const cleric = a.suit === 'H' ? ' Or heal in place of fighting.' : '';
-    return `${allyName(a)} fights with ${power}. Tap a monster.${more}${cleric}`;
+    const other = isItem(a) ? (a.suit === 'S' ? '' : ' Or use its trick below.') : a.suit === 'H' ? ' Or heal in place of fighting.' : '';
+    const blow = isItem(a) ? ' An item cannot take the blow.' : '';
+    return `${allyName(a)} fights with ${power}. Tap a monster.${more}${other}${blow}`;
   }
-  if (joins.length) return 'Fighter items join a fight. Now tap the person who leads.';
+  if (joins.length) return 'Now tap the card that leads the fight.';
   if (!G.monsters.length) return G.room >= G.cfg.rooms ? 'The last room is clear. Finish the delve.' : 'The room is clear. Move on when you are ready.';
   if (!G.allies.length) return 'No cards left. Leaving is the only way on.';
   return 'Tap one of your cards to begin.';
@@ -144,7 +145,14 @@ function actions(): string {
   }
   const out: string[] = [];
   const a = G.allies.find(x => x.id === lead), it = G.allies.find(x => x.id === item);
-  if (a?.suit === 'H') {
+  if (a && isItem(a)) {
+    if (a.suit === 'H') {
+      const n = Math.min(a.v, G.cfg.health - G.hp);
+      out.push(`<button class="btn" data-act="trick" ${n ? '' : 'disabled'}><b>Heal ${n}</b><span>${n ? `You go to ${G.hp + n} health` : 'You are at full health'}</span></button>`);
+    }
+    if (a.suit === 'D' && G.monsters.some(m => m.suit === 'D')) out.push(`<button class="btn" data-act="trick"><b>Burn every Vermin for ${a.v}</b><span>They stay, but weaker</span></button>`);
+    if (a.suit === 'C' && G.monsters.some(m => m.suit === 'C')) out.push(`<button class="btn" data-act="aim"><b>Cut a Bandit by ${a.v}</b><span>Turns it up too. Then tap the Bandit</span></button>`);
+  } else if (a?.suit === 'H') {
     const n = Math.min(a.v, G.cfg.health - G.hp);
     out.push(`<button class="btn" data-act="tend" data-what="heal" ${n ? '' : 'disabled'}><b>Heal ${n}</b><span>${n ? `You go to ${G.hp + n} health` : 'You are at full health'}</span></button>`);
     if (G.wounded.length) {
@@ -171,7 +179,7 @@ function rules(): string {
     <h2 id="rules-h">How a delve plays</h2>
     <ol>
       <li>Each room turns up three monsters and four of your cards. Deal with the monsters, then move on. Survive ${G.cfg.rooms} rooms on ${G.cfg.health} health.</li>
-      <li>Tap a person (6 to King), then tap a monster. If their number meets the monster's, the monster is beaten.</li>
+      <li>Tap one of your cards, then tap a monster. If your card's number meets the monster's, the monster is beaten.</li>
       <li>If they fall short, you choose: take the gap as damage, or the ally takes the blow and is wounded for the rest of the delve.</li>
       <li>A monster still standing when you leave hits you for its full number.</li>
       <li>One unused card comes with you. Spent cards return when your deck runs out. Wounded cards do not.</li>
@@ -183,7 +191,7 @@ function rules(): string {
       <li class="s-D"><i>${GLYPH.D}</i><b>Mage</b> fights every Vermin in the room at once.</li>
       <li class="s-H"><i>${GLYPH.H}</i><b>Cleric</b> can heal you or restore a wounded ally in place of fighting. Undead a Cleric beats stay down.</li>
     </ul>
-    <p>Items (2 to 5 and the Ace) cannot fight alone. They do a small version of their class's trick, written on the card.</p>
+    <p>Items (2 to 5 and the Ace) fight with their number too, or do a small version of their class's trick, written on the card. An item cannot take the blow: if it falls short, you take the gap.</p>
     <h3>The four monsters</h3>
     <ul class="classes mons">
       <li><i>${GLYPH.S}</i><b>Beasts</b> are plain big numbers.</li>
@@ -268,10 +276,6 @@ function tapAlly(id: number) {
   if (!a || G.pending) return;
   if (id === lead || id === item) return clearSel();
   if (joins.includes(id)) { joins = joins.filter(j => j !== id); return; }
-  if (isItem(a)) {
-    if (a.suit === 'S') { item = null; joins.push(id); } else { clearSel(); item = id; }
-    return;
-  }
   item = null;
   if (a.suit === 'S' && lead !== null) { joins.push(id); return; }
   lead = id;
@@ -285,9 +289,10 @@ function tapMon(id: number) {
     if ((it.suit === 'C' && m.suit === 'C') || (it.suit === 'D' && m.suit === 'D')) { useItem(G, it.id, m.id); clearSel(); } else nudge = it.suit === 'C' ? 'That item only works on a Bandit.' : it.suit === 'D' ? 'That item only works on Vermin.' : 'Use the Heal button for that item.';
     return;
   }
-  if (!a) { nudge = joins.length ? 'Tap the person who leads the fight first.' : 'Tap one of your cards first, then a monster.'; return; }
+  if (!a) { nudge = joins.length ? 'Tap the card that leads the fight first.' : 'Tap one of your cards first, then a monster.'; return; }
   if (m.hidden && a.suit === 'C' && isPerson(a) && flip(G, a.id, m.id)) return; // the Rogue stays picked and can still fight
   fight(G, a.id, m.id, joins);
+  if (G.pending && !canWound(G)) settle(G, 'damage'); // an item cannot take the blow, so there is no choice to offer
   clearSel();
 }
 
@@ -306,6 +311,8 @@ function onClick(e: Event) {
   else if (act === 'settle') settle(G, t.dataset.take as 'damage' | 'wound');
   else if (act === 'tend') { if (lead !== null) tend(G, lead, t.dataset.what as 'heal' | 'restore'); clearSel(); }
   else if (act === 'item') { if (item !== null) useItem(G, item); clearSel(); }
+  else if (act === 'trick') { if (lead !== null) useItem(G, lead); clearSel(); }
+  else if (act === 'aim') { const id2 = lead; clearSel(); item = id2; }
   else if (act === 'leave') {
     if (G.allies.length > 1 && G.room < G.cfg.rooms) modal = 'carry';
     else { leave(G, G.allies[0]?.id ?? null); clearSel(); }
