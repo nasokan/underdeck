@@ -10,13 +10,14 @@
   "type": "Legendary relic",
   "stock": true,
   "verbs": [
-    "mend"
+    "play"
   ],
-  "rules": "Once a delve, mend the party to full and bring back every spent ally.",
+  "rules": "Play, once a delve. Heal to full and restore every wounded ally.",
   "flavour": "It has never been empty and nobody has seen it filled.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a wide plain chalice brimming with light on a bare stone altar, straight rays behind it"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

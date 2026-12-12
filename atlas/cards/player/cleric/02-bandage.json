@@ -10,13 +10,14 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "mend"
+    "play"
   ],
-  "rules": "Mend 2.",
+  "rules": "Play. Heal 2.",
   "flavour": "Clean linen has saved more lives than swords.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a neat roll of linen bandage, partly unwound, with a bone pin"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

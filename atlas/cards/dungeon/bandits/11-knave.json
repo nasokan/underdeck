@@ -10,7 +10,7 @@
   "type": "Lord of Bandits",
   "stock": true,
   "answeredBy": "Rogue",
-  "rules": "Enters face down. When flipped, swaps places with another face-down card.",
+  "rules": "Face down. When flipped, swaps places with another face-down card.",
   "prize": "Loaded dice. An item that scouts 2.",
   "flavour": "Every court has one. This one has no court.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a grinning young rake in mismatched stolen finery and a feathered cap, flipping a coin, a dagger at the belt"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

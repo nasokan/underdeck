@@ -10,14 +10,14 @@
   "type": "Item",
   "stock": false,
   "verbs": [
-    "equip",
-    "scout"
+    "equip"
   ],
-  "rules": "Equip. Once a room, the bearer scouts 2.",
+  "rules": "Equip. See the next room's monsters.",
   "flavour": "It shows what is coming and never why.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a clear crystal sphere on a clawed bronze stand, a small distorted room visible inside it"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

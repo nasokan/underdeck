@@ -10,7 +10,7 @@
   "type": "Lord of Vermin",
   "stock": true,
   "answeredBy": "Mage",
-  "rules": "While she lives, each later room on this floor gains a Vermin.",
+  "rules": "While she stands, each later room on this floor gains a Vermin.",
   "prize": "Royal silk. Improve one item for the delve.",
   "flavour": "The whole floor is her nest. You have been felt.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a vast bloated spider at the centre of a great web, egg sacs hanging around her"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

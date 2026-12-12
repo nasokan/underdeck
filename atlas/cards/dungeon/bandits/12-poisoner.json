@@ -10,7 +10,7 @@
   "type": "Lord of Bandits",
   "stock": true,
   "answeredBy": "Rogue",
-  "rules": "Enters face down. The ally who answers her takes 2 harm at the start of each room until mended.",
+  "rules": "Face down. The ally who fights her is wounded even on a win, unless a Cleric is in the room.",
   "prize": "Antidote. Mend 6.",
   "flavour": "She pours for everyone. She drinks last.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a composed woman in a dark gown pouring from a slim vial into a goblet with a calm smile"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

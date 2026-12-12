@@ -10,14 +10,16 @@
   "type": "Person",
   "stock": false,
   "verbs": [
-    "answer"
+    "fight",
+    "scout"
   ],
-  "rules": "Answers for 9. A Trap the Trapsmith disarms becomes an item for the rest of the delve.",
+  "rules": "Fights for 9. Scout. Once a room, one monster counts 3 less.",
   "flavour": "Takes them apart to see why they wanted to kill her.",
   "status": "provisional",
   "basis": "Nish agreed Smuggler is the stock Rogue 9 with Trapsmith as its alternate face (December 12). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a keen-eyed artisan kneeling over a dismantled spring trap with fine tools, loupe pushed up on the forehead"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

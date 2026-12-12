@@ -10,14 +10,14 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "equip",
-    "mend"
+    "equip"
   ],
-  "rules": "Equip. The bearer mends 1 at the end of each room.",
+  "rules": "Equip. Heal 1 when the room ends.",
   "flavour": "Worn smooth by a hundred worried thumbs.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a looped string of wooden prayer beads with a small plain medallion, draped over a book"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -12,11 +12,12 @@
   "verbs": [
     "equip"
   ],
-  "rules": "Equip. The bearer's answers are never halved.",
+  "rules": "Equip. The bearer cannot be wounded.",
   "flavour": "It has kept every promise made on it, including the bad ones.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "an ancient longsword standing upright in a cracked stone, the blade etched with a line of vows, straight rays behind it"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,13 +10,15 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "burn"
   ],
-  "rules": "Answers for 10. A Hex the Magister answers gives its prize twice.",
+  "rules": "Fights for 10. Burn. Vermin get no Pack bonus against him.",
   "flavour": "Has read the book you are afraid of, and annotated it.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a stern scholar-mage in layered formal robes with a tall staff and a floating open book, a chain of office"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,14 +10,15 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "equip"
+    "play"
   ],
-  "rules": "Equip. The bearer counts 2 more against Locks.",
+  "rules": "Play. Flip every face-down Bandit in the room.",
   "flavour": "Six bent wires and a great deal of patience.",
   "status": "provisional",
   "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a leather roll of slender lockpicks and a tension bar, unrolled on a tabletop"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

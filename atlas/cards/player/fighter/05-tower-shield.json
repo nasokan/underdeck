@@ -10,14 +10,14 @@
   "type": "Item",
   "stock": false,
   "verbs": [
-    "equip",
-    "guard"
+    "equip"
   ],
-  "rules": "Equip. The bearer guards for 5 more but cannot burn.",
+  "rules": "Equip. If the bearer falls short, the gap is 5 smaller. The bearer cannot join.",
   "flavour": "A wall you carry in with you.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a tall rectangular tower shield with iron banding and rivets, planted upright in the ground"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

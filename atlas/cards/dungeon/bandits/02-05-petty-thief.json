@@ -16,7 +16,7 @@
   "type": "Bandit",
   "stock": true,
   "answeredBy": "Rogue",
-  "rules": "Enters face down. Left alone, takes gold equal to its value.",
+  "rules": "Face down. Left unbeaten, takes gold equal to its value.",
   "prize": "Gold equal to its value.",
   "flavour": "Fast hands, slow wits.",
   "status": "provisional",
@@ -24,5 +24,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a scrawny thief clutching a stolen purse and looking back over one shoulder"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

@@ -10,12 +10,13 @@
   "type": "Lord of Beasts",
   "stock": true,
   "answeredBy": "Fighter",
-  "rules": "Hits for 12, then 3 more to a second ally with its tail.",
+  "rules": "After its fight, win or lose, you take 3 damage from its tail.",
   "prize": "A hero from your deck joins.",
   "flavour": "A lion's patience and a scorpion's manners.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a lion-bodied beast with a near-human face, bat wings and a raised scorpion tail"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

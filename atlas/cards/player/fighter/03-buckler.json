@@ -10,14 +10,14 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "equip",
-    "guard"
+    "equip"
   ],
-  "rules": "Equip. The bearer guards for 3 more.",
+  "rules": "Equip. If the bearer falls short, the gap is 3 smaller.",
   "flavour": "Small enough to carry, large enough to matter once.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a small round steel buckler with a dented boss and a leather strap, leaning against a stone step"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

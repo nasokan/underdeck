@@ -10,13 +10,15 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
+    "fight",
     "mend"
   ],
-  "rules": "Answers for 11. Mend 4 at the start of each room.",
+  "rules": "Fights for 11. Mend. Heal 2 at the start of each room he is in.",
   "flavour": "Keeps a quiet house and a long memory.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a calm elderly abbot in full habit with a tall crook staff, a ring of keys and a small bell at the belt"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

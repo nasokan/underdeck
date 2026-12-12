@@ -10,7 +10,7 @@
   "type": "Vermin",
   "stock": true,
   "answeredBy": "Mage",
-  "rules": "Pack. One ally who answers it is webbed and misses the next room.",
+  "rules": "Pack. An ally who falls short against it misses the next room.",
   "prize": "Silk. One item guards for 1 more.",
   "flavour": "Patient in a way warm things are not.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "dozens of pale spiders spilling over a web strung with husks"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

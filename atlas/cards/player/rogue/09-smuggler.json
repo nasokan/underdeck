@@ -10,14 +10,16 @@
   "type": "Person",
   "stock": true,
   "verbs": [
-    "answer"
+    "fight",
+    "scout"
   ],
-  "rules": "Answers for 9. Carry one extra prize out of each room.",
+  "rules": "Fights for 9. Scout. Carry one extra ally into the next room.",
   "flavour": "Knows every way out, and what each one costs.",
   "status": "provisional",
   "basis": "Nish agreed Smuggler is the stock Rogue 9 with Trapsmith as its alternate face (December 12). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "a weather-beaten smuggler in a long coat carrying a covered lantern and a strapped crate through a low tunnel"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

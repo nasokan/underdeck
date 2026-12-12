@@ -10,13 +10,15 @@
   "type": "Hero",
   "stock": true,
   "verbs": [
+    "fight",
     "burn"
   ],
-  "rules": "Answers for 13. Once a room, burns without being spent.",
+  "rules": "Fights for 13. Burn. His burn reaches every monster, not only Vermin.",
   "flavour": "Old enough to have made most of the mistakes personally.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "an aged archmage with a long beard and a heavy mantle, seated among orbiting motes, a gnarled staff across the knees"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

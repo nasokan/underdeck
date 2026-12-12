@@ -12,11 +12,12 @@
   "verbs": [
     "play"
   ],
-  "rules": "Draw a circle. One Hex cannot harm you this room.",
+  "rules": "Play. One monster's special rule is off this room.",
   "flavour": "The first thing a mage learns is where to stand.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a stub of white chalk lying inside a half-drawn circle of simple marks on a slate floor"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

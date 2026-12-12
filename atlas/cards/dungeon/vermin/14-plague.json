@@ -10,7 +10,7 @@
   "type": "Legend",
   "stock": true,
   "answeredBy": "Mage",
-  "rules": "Each turn, adds a Rat Swarm to the room. Needs answers from two classes.",
+  "rules": "Takes two allies to fight. Each room it stands, it adds a Rat Swarm.",
   "prize": "Choose a legendary relic.",
   "flavour": "It does not hate you. It has not noticed you.",
   "status": "provisional",
@@ -18,5 +18,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a towering column of swarming vermin and flies in the rough shape of a hooded figure"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

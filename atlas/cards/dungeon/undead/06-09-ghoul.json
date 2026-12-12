@@ -16,12 +16,13 @@
   "type": "Undead",
   "stock": true,
   "answeredBy": "Cleric",
-  "rules": "Hits for its value. The ally it harms cannot be mended this room.",
+  "rules": "You cannot heal in a room where it stands.",
   "prize": "5 gold.",
   "flavour": "It remembers being hungry and nothing else.",
   "status": "provisional",
   "basis": "Name carried over from Underdeck. Nish has not reviewed this ladder for the new game. Rules are a first proposal.",
   "art": {
     "subject": "a hunched hairless corpse-eater with long claws crouched over an open tomb"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

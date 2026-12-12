@@ -10,13 +10,14 @@
   "type": "Item",
   "stock": false,
   "verbs": [
-    "mend"
+    "play"
   ],
-  "rules": "Mend 3. If you are at full health, keep the herbs.",
+  "rules": "Play. Heal 3. If you are at full health, keep the herbs.",
   "flavour": "Bitter in the mouth, kind everywhere else.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a tied bunch of fresh medicinal herbs and flowers with a mortar and pestle"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

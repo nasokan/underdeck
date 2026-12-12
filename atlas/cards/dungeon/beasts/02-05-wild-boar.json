@@ -16,7 +16,7 @@
   "type": "Beast",
   "stock": true,
   "answeredBy": "Fighter",
-  "rules": "Hits one ally for its value.",
+  "rules": "No special rule.",
   "prize": "Meat. Mend 2.",
   "flavour": "It does not turn. It was never going to turn.",
   "status": "provisional",
@@ -24,5 +24,6 @@
   "basis": "Nish approved this name (December 12). Rules text, prize and numbers are a first proposal.",
   "art": {
     "subject": "a massive bristling boar with curved tusks charging head-on through a narrow passage"
-  }
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }

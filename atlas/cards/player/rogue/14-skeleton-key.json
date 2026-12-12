@@ -12,12 +12,13 @@
   "verbs": [
     "equip"
   ],
-  "rules": "Equip. Once a room, the bearer opens one Lock of any rank without an answer.",
+  "rules": "Equip. Once a room, the bearer takes one prize without a fight.",
   "flavour": "It was not made for any one door, which troubles the doors.",
   "status": "provisional",
   "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
   "art": {
     "subject": "an ornate bone-white key with a skull-shaped bow hanging from a chain, straight rays behind it"
   },
-  "nameStatus": "decided"
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
 }
