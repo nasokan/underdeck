@@ -10,14 +10,15 @@
   "type": "Item",
   "stock": true,
   "verbs": [
-    "play"
+    "fight"
   ],
-  "rules": "Play. Flip one face-down card.",
+  "rules": "Fights alone for 3. An item cannot take the blow: if it falls short, you take the gap.",
   "flavour": "Cheap light, honest shadows.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a short tallow candle in a pewter holder, flame leaning, wax pooled at the base"
   },
-  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Play. Flip one face-down card."
 }

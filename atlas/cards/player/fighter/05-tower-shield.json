@@ -10,14 +10,15 @@
   "type": "Item",
   "stock": false,
   "verbs": [
-    "equip"
+    "fight"
   ],
-  "rules": "Equip. If the bearer falls short, the gap is 5 smaller. The bearer cannot join.",
+  "rules": "Fights alone for 5. An item cannot take the blow: if it falls short, you take the gap.",
   "flavour": "A wall you carry in with you.",
   "status": "provisional",
   "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
   "art": {
     "subject": "a tall rectangular tower shield with iron banding and rivets, planted upright in the ground"
   },
-  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Equip. If the bearer falls short, the gap is 5 smaller. The bearer cannot join."
 }
