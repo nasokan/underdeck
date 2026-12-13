@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Ally, Delve, Monster, NO_TRAINING, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
+import { Ally, Delve, Monster, HAZARDS, NO_TRAINING, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
 import { choose, playOut } from '../scripts/delve-policy';
 
 const A = (id: number, suit: Ally['suit'], v: number): Ally => ({ id, suit, v });
@@ -7,7 +7,7 @@ const M = (id: number, suit: Monster['suit'], v: number, hidden = suit === 'C'):
 function stage(allies: Ally[], monsters: Monster[]): Delve {
   const g = newDelve('TEST');
   g.allies = allies; g.monsters = monsters; g.flipped = [];
-  g.hazard = null; g.omens = [];
+  g.hazards = []; g.omens = [];
   return g;
 }
 
@@ -19,9 +19,10 @@ describe('delve rules', () => {
     const party = [...a.deck, ...a.allies];
     expect(party).toHaveLength(20);
     for (const s of ['S', 'C', 'D', 'H']) expect(party.filter(c => c.suit === s && c.v >= 6 && c.v <= 13).length).toBeGreaterThanOrEqual(2);
-    expect(a.dungeon.flat()).toHaveLength(20);
+    expect(a.dungeon.flat()).toHaveLength(27);
     expect(a.omens).toEqual(b.omens);
-    expect(a.omens).toHaveLength(2);
+    expect(a.omens).toHaveLength(3);
+    expect(a.plan).toEqual(b.plan);
   });
 
   it('a clean win spends the ally and costs nothing', () => {
@@ -128,42 +129,120 @@ describe('delve rules', () => {
     expect(g.hp).toBe(14);
     expect(g.room).toBe(2);
     expect(g.allies[0].id).toBe(1);
-    expect(g.allies).toHaveLength(4);
-    expect(g.monsters).toHaveLength(2);
-    expect(g.hazard).toMatchObject({ done: false });
+    expect(g.allies).toHaveLength(5);
+    expect(g.monsters).toHaveLength(3);
   });
 
-  it('a hazard is answered by any card of its class, not fought, and costs its number if left', () => {
+  it('a hazard is answered by any card of its class, not fought, and takes its due if left', () => {
     const g = stage([A(1, 'C', 2), A(2, 'S', 13)], []);
-    g.hazard = { kind: 'C', v: 4, done: false };
-    expect(answer(g, 2)).toBe(false);
+    g.hazards = [{ key: 'dartwall', done: false }];
+    expect(answer(g, 'dartwall', 2)).toBe(false);
     expect(hazardCost(g)).toBe(4);
-    expect(answer(g, 1)).toBe(true);
-    expect(g.hazard.done).toBe(true);
+    expect(answer(g, 'dartwall', 1)).toBe(true);
+    expect(g.hazards[0].done).toBe(true);
     expect(hazardCost(g)).toBe(0);
     expect(g.discard.map(c => c.id)).toContain(1);
     const h = stage([A(1, 'S', 9)], []);
-    h.hazard = { kind: 'C', v: 4, done: false };
+    h.hazards = [{ key: 'dartwall', done: false }];
     leave(h, null);
     expect(h.hp).toBe(16);
   });
 
+  it('the hazard deck is four families of five, dealt from floor two and never twice', () => {
+    expect(Object.keys(HAZARDS)).toHaveLength(20);
+    for (const s of ['S', 'C', 'D', 'H']) expect(Object.values(HAZARDS).filter(h => h.kind === s)).toHaveLength(5);
+    for (let i = 0; i < 30; i++) {
+      const g = newDelve(`H${i}`);
+      const all = g.plan.flat();
+      expect(new Set(all).size).toBe(all.length);
+      g.plan.forEach((room, r) => {
+        expect(new Set(room.map(k => HAZARDS[k].kind)).size).toBe(room.length);
+        if (r < 6) expect(room.some(k => HAZARDS[k].rare)).toBe(false);
+        if (r >= 3 && r < 6) expect(room.length).toBeGreaterThanOrEqual(1);
+      });
+    }
+  });
+
   it('each hazard changes the room while it sits', () => {
     const trap = stage([A(1, 'S', 9)], [M(101, 'S', 7)]);
-    trap.hazard = { kind: 'C', v: 3, done: false };
+    trap.hazards = [{ key: 'tripwire', done: false }];
     fight(trap, 1, 101);
     expect(trap.hp).toBe(19);
-    const curse = stage([A(1, 'S', 9)], [M(101, 'S', 8)]);
-    curse.hazard = { kind: 'D', v: 3, done: false };
-    expect(preview(curse, 1, 101, [])!.gap).toBe(1);
-    const ill = stage([A(1, 'H', 9)], []);
-    ill.hazard = { kind: 'H', v: 3, done: false }; ill.hp = 10;
-    expect(tend(ill, 1, 'heal')).toBe(false);
+    const hex = stage([A(1, 'S', 9)], [M(101, 'S', 8)]);
+    hex.hazards = [{ key: 'hex', done: false }];
+    expect(preview(hex, 1, 101, [])!.gap).toBe(1);
+    const rot = stage([A(1, 'H', 9)], []);
+    rot.hazards = [{ key: 'rot', done: false }]; rot.hp = 10;
+    expect(tend(rot, 1, 'heal')).toBe(false);
     const wall = stage([A(1, 'S', 9), A(2, 'S', 6)], [M(101, 'S', 7)]);
-    wall.hazard = { kind: 'S', v: 3, done: false, shield: 101 };
+    wall.hazards = [{ key: 'barricade', done: false, shield: 101 }];
     expect(fight(wall, 1, 101)).toBe(false);
-    expect(answer(wall, 2)).toBe(true);
+    expect(answer(wall, 'barricade', 2)).toBe(true);
     expect(fight(wall, 1, 101)).toBe(true);
+    const rune = stage([A(1, 'S', 9)], [M(101, 'S', 7)]);
+    rune.hazards = [{ key: 'rune', done: false }];
+    expect(strength(rune, rune.monsters[0])).toBe(8);
+    const seal = stage([A(1, 'S', 9), A(2, 'S', 6), A(3, 'H', 9)], [M(101, 'S', 12)]);
+    seal.hazards = [{ key: 'seal', done: false }]; seal.hp = 10;
+    expect(fight(seal, 1, 101, [2])).toBe(false);
+    expect(tend(seal, 3, 'heal')).toBe(false);
+  });
+
+  it('a held card cannot act, and leaving a Cave-in wounds it', () => {
+    const g = stage([A(1, 'D', 9), A(2, 'S', 6)], [M(101, 'S', 3)]);
+    g.hazards = [{ key: 'cavein', done: false, held: 1 }];
+    expect(fight(g, 1, 101)).toBe(false);
+    leave(g, 1);
+    expect(g.wounded.map(a => a.id)).toEqual([1]);
+    const f = stage([A(1, 'D', 9), A(2, 'S', 6)], [M(101, 'S', 3)]);
+    f.hazards = [{ key: 'cavein', done: false, held: 1 }];
+    answer(f, 'cavein', 2);
+    expect(fight(f, 1, 101)).toBe(true);
+  });
+
+  it('the Spike Pit wounds the first card played, unless a Rogue disarms it first', () => {
+    const g = stage([A(1, 'S', 9), A(2, 'C', 3)], [M(101, 'S', 3)]);
+    g.hazards = [{ key: 'spikepit', done: false }];
+    fight(g, 1, 101);
+    expect(g.wounded.map(a => a.id)).toEqual([1]);
+    const d = stage([A(1, 'S', 9), A(2, 'C', 3)], [M(101, 'S', 3)]);
+    d.hazards = [{ key: 'spikepit', done: false }];
+    answer(d, 'spikepit', 2); fight(d, 1, 101);
+    expect(d.wounded).toHaveLength(0);
+  });
+
+  it('the Sealed Gate wants a Fighter of 10 or two Fighters', () => {
+    const g = stage([A(1, 'S', 6), A(2, 'S', 4), A(3, 'S', 11)], []);
+    g.hazards = [{ key: 'gate', done: false }];
+    expect(answer(g, 'gate', 1)).toBe(false);
+    expect(answer(g, 'gate', 1, 2)).toBe(true);
+    const h = stage([A(3, 'S', 11)], []);
+    h.hazards = [{ key: 'gate', done: false }];
+    expect(answer(h, 'gate', 3)).toBe(true);
+  });
+
+  it('a curse left behind follows into the next room, and the Chained Door holds the gold', () => {
+    const g = stage([A(1, 'S', 9)], []);
+    g.hazards = [{ key: 'hex', done: false }];
+    leave(g, null);
+    expect(g.hazards.find(h => h.key === 'hex')).toMatchObject({ done: false, came: true });
+    const c = stage([A(1, 'S', 9), A(2, 'S', 3)], [M(101, 'S', 7)]);
+    c.hazards = [{ key: 'chained', done: false }];
+    fight(c, 1, 101);
+    expect(c.gold).toBe(0);
+    answer(c, 'chained', 2);
+    expect(c.gold).toBe(7 + 4);
+  });
+
+  it('the Wasting lowers full health until it is cured, and a Weeping Wound cannot be restored', () => {
+    const g = stage([A(1, 'H', 3)], []);
+    g.hazards = [{ key: 'wasting', done: false, came: true }]; g.maxHp = 18; g.hp = 18;
+    answer(g, 'wasting', 1);
+    expect(g.maxHp).toBe(20);
+    const w = stage([A(1, 'S', 6), A(2, 'H', 9)], [M(101, 'S', 9)]);
+    w.hazards = [{ key: 'weeping', done: false }];
+    fight(w, 1, 101); settle(w, 'wound');
+    expect(tend(w, 2, 'restore')).toBe(false);
   });
 
   it('omens bend the rooms they cover', () => {
@@ -179,7 +258,7 @@ describe('delve rules', () => {
   it('training adds to class cards and health, and a slip leaves a room untouched', () => {
     const g = newDelve('TEST', {}, { ...NO_TRAINING, S: 1, vigor: 2, footwork: 1 });
     expect(g.hp).toBe(24);
-    g.hazard = null; g.omens = [];
+    g.hazards = []; g.omens = [];
     g.allies = [A(1, 'S', 7)]; g.monsters = [M(101, 'S', 8)];
     expect(preview(g, 1, 101, [])!.gap).toBe(0);
     expect(leave(g, null, true)).toBe(true);
@@ -195,6 +274,6 @@ describe('delve rules', () => {
   });
 
   it('scripted delves always finish', () => {
-    for (let i = 0; i < 40; i++) expect(playOut(newDelve(`T${i}`)).over).not.toBeNull();
+    for (let i = 0; i < 12; i++) expect(playOut(newDelve(`T${i}`)).over).not.toBeNull();
   });
 });

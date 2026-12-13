@@ -10,6 +10,12 @@ cards, art = {}, {}
 for c in index['cards']:
     if c.get('stock') is False or c.get('shelved'):
         continue
+    if c['deck'] == 'hazard':
+        # Hazards are keyed by family and place in it; their art appears here once the atlas has it.
+        img = Path(c['art']['image']) if c['art'].get('hasImage') else None
+        if img and img.exists():
+            art[f"h-{c['suit']}{c['order']}"] = str(img)
+        continue
     deck = 'p' if c['deck'] == 'player' else 'd'
     values = [{'J': 11, 'Q': 12, 'K': 13, 'A': 14}.get(r) or int(r) for r in c.get('ranks') or [c['rank']]]
     img = Path(c['art']['image']) if c['art'].get('hasImage') else None
@@ -18,10 +24,6 @@ for c in index['cards']:
         cards[key] = {'name': c['name'], 'flavour': c.get('flavour', '')}
         if img and img.exists():
             art[key] = str(img)
-# Hazards borrow two shelved pictures until they have art of their own. Curse and Barricade have none yet.
-for key, path in {'h-C': 'atlas/art/shelf/locks/08-false-chest.png', 'h-H': 'atlas/art/shelf/afflictions/04-spore-cloud.png'}.items():
-    if Path(path).exists():
-        art[key] = path
 out = Path('src/delve/gen'); out.mkdir(parents=True, exist_ok=True)
 done, light = {}, {}
 for key, path in art.items():

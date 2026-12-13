@@ -28,7 +28,7 @@ export function report(runs: number, cfg: Partial<Cfg>, naive = false, train: Tr
     hpWon: avg(g => g.hp, won), close: won.filter(g => g.hp <= 5).length / Math.max(1, won.length),
     wounds: avg(g => g.stats.wounds), healed: avg(g => g.stats.healed), reshuffles: avg(g => g.stats.reshuffles),
     rose: avg(g => g.stats.rose), leftover: avg(g => g.stats.leftover),
-    gold: avg(g => g.gold), answered: avg(g => g.stats.answered ?? 0), endured: avg(g => g.stats.endured ?? 0), hazardDmg: avg(g => g.stats.hazardDmg ?? 0),
+    gold: avg(g => g.gold), answered: avg(g => g.stats.answered ?? 0), endured: avg(g => g.stats.endured ?? 0), followed: avg(g => g.stats.followed ?? 0), hazardDmg: avg(g => g.stats.hazardDmg ?? 0),
     idle: res.reduce((n, g) => n + (g.stats.idle ?? 0), 0) / res.reduce((n, g) => n + (g.stats.dealt ?? 0), 0),
     idleItems: res.reduce((n, g) => n + (g.stats.idleItems ?? 0), 0) / Math.max(1, res.reduce((n, g) => n + (g.stats.idle ?? 0), 0)),
     cantLead: res.reduce((n, g) => n + (g.stats.cantLead ?? 0), 0) / res.reduce((n, g) => n + (g.stats.dealt ?? 0), 0),
@@ -47,6 +47,6 @@ if (process.argv[1]?.endsWith('delve-sim.ts')) {
   console.log(`  per delve: wounds ${r.wounds.toFixed(1)}, healed ${r.healed.toFixed(1)}, reshuffles ${r.reshuffles.toFixed(2)}, Undead risen ${r.rose.toFixed(1)}, hits from monsters left standing ${r.leftover.toFixed(1)}`);
   console.log(`  cards dealt that cannot lead a fight: ${pct(r.cantLead)}; rooms dealt fewer leaders than monsters: ${pct(r.shortRooms)}`);
   console.log(`  cards dealt that were neither played nor carried: ${pct(r.idle)} (${pct(r.idleItems)} of those are items); rooms with at least one: ${pct(r.idleRooms)}`);
-  console.log(`  hazards per delve: answered ${r.answered.toFixed(1)}, left ${r.endured.toFixed(1)}, health lost to them ${r.hazardDmg.toFixed(1)}; gold earned ${r.gold.toFixed(0)}`);
+  console.log(`  hazards per delve: answered ${r.answered.toFixed(1)}, left ${r.endured.toFixed(1)}, followed ${r.followed.toFixed(1)}, health lost to them ${r.hazardDmg.toFixed(1)}; gold earned ${r.gold.toFixed(0)}`);
   console.log(`  damage taken by type: ${JSON.stringify(r.dmg)}`);
 }

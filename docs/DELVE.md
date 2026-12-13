@@ -24,7 +24,7 @@ Own health starting at 20 (tentative). The room deals three monsters and four al
 Items fight alone with their number (December 12, "sure lets items fight alone"), after Nish found item-heavy rooms left them with useless cards.
 
 ## Defaults chosen for this build (Claude's, all easy to change)
-- **Length:** 8 rooms, 24 monsters drawn from the 52 and sorted so rooms get harder (rooms 1 to 3 weakest, 7 and 8 strongest).
+- **Length:** three floors of three rooms (was 8 rooms), 27 monsters drawn from the 52 and sorted so rooms get harder (rooms 1 to 3 weakest, 7 and 8 strongest).
 - **Party:** 20 cards, five per class, at least two of them people (three before items could fight). With all 52 a card shows up once at most, so a wound would cost nothing. Twenty cards cycle about once in eight rooms.
 - **Items** (2 to 5 and the Ace) fight with their number, or do a small version of their class trick: a Rogue item turns up a Bandit and cuts it by its number, a Mage item burns every Vermin for its number, a Cleric item heals you. A Fighter item can join a fight like any Fighter. **An item cannot take the blow** (`itemsWound`): if it falls short you take the gap. Without that limit every monster can be removed by wounding a spare 2, and the scripted player wins every delve.
 - **After a clean win** the card is spent. Spent cards shuffle back when the deck runs out, at no cost. Wounded cards do not come back unless a Cleric restores one (the strongest).
@@ -34,7 +34,57 @@ Items fight alone with their number (December 12, "sure lets items fight alone")
 - **Mage:** no cap. **Beasts:** no bonus. **Pack:** +1 per other Vermin.
 - **Not in this build:** Jokers, the shadow mechanic, card rules text from the atlas beyond the class tricks.
 
-## Hazards, omens and training (December 13)
+## The hazard deck and floors (December 13, later)
+Nish approved a 20-card hazard deck ("yeah this works lets build it") and asked for several rooms a floor, hazards as extra cards in the room, five allies a room, a double-hazard omen and hazards stacking deeper. Nish picked Barricade as the Fighter hazard. This replaces the four-hazard version described in the next section.
+
+**Shape.** Three floors of three rooms (`rooms` 9, `floorRooms` 3). Each room deals three monsters and five allies. Hazards are extra: none on floor one, one a room on floor two, one or two on floor three (`hazardsByFloor` 0, 1, 1.3; the fraction is the chance of a second). The rare card of each family only appears on floor three. A room never gets two hazards of one family, and a hazard is never dealt twice in a delve. One omen a floor; Crooked Halls now means one more hazard in each room. On the stairs you rest and heal 5 (`floorRest`), gold is banked and training can be bought and starts at once.
+
+**The deck** is `HAZARDS` in `rules.ts`, and the atlas has the same 20 under `atlas/cards/hazard/`. Any card of the family's class answers one; it pays 4 gold (8 for a rare).
+
+| Card | While it sits | If you leave it |
+|---|---|---|
+| Barricade | The monster behind it cannot be fought | That monster hits in full |
+| Portcullis | No card carries over | Lose 2 |
+| Cave-in | One dealt card is buried | That card is wounded |
+| Chained Door | Gold won here is locked behind it | No gold here |
+| The Sealed Gate | Needs a Fighter of 10 or two Fighters | Lose 5 |
+| Tripwire | Each fight costs 1 | Lose 2 |
+| Spike Pit | The first card played is wounded | Lose 3 |
+| Snare | The lowest card is held | That card is spent |
+| Dart Wall | Waits | Lose 4 |
+| The False Floor | Waits | No carry, best unused card wounded |
+| Hex | Cards count 2 less | Follows |
+| Darkness | Monsters face down | Follows |
+| Binding Rune | Monsters count 1 more | Lose 2 |
+| Whispers | The highest card is held | That card is spent |
+| The Black Seal | Class abilities and item tricks off | Follows |
+| Rot | No healing | Lose 2 |
+| Fever | Lose 1 on leaving | Follows until cured |
+| Blight | Undead rise at full | Lose 2 |
+| Weeping Wound | Wounds here cannot be restored | Lose 3 |
+| The Wasting | Full health 2 lower | Follows until cured |
+
+**Claude's readings of the table, not reviewed by Nish.**
+- A held card (Cave-in, Snare, Whispers) is never one that could answer that hazard, so the hazard can always be answered if you were dealt the class.
+- The False Floor: the approved text was "lose the ally you carry over". As written a player just carries nothing, so it wounds the best unused card and stops the carry.
+- Answering the Spike Pit itself does not spring it; any other card played first does.
+- A hazard that follows keeps following until answered, across floors, and counts toward the three a room can hold.
+- Slipping away skips health loss only. Held cards, followers and locked gold still apply.
+- Footwork is one level at 120 gold (was two): two slips took the planner to 99%.
+- Rest on the stairs (5 health) is new, added because nine rooms and extra hazards were too hard without it.
+
+**Balance (planner 1,500 delves, careless 3,000).**
+| Setting | Planner | Careless |
+|---|---|---|
+| Before this change (8 rooms, 4 allies, hazard replaces a monster) | 87% | 32% |
+| New shape with no hazards at all | not run | 55% |
+| **Current** | **94%** | **15%** |
+| Current with rest 6 and one more easy room (`tiers=4,3`) | 95% | 19% |
+| Current but floor three never doubles (`hazardsByFloor=0,1,1`) | not run | 24% |
+
+Five allies make the monsters easier and the hazards take that back, but only from a player who plays cards in a poor order: the careless player answers every hazard at once with its weakest matching card and never heals. The planner leaves about half the hazards standing on purpose (Barricade, Snare and Chained Door are often cheap to leave). The gap between careful and careless play is wider than before.
+
+## Hazards, omens and training, first version (December 13, superseded above)
 Nish asked for these three ideas, first built by mistake on the original Underdeck (branch `claude/dungeon-hazards`, left unmerged), to be brought into The Delve. Nish's direction: hazards should feel slightly different from monsters; Rival is rejected as the Fighter hazard; Jokers stay out. Everything below is Claude's translation and default, not yet reviewed.
 
 **Hazards.** One per class: Barricade (Fighter), Trap (Rogue), Curse (Mage), Affliction (Cleric). A hazard takes the place of one monster in rooms 2, 4, 6 and 7 (`hazardRooms`). It has no strength to beat. Any card of its class, whatever its number, answers it; the card is spent, the hazard is stamped (Broken, Disarmed, Dispelled, Cured) and pays its number plus 3 in gold. While it sits it changes the room, and if you leave it there it costs its number in health (`hazardBase` 2, plus 1 every two rooms).
