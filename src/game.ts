@@ -293,13 +293,13 @@ export interface HazardPlan {
 export function hazardPlan(G: Game, c: Card): HazardPlan {
   if (!isHazard(c)) throw new Error('Not a hazard');
   const f = G.f, kind = c.hz, str = hazardStrength(G, c), sg = G.sigils;
-  const valor = str + (kind === 'trap' ? sg.S * 3 : kind === 'curse' ? sg.C * 3 : 0), fury = floorFury(G);
+  const valor = str + (kind === 'trap' ? sg.C * 3 : kind === 'curse' ? sg.D * 3 : kind === 'rival' ? sg.S * 3 : 0), fury = floorFury(G);
   let can = false, why = '', cost = '', raw = 0, also = '', wardable = true, by: HazardPlan['by'];
   if (kind === 'trap') {
     can = f.fleesLeft > 0; why = 'No flees left to spend'; cost = 'Spends 1 flee';
-    raw = Math.max(0, str - sg.S);
+    raw = Math.max(0, str - sg.C);
   } else if (kind === 'curse') {
-    const price = Math.max(1, Math.ceil(str / 2) - sg.C);
+    const price = Math.max(1, Math.ceil(str / 2) - sg.D);
     can = G.gold >= price; why = `Needs ${price} gold`; cost = `Costs ${price} gold`;
     also = '−1 Fury this floor';
   } else if (kind === 'affliction') {
@@ -427,7 +427,7 @@ export function resolve(G: Game, id: number, mode?: Mode): Ev[] {
     const d = HAZARDS[c.hz], name = hazardLore(c.hz, c.v).name;
     if (mode === 'answer') {
       if (c.hz === 'trap') f.fleesLeft--;
-      else if (c.hz === 'curse') G.gold -= Math.max(1, Math.ceil(hz.str / 2) - G.sigils.C);
+      else if (c.hz === 'curse') G.gold -= Math.max(1, Math.ceil(hz.str / 2) - G.sigils.D);
       else if (c.hz === 'affliction') f.potionUsed = true;
       else if (hz.by === 'ally') { const a = f.ally!; a.uses = (a.uses ?? 1) - 1; if (a.uses <= 0) f.ally = null; }
       f.glory += hz.glory; G.totalGlory += hz.glory;

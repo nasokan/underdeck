@@ -115,16 +115,16 @@ A card carries at most one mark for the rest of the run.
 ## Hazards, omens and training (December 13, 2026)
 
 ### Classes and hazards
-Each suit has a class: ♠ Rogue, ♣ Mage, ♦ Fighter, ♥ Cleric. Hazards are dungeon cards (suit `X`, `hz` kind) that are not monsters. Each one is answered by one class's resource, or endured.
+Each suit has a class: ♠ Fighter, ♣ Rogue, ♦ Mage, ♥ Cleric. Hazards are dungeon cards (suit `X`, `hz` kind) that are not monsters. Each one is answered by one class's resource, or endured.
 
 | Hazard | Class | Answer | Endure |
 |---|---|---|---|
-| Trap | ♠ Rogue | Disarm: spend 1 flee | Take its strength as damage, less 1 per ♠ sigil |
-| Curse | ♣ Mage | Dispel: pay half its strength in gold (rounded up), less 1 per ♣ sigil, at least 1 | Lose 1 floor Fury bonus |
+| Trap | ♣ Rogue | Disarm: spend 1 flee | Take its strength as damage, less 1 per ♣ sigil |
+| Curse | ♦ Mage | Dispel: pay half its strength in gold (rounded up), less 1 per ♦ sigil, at least 1 | Lose 1 floor Fury bonus |
 | Affliction | ♥ Cleric | Cure: use the room's potion | Take half its strength (rounded up) as unblockable damage, less 1 per ♥ sigil, at least 1, and the room's potion is spoiled |
-| Rival | ♦ Fighter | Duel: weapon power or a ready fighter at least as strong (the fighter leaves) | Take strength minus weapon power, at least 1, and lose the weapon chain |
+| Rival | ♠ Fighter | Duel: weapon power or a ready fighter at least as strong (the fighter leaves) | Take strength minus weapon power, at least 1, and lose the weapon chain |
 
-- Answering scores Glory: strength × floor Fury. ♠ and ♣ sigils add +3 Valor per level to traps and curses. Enduring scores nothing.
+- Answering scores Glory: strength × floor Fury. Sigils add +3 Valor per level to their own hazard: ♠ to rivals, ♣ to traps, ♦ to curses. The classes follow the shared deck (♠ Fighter, ♣ Rogue, ♦ Mage, ♥ Cleric), so in this game the Mage's ♦ sigil is also the one that powers weapons. Enduring scores nothing.
 - The deck starts with one of each at strength 4. Each new Depth adds two hazards of a seeded kind at strength 3 + Depth (at most 10).
 - Hazards count as room cards: they can be fled from and carried over, and a face-down hazard resolves as answer if possible, otherwise endure.
 

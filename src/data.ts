@@ -159,18 +159,18 @@ export const JOKER_EFFECTS = [
 ] as const;
 
 /* ---------------- classes, hazards, omens and upgrades ---------------- */
-export const CLASS: Record<StandardSuit, string> = { S: 'Rogue', C: 'Mage', D: 'Fighter', H: 'Cleric' };
+export const CLASS: Record<StandardSuit, string> = { S: 'Fighter', C: 'Rogue', D: 'Mage', H: 'Cleric' };
 export interface HazardDef { name: string; suit: StandardSuit; answer: string; endure: string; rule: string; lore: [Lore, Lore] }
 /** Each hazard belongs to one suit's class. Answer it with that class's tool for Glory, or endure it. */
 export const HAZARDS: Record<HazardKey, HazardDef> = {
   trap: {
-    name: 'Trap', suit: 'S', answer: 'Disarm', endure: 'Spring it',
-    rule: 'Disarm it by spending a flee, or spring it and take its strength as damage. Each ♠ sigil level blunts it by 1.',
+    name: 'Trap', suit: 'C', answer: 'Disarm', endure: 'Spring it',
+    rule: 'Disarm it by spending a flee, or spring it and take its strength as damage. Each ♣ sigil level blunts it by 1.',
     lore: [{ name: 'Tripwire', caption: 'Thin, patient and already behind you.' }, { name: 'Spike Pit', caption: 'The floor was a suggestion.' }],
   },
   curse: {
-    name: 'Curse', suit: 'C', answer: 'Dispel', endure: 'Bear it',
-    rule: 'Dispel it with gold, or bear it and lose 1 Fury for the rest of the floor. Each ♣ sigil level makes dispelling 1 cheaper.',
+    name: 'Curse', suit: 'D', answer: 'Dispel', endure: 'Bear it',
+    rule: 'Dispel it with gold, or bear it and lose 1 Fury for the rest of the floor. Each ♦ sigil level makes dispelling 1 cheaper.',
     lore: [{ name: 'Evil Eye', caption: 'It blinked first. It was not a contest.' }, { name: 'Old Hex', caption: 'Somebody meant this. Probably not for you.' }],
   },
   affliction: {
@@ -179,7 +179,7 @@ export const HAZARDS: Record<HazardKey, HazardDef> = {
     lore: [{ name: 'Grave Chill', caption: 'A cough with ambitions.' }, { name: 'Rot Fever', caption: 'You are warm. That is the problem.' }],
   },
   rival: {
-    name: 'Rival', suit: 'D', answer: 'Duel', endure: 'Take the beating',
+    name: 'Rival', suit: 'S', answer: 'Duel', endure: 'Take the beating',
     rule: 'Duel it with a weapon or ready fighter at least as strong, or take the difference as damage and lose your weapon chain.',
     lore: [{ name: 'Tomb Robber', caption: 'Got here first. Resents the company.' }, { name: 'Black Knight', caption: 'None shall pass. He has checked.' }],
   },
@@ -202,9 +202,9 @@ export const OMENS: Record<OmenKey, OmenDef> = {
 export interface UpDef { name: string; desc: string; base: number; step: number; max?: number; suit?: StandardSuit }
 /** Permanent upgrades sold on the training shelf. Cost is base + step per level already bought. */
 export const UPGRADES: Record<UpKey, UpDef> = {
-  sigilS: { name: 'Rogue’s Sigil ♠', desc: 'Undead give +3 Valor. Traps give +3 Valor and hurt 1 less.', base: 4, step: 2, suit: 'S' },
-  sigilC: { name: 'Mage’s Sigil ♣', desc: 'Beasts give +3 Valor. Curses give +3 Valor and cost 1 less to dispel.', base: 4, step: 2, suit: 'C' },
-  sigilD: { name: 'Fighter’s Sigil ♦', desc: 'Weapons and fighters gain +1 power, which also counts against rivals.', base: 4, step: 2, suit: 'D' },
+  sigilS: { name: 'Fighter’s Sigil ♠', desc: 'Undead give +3 Valor. Rivals give +3 Valor.', base: 4, step: 2, suit: 'S' },
+  sigilC: { name: 'Rogue’s Sigil ♣', desc: 'Beasts give +3 Valor. Traps give +3 Valor and hurt 1 less.', base: 4, step: 2, suit: 'C' },
+  sigilD: { name: 'Mage’s Sigil ♦', desc: 'Weapons and recruited allies gain +1 power. Curses give +3 Valor and cost 1 less to dispel.', base: 4, step: 2, suit: 'D' },
   sigilH: { name: 'Cleric’s Sigil ♥', desc: 'Potions and medics heal +2 more; wards gain +2. Afflictions hurt 1 less.', base: 4, step: 2, suit: 'H' },
   vigor: { name: 'Vigor', desc: '+2 max HP, and heal 2.', base: 5, step: 2 },
   footwork: { name: 'Footwork', desc: '+1 flee on every floor.', base: 8, step: 6, max: 2 },

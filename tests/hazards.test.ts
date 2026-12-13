@@ -36,10 +36,22 @@ describe('hazard cards', () => {
 
   it('the rogue sigil blunts a sprung trap and adds Valor to a disarmed one', () => {
     const g = stage([hz('trap', 7), hz('trap', 4)]);
-    g.sigils.S = 2;
+    g.sigils.C = 2;
     const [a, b] = g.f.room.map(s => s.c);
     expect(hazardPlan(g, a).glory).toBe(13);
     expect(hazardPlan(g, b).dmg).toBe(2);
+  });
+
+  it('each class sigil works on its own hazard: mage on curses, fighter on rivals', () => {
+    const g = stage([hz('curse', 7), hz('rival', 4), hz('trap', 4)]);
+    g.gold = 10; g.sigils.D = 1; g.sigils.S = 2;
+    const [c, r, t] = g.f.room.map(s => s.c);
+    resolve(g, c.id, 'answer');
+    expect(g.gold).toBe(7);
+    expect(g.f.glory).toBe(10);
+    expect(hazardPlan(g, r).valor).toBe(10);
+    expect(hazardPlan(g, t).valor).toBe(4);
+    expect(hazardPlan(g, t).dmg).toBe(4);
   });
 
   it('a curse is dispelled with gold, or costs 1 Fury for the floor', () => {
