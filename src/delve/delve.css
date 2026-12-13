@@ -11,7 +11,7 @@
   --index: Georgia, 'Times New Roman', serif;
   /* A card is as wide as a quarter of the row, or as two rows of cards allow in the height left, whichever is smaller. */
   --gap: 10px;
-  --cw: max(78px, min(calc((100vw - 28px - 3 * var(--gap)) / 4), calc((100dvh - 282px) * 5 / 14), 196px));
+  --cw: max(78px, min(calc((100vw - 28px - 3 * var(--gap)) / 4), calc((100dvh - 312px) * 5 / 14), 196px));
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; }
@@ -134,6 +134,38 @@ p { margin: 0; }
 .mon.back .big { color: var(--bone); right: auto; left: 50%; top: 13cqw; translate: -50% 0; font-size: 64cqw; -webkit-text-stroke: 5cqw var(--char); paint-order: stroke fill; }
 .mon:hover { translate: 0 -3px; }
 
+/* The omen: one rule change over a few rooms, announced like a notice chalked above the door. */
+.omen { margin: -2px 0 10px; font-size: 14.5px; line-height: 1.25; color: var(--mute); display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.omen i { font-style: normal; font-family: var(--title); font-size: 17px; color: var(--bone); }
+.omen b { color: var(--bone); }
+.omen.on { color: var(--bone); }
+.omen.on i { color: #fff; background: var(--red); padding: 0 7px 2px; rotate: -2deg; }
+.omen .next { color: var(--mute); }
+.omen .next b { color: var(--mute); }
+
+/* A hazard is not a monster: an arched plaque with a dashed edge and no number in the corner. */
+.hazard { color: var(--bone); }
+.hazard .art { background-color: var(--char-2); border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+.hazard::after { border-style: dashed; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+.hazard:not(.has-art) .art::before { content: ''; position: absolute; inset: 22% 14% 36%; background: var(--acc); rotate: 45deg; }
+.hazard:not(.has-art) .big { color: var(--bone); right: auto; left: 50%; translate: -50% 0; top: 17cqw; font-size: 56cqw; }
+.hazard.s-S, .hazard.s-C { --acc: var(--blue); }
+.hazard.s-D, .hazard.s-H { --acc: var(--red); }
+.hazard .foot { background: var(--char); box-shadow: 0 -2px 0 var(--bone); }
+.hazard .cap { font-size: max(6.2cqw, 10px); }
+.hazard.done .art { filter: grayscale(1) brightness(.5); }
+.hazard.done { opacity: .85; }
+.chip.stamp { color: var(--red-deep); font-size: max(13cqw, 16px); rotate: -11deg; top: 38%; }
+.chip.stamp::before { border-color: var(--red-deep); border-width: max(3px, 1.8cqw); }
+.mon.walled .art { filter: brightness(.45) grayscale(.6); }
+.mon.back.fog .art { background:
+  radial-gradient(ellipse at 30% 30%, rgba(241, 234, 220, .34), transparent 55%),
+  radial-gradient(ellipse at 72% 62%, rgba(241, 234, 220, .26), transparent 50%),
+  radial-gradient(ellipse at 40% 85%, rgba(241, 234, 220, .2), transparent 45%), var(--char-2); }
+/* a card whose number is changed by training, a Curse or an omen says so */
+.mod { position: absolute; left: 0; top: 43cqw; font-weight: 900; font-size: max(6.6cqw, 10.5px); line-height: 1; padding: 1.4cqw 3cqw 1.8cqw 6cqw; color: var(--bone); background: var(--blue); }
+.mod.down { background: var(--red-deep); }
+
 /* what a tap would do, stamped across the monster */
 .chip { position: absolute; left: 50%; top: 45%; translate: -50% -50%; rotate: -4deg; width: max-content; max-width: 108%; text-align: center; color: var(--ink); font-family: var(--title); font-size: max(10.5cqw, 14px); line-height: 1.05; padding: 3cqw 6cqw 3.8cqw; z-index: 2; isolation: isolate; }
 .chip::before { content: ''; position: absolute; inset: 0; background: var(--bone); border: max(2px, 1.3cqw) solid var(--ink); box-shadow: 0 0 0 max(2px, 1.3cqw) var(--bone); filter: url(#ink1); z-index: -1; }
@@ -185,7 +217,7 @@ p { margin: 0; }
 .end dd { margin: 0; font-family: var(--index); font-weight: 700; font-size: 20px; }
 
 @media (max-width: 560px) {
-  :root { --gap: 6px; --cw: max(72px, min(calc((100vw - 16px - 12px - 3 * var(--gap)) / 4), calc((100dvh - 300px) * 5 / 14))); }
+  :root { --gap: 6px; --cw: max(72px, min(calc((100vw - 16px - 12px - 3 * var(--gap)) / 4), calc((100dvh - 350px) * 5 / 14))); }
   .delve { padding: 8px 8px 10px; }
   .party { padding: 8px 6px 10px; }
   .mast h1 { font-size: 26px; }
@@ -197,3 +229,19 @@ p { margin: 0; }
   .end dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Training: a ledger of what you have bought. */
+.train { list-style: none; margin: 14px 0 0; padding: 0; }
+.train li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--ink-soft); margin: 0; }
+.train li > div { flex: 1 1 auto; min-width: 0; }
+.train li b { font-size: 17px; }
+.train p { margin: 1px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+.lv { display: inline-flex; gap: 4px; margin-left: 9px; vertical-align: 1px; }
+.lv i { width: 10px; height: 10px; border: 2px solid var(--ink); rotate: 45deg; }
+.lv i.on { background: var(--red); border-color: var(--red); }
+.sheet .btn.small { flex: 0 0 auto; width: auto; min-height: 40px; margin: 0; padding: 4px 14px 6px; }
+.maxed { font-family: var(--title); font-size: 18px; color: var(--ink-soft); rotate: -6deg; padding: 0 10px; }
+.num { font-family: var(--index); font-size: 1.15em; }
+.link.dark { color: var(--ink-soft); margin-top: 12px; font-size: 14px; }
+.bank { margin: 14px 0 0; font-size: 16px; }
+@media (max-width: 560px) { .tools { gap: 10px; } .link { font-size: 14px; } .omen { font-size: 13px; } }

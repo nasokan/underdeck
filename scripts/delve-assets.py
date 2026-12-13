@@ -18,6 +18,10 @@ for c in index['cards']:
         cards[key] = {'name': c['name'], 'flavour': c.get('flavour', '')}
         if img and img.exists():
             art[key] = str(img)
+# Hazards borrow two shelved pictures until they have art of their own. Curse and Barricade have none yet.
+for key, path in {'h-C': 'atlas/art/shelf/locks/08-false-chest.png', 'h-H': 'atlas/art/shelf/afflictions/04-spore-cloud.png'}.items():
+    if Path(path).exists():
+        art[key] = path
 out = Path('src/delve/gen'); out.mkdir(parents=True, exist_ok=True)
 done, light = {}, {}
 for key, path in art.items():

@@ -30,9 +30,41 @@ Items fight alone with their number (December 12, "sure lets items fight alone")
 - **After a clean win** the card is spent. Spent cards shuffle back when the deck runs out, at no cost. Wounded cards do not come back unless a Cleric restores one (the strongest).
 - **Rise:** every Undead rises once at half its number, rounded down, in the same room, unless a Cleric led the fight.
 - **Leaving:** a monster still standing hits for its full number.
-- **Rewards:** gold for each clean win, shown as a score only.
+- **Rewards:** gold for each clean win and each hazard answered; banked for training (see below).
 - **Mage:** no cap. **Beasts:** no bonus. **Pack:** +1 per other Vermin.
 - **Not in this build:** Jokers, the shadow mechanic, card rules text from the atlas beyond the class tricks.
+
+## Hazards, omens and training (December 13)
+Nish asked for these three ideas, first built by mistake on the original Underdeck (branch `claude/dungeon-hazards`, left unmerged), to be brought into The Delve. Nish's direction: hazards should feel slightly different from monsters; Rival is rejected as the Fighter hazard; Jokers stay out. Everything below is Claude's translation and default, not yet reviewed.
+
+**Hazards.** One per class: Barricade (Fighter), Trap (Rogue), Curse (Mage), Affliction (Cleric). A hazard takes the place of one monster in rooms 2, 4, 6 and 7 (`hazardRooms`). It has no strength to beat. Any card of its class, whatever its number, answers it; the card is spent, the hazard is stamped (Broken, Disarmed, Dispelled, Cured) and pays its number plus 3 in gold. While it sits it changes the room, and if you leave it there it costs its number in health (`hazardBase` 2, plus 1 every two rooms).
+
+| Hazard | While it sits |
+|---|---|
+| Barricade | The monster behind it cannot be fought. |
+| Trap | Each fight costs you 1 health. |
+| Curse | Your cards count 2 less in a fight. |
+| Affliction | You cannot heal. |
+
+The hazard is always face up and answering is always a choice, so no card is spent without the player choosing it, and there is no item that deletes a hazard for free.
+
+**Omens.** Two a delve (`omenStarts` rooms 3 and 6, each lasting to the room before the next or the end), named ahead of time in a line above the room. Grave Fog (one more monster enters face down), Lean Season (heals 2 less), Damp Stone (items count 2 less), Blood Moon (monsters +1), Toll Gate (no card carries over), Crooked Halls (hazards cost 2 more), The Tithe (half gold), Restless Dead (Undead rise at full).
+
+**Training.** Gold is banked when a delve ends and kept in the browser (`underdeck-delve-meta-v1`). It buys: a sigil per class (+1 to that class's cards, 3 levels, 40/60/80), Vigor (+2 health, 3 levels, 40/60/80), Footwork (one slip a delve: leave a room and take no hits, 2 levels, 80/120). A delve earns about 100 gold.
+
+**Balance (3,000 delves each).**
+| Setting | Planner | Careless |
+|---|---|---|
+| Before (no hazards or omens) | 92% | 28% |
+| Hazards only | 92% | not run |
+| Omens only | 86% | 25% |
+| **Current: both, no training** | **87%** | **32%** |
+| All four sigils at 1 | 93% | 43% |
+| Vigor 3 | 95% | 43% |
+| Footwork 2 | 99% | 32% |
+| Everything bought | 100% | 83% |
+
+Hazards barely move the win rate because they replace a monster; omens are what make it harder. Footwork is very strong for a careful player and may need a higher price or one level. Art: the Trap and Affliction borrow shelved atlas pictures (False Chest, Spore Cloud); Curse and Barricade have none yet.
 
 ## Balance after items fight alone (December 12, later)
 | Setting | Planner wins | Careless player wins |

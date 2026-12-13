@@ -4,12 +4,14 @@ import artJson from './gen/art.json';
 import { randomSeed } from '../rng';
 import { wallSvg } from './wall';
 import {
-  Ally, CLASS, Delve, KIND, Monster, Suit, canJoin, canWound, fight, flip, isItem, isPerson, leave, naming, newDelve, preview, rank, settle, strength, tend, useItem,
+  Ally, CLASS, Delve, HAZARDS, KIND, Monster, NO_TRAINING, OMENS, Suit, TRAINING, TrainKey, Training, answer, canHeal, canJoin, canWound, carryRoom, fight, flip, hazardCost, healFor, isItem, isPerson,
+  leave, naming, newDelve, omenAt, powerOf, preview, rank, settle, shielded, strength, tend, useItem, worthOf,
 } from './rules';
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
 const ART = artJson as { of: Record<string, string>; img: Record<string, string>; field: string[] };
-const SAVE = 'underdeck-delve-v1';
+const SAVE = 'underdeck-delve-v2';
+const META = 'underdeck-delve-meta-v1';
 const SEEN = 'underdeck-delve-rules-seen-v1';
 const GLYPH: Record<Suit, string> = { S: '♠︎', C: '♣︎', D: '♦︎', H: '♥︎' };
 
@@ -17,7 +19,9 @@ let G: Delve;
 let lead: number | null = null;
 let joins: number[] = [];
 let item: number | null = null;
-let modal: null | 'rules' | 'carry' = null;
+let modal: null | 'rules' | 'carry' | 'train' = null;
+/** What is kept between delves: banked gold and training bought with it. */
+let meta: { gold: number; training: Training } = { gold: 0, training: { ...NO_TRAINING } };
 let nudge = '';
 let abandon = false;
 let lastHp = 0;
@@ -42,9 +46,9 @@ function allyCaption(a: Ally): string {
   const item = isItem(a);
   switch (a.suit) {
     case 'S': return item ? 'Item. Fights, or joins a fight' : 'Fights, or joins a fight';
-    case 'C': return item ? `Item. Fights, or cuts a Bandit by ${a.v}` : 'Fights. Turns up a Bandit first';
-    case 'D': return item ? `Item. Fights, or burns all Vermin for ${a.v}` : 'Fights every Vermin at once';
-    case 'H': return item ? `Item. Fights, or heals you ${a.v}` : 'Fights, heals or restores';
+    case 'C': return item ? `Item. Fights, or cuts a Bandit by ${worthOf(G, a)}` : 'Fights. Turns up a hidden card first';
+    case 'D': return item ? `Item. Fights, or burns all Vermin for ${worthOf(G, a)}` : 'Fights every Vermin at once';
+    case 'H': return item ? `Item. Fights, or heals you ${worthOf(G, a)}` : 'Fights, heals or restores';
   }
 }
 function monCaption(m: Monster): string {
@@ -60,31 +64,48 @@ function monCaption(m: Monster): string {
 }
 
 function allyCard(a: Ally, extra = '', act = 'ally'): string {
-  const tag = a.id === lead ? 'Leads' : joins.includes(a.id) ? `Joins +${a.v}` : a.id === item ? 'Ready' : '';
+  const tag = a.id === lead ? 'Leads' : joins.includes(a.id) ? `Joins +${powerOf(G, a)}` : a.id === item ? 'Ready' : '';
   const cls = `${a.id === lead ? ' is-lead' : ''}${joins.includes(a.id) ? ' is-join' : ''}${a.id === item ? ' is-lead' : ''}${isItem(a) ? ' is-item' : ''}`;
   return `<button class="card ally s-${a.suit}${cls}${artClass(`p-${a.suit}-${a.v}`)} ${extra}" data-act="${act}" data-id="${a.id}" aria-pressed="${tag ? 'true' : 'false'}" aria-label="${esc(`${allyName(a)}, ${CLASS[a.suit]} ${rank(a.v)}. ${allyCaption(a)}`)}">
     <span class="art"><span class="big">${GLYPH[a.suit]}</span></span>
     <span class="idx"><b>${rank(a.v)}</b><i>${GLYPH[a.suit]}</i></span>
+    ${G && !G.over && powerOf(G, a) !== a.v && act === 'ally' ? `<span class="mod ${powerOf(G, a) > a.v ? 'up' : 'down'}">fights as ${powerOf(G, a)}</span>` : ''}
     ${tag ? `<span class="tag">${tag}</span>` : ''}
     <span class="foot"><span class="nm">${esc(allyName(a))}</span><span class="cap">${allyCaption(a)}</span></span>
   </button>`;
 }
 
 function monCard(m: Monster, chip: string): string {
+  if (shielded(G, m) && m.hidden) chip = '<span class="chip">Behind the Barricade</span>';
   if (m.hidden) {
-    return `<button class="card mon back" data-act="mon" data-id="${m.id}" aria-label="A face-down Bandit">
+    return `<button class="card mon back${m.fog ? ' fog' : ''}${shielded(G, m) ? ' walled' : ''}" data-act="mon" data-id="${m.id}" aria-label="${m.fog ? 'A monster hidden in the fog' : 'A face-down Bandit'}">
       <span class="art"><span class="big">?</span></span>
       ${chip}
-      <span class="foot"><span class="nm">Bandit</span><span class="cap">Face down. A Rogue can turn it up</span></span>
+      <span class="foot"><span class="nm">${m.fog ? 'In the fog' : 'Bandit'}</span><span class="cap">Face down. A Rogue can turn it up</span></span>
     </button>`;
   }
   const s = strength(G, m);
   const face = m.risen ? G.dungeon.flat().find(o => o.id === m.id)?.v ?? m.v : m.v;
-  return `<button class="card mon s-${m.suit}${m.risen ? ' risen' : ''}${artClass(`d-${m.suit}-${face}`)}" data-act="mon" data-id="${m.id}" aria-label="${esc(`${monName(m)}, counts ${s}. ${monCaption(m)}`)}">
+  if (shielded(G, m) && !chip) chip = '<span class="chip">Behind the Barricade</span>';
+  return `<button class="card mon s-${m.suit}${m.risen ? ' risen' : ''}${shielded(G, m) ? ' walled' : ''}${artClass(`d-${m.suit}-${face}`)}" data-act="mon" data-id="${m.id}" aria-label="${esc(`${monName(m)}, counts ${s}. ${monCaption(m)}`)}">
     <span class="art"><span class="big">${KIND[m.suit][0]}</span></span>
     <span class="idx"><b>${s}</b><i>${GLYPH[m.suit]}</i></span>
     ${chip}
     <span class="foot"><span class="nm">${esc(monName(m))}</span><span class="cap">${monCaption(m)}</span></span>
+  </button>`;
+}
+
+/** A hazard is not a monster, so it does not look like one: an arched plaque with its rule on it, stamped once answered. */
+function hazardCard(): string {
+  const h = G.hazard;
+  if (!h) return '';
+  const d = HAZARDS[h.kind], picked = G.allies.find(x => x.id === lead || x.id === item || joins.includes(x.id));
+  const chip = h.done ? `<span class="chip stamp">${d.stamp}</span>`
+    : picked ? (picked.suit === h.kind ? `<span class="chip good">${d.verb} it</span>` : `<span class="chip">Needs a ${CLASS[h.kind]} card</span>`) : '';
+  return `<button class="card hazard s-${h.kind}${h.done ? ' done' : ''}${artClass(`h-${h.kind}`)}" data-act="hazard" aria-label="${esc(`${d.name}. ${d.sits} Leaving it costs ${hazardCost(G)} health. Any ${CLASS[h.kind]} card answers it.`)}">
+    <span class="art"><span class="big">${d.name[0]}</span></span>
+    ${chip}
+    <span class="foot"><span class="nm">${d.name}</span><span class="cap">${h.done ? `${d.stamp}. It does nothing now` : `${d.sits} Leave it: lose ${hazardCost(G)}. Any ${GLYPH[h.kind]} ${CLASS[h.kind]} card ends it`}</span></span>
   </button>`;
 }
 
@@ -95,6 +116,7 @@ function chips(): Map<number, string> {
   if (a) {
     const canFlip = a.suit === 'C' && isPerson(a) && !G.flipped.includes(a.id);
     for (const m of G.monsters) {
+      if (shielded(G, m)) continue;
       if (m.hidden && canFlip) { out.set(m.id, '<span class="chip">Tap to turn up</span>'); continue; }
       const p = preview(G, a.id, m.id, joins);
       if (!p) continue;
@@ -108,8 +130,7 @@ function chips(): Map<number, string> {
     }
   }
   const it = G.allies.find(x => x.id === item);
-  if (it?.suit === 'C') G.monsters.filter(m => m.suit === 'C').forEach(m => out.set(m.id, `<span class="chip good">Cut by ${it.v}</span>`));
-  if (it?.suit === 'D') G.monsters.filter(m => m.suit === 'D').forEach(m => out.set(m.id, `<span class="chip good">Burn ${it.v}</span>`));
+  if (it?.suit === 'C') G.monsters.filter(m => m.suit === 'C' || m.hidden).forEach(m => out.set(m.id, `<span class="chip good">Cut by ${worthOf(G, it)}</span>`));
   return out;
 }
 
@@ -117,22 +138,27 @@ function hint(): string {
   if (nudge) return nudge;
   if (G.pending) return `${allyName(G.pending.lead)} fell ${G.pending.gap} short. Choose who pays.`;
   const a = G.allies.find(x => x.id === lead), it = G.allies.find(x => x.id === item);
-  if (it) {
-    if (it.suit === 'H') return `${allyName(it)} heals you for up to ${it.v}.`;
-    if (it.suit === 'D') return G.monsters.some(m => m.suit === 'D') ? `${allyName(it)} burns every Vermin for ${it.v}.` : 'There are no Vermin here to burn.';
-    return G.monsters.some(m => m.suit === 'C') ? `Tap a Bandit to turn it up and cut it by ${it.v}.` : 'There are no Bandits here.';
-  }
+  const hz = G.hazard && !G.hazard.done ? G.hazard : null;
+  if (it) return G.monsters.some(m => m.suit === 'C' || m.hidden) ? `Tap a Bandit or a face-down card to turn it up and cut it by ${worthOf(G, it)}.` : 'There is nothing here to cut.';
   if (a) {
-    const power = a.v + joins.reduce((n, id) => n + (G.allies.find(x => x.id === id)?.v ?? 0), 0);
+    const power = powerOf(G, a) + joins.reduce((n, id) => { const j = G.allies.find(x => x.id === id); return n + (j ? powerOf(G, j) : 0); }, 0);
     const more = G.allies.some(x => x !== a && canJoin(x) && !joins.includes(x.id)) ? ' Tap a Fighter card to add it.' : '';
     const other = isItem(a) ? (a.suit === 'S' ? '' : ' Or use its trick below.') : a.suit === 'H' ? ' Or heal in place of fighting.' : '';
     const blow = isItem(a) ? ' An item cannot take the blow.' : '';
-    return `${allyName(a)} fights with ${power}. Tap a monster.${more}${other}${blow}`;
+    const key = hz && a.suit === hz.kind ? ` Or tap the ${HAZARDS[hz.kind].name} to ${HAZARDS[hz.kind].verb.toLowerCase()} it.` : '';
+    return `${allyName(a)} fights with ${power}. Tap a monster.${more}${other}${key}${blow}`;
   }
   if (joins.length) return 'Now tap the card that leads the fight.';
-  if (!G.monsters.length) return G.room >= G.cfg.rooms ? 'The last room is clear. Finish the delve.' : 'The room is clear. Move on when you are ready.';
+  if (!G.monsters.length && !hz) return G.room >= G.cfg.rooms ? 'The last room is clear. Finish the delve.' : 'The room is clear. Move on when you are ready.';
   if (!G.allies.length) return 'No cards left. Leaving is the only way on.';
+  if (hz && G.allies.some(x => x.suit === hz.kind)) return `Tap one of your cards to begin. A ${CLASS[hz.kind]} card can ${HAZARDS[hz.kind].verb.toLowerCase()} the ${HAZARDS[hz.kind].name}.`;
   return 'Tap one of your cards to begin.';
+}
+
+function healButton(a: Ally, act: string, extra = ''): string {
+  const n = healFor(G, a);
+  const why = !canHeal(G) ? 'The Affliction stops all healing' : G.hp >= G.maxHp ? 'You are at full health' : n ? `You go to ${G.hp + n} health` : 'Nothing to heal';
+  return `<button class="btn" data-act="${act}" ${extra} ${n ? '' : 'disabled'}><b>Heal ${n}</b><span>${why}</span></button>`;
 }
 
 function actions(): string {
@@ -144,41 +170,59 @@ function actions(): string {
     </div>`;
   }
   const out: string[] = [];
-  const a = G.allies.find(x => x.id === lead), it = G.allies.find(x => x.id === item);
+  const a = G.allies.find(x => x.id === lead);
   if (a && isItem(a)) {
-    if (a.suit === 'H') {
-      const n = Math.min(a.v, G.cfg.health - G.hp);
-      out.push(`<button class="btn" data-act="trick" ${n ? '' : 'disabled'}><b>Heal ${n}</b><span>${n ? `You go to ${G.hp + n} health` : 'You are at full health'}</span></button>`);
-    }
-    if (a.suit === 'D' && G.monsters.some(m => m.suit === 'D')) out.push(`<button class="btn" data-act="trick"><b>Burn every Vermin for ${a.v}</b><span>They stay, but weaker</span></button>`);
-    if (a.suit === 'C' && G.monsters.some(m => m.suit === 'C')) out.push(`<button class="btn" data-act="aim"><b>Cut a Bandit by ${a.v}</b><span>Turns it up too. Then tap the Bandit</span></button>`);
+    if (a.suit === 'H') out.push(healButton(a, 'trick'));
+    if (a.suit === 'D' && G.monsters.some(m => m.suit === 'D' && !(m.hidden && m.fog))) out.push(`<button class="btn" data-act="trick"><b>Burn every Vermin for ${worthOf(G, a)}</b><span>They stay, but weaker</span></button>`);
+    if (a.suit === 'C' && G.monsters.some(m => m.suit === 'C' || m.hidden)) out.push(`<button class="btn" data-act="aim"><b>Cut a Bandit by ${worthOf(G, a)}</b><span>Turns it up too. Then tap the card</span></button>`);
   } else if (a?.suit === 'H') {
-    const n = Math.min(a.v, G.cfg.health - G.hp);
-    out.push(`<button class="btn" data-act="tend" data-what="heal" ${n ? '' : 'disabled'}><b>Heal ${n}</b><span>${n ? `You go to ${G.hp + n} health` : 'You are at full health'}</span></button>`);
+    out.push(healButton(a, 'tend', 'data-what="heal"'));
     if (G.wounded.length) {
       const w = G.wounded.reduce((b, x) => (x.v > b.v ? x : b));
       out.push(`<button class="btn" data-act="tend" data-what="restore"><b>Restore ${esc(allyName(w))}</b><span>Back with your spent cards</span></button>`);
     }
   }
-  if (it?.suit === 'H') {
-    const n = Math.min(it.v, G.cfg.health - G.hp);
-    out.push(`<button class="btn" data-act="item" ${n ? '' : 'disabled'}><b>Heal ${n}</b><span>${n ? `You go to ${G.hp + n} health` : 'You are at full health'}</span></button>`);
-  }
-  if (it?.suit === 'D' && G.monsters.some(m => m.suit === 'D')) out.push(`<button class="btn" data-act="item"><b>Burn every Vermin for ${it.v}</b><span>The item is spent</span></button>`);
-  const known = G.monsters.filter(m => !m.hidden).reduce((n, m) => n + strength(G, m), 0);
+  const known = G.monsters.filter(m => !m.hidden).reduce((n, m) => n + strength(G, m), 0) + hazardCost(G);
   const hidden = G.monsters.filter(m => m.hidden).length;
   const last = G.room >= G.cfg.rooms;
-  const cost = !G.monsters.length ? (last ? 'You made it out' : 'One unused card comes with you')
-    : `Monsters left hit you for ${known}${hidden ? ` plus ${hidden > 1 ? `${hidden} hidden Bandits` : 'a hidden Bandit'}` : ''}${known >= G.hp ? '. This would kill you' : ''}`;
-  out.push(`<button class="btn door${G.monsters.length ? ' hurt' : ' go'}" data-act="leave"><b>${last ? 'Finish the delve' : 'Next room'}</b><span>${cost}</span></button>`);
+  const danger = G.monsters.length > 0 || hazardCost(G) > 0;
+  const parts = [G.monsters.length ? 'monsters' : '', hazardCost(G) ? `the ${HAZARDS[G.hazard!.kind].name}` : ''].filter(Boolean).join(' and ');
+  const cost = !danger ? (last ? 'You made it out' : carryRoom(G) ? 'One unused card comes with you' : 'The Toll Gate lets no card come with you')
+    : `Leaving ${parts} costs you ${known}${hidden ? ` plus ${hidden > 1 ? `${hidden} hidden cards` : 'a hidden card'}` : ''}${known >= G.hp ? '. This would kill you' : ''}`;
+  if (danger && G.slips > 0) out.push(`<button class="btn" data-act="slip"><b>Slip away</b><span>Leave and take no hits. ${G.slips} left this delve</span></button>`);
+  out.push(`<button class="btn door${danger ? ' hurt' : ' go'}" data-act="leave"><b>${last ? 'Finish the delve' : 'Next room'}</b><span>${cost}</span></button>`);
   return `<div class="acts">${out.join('')}</div>`;
+}
+
+function omenLine(): string {
+  const now = omenAt(G), next = G.omens.find(o => o.from > G.room);
+  const bits: string[] = [];
+  if (now) bits.push(`<b>${OMENS[now.key].name}</b> ${OMENS[now.key].desc}`);
+  if (next) bits.push(`<span class="next">From room ${next.from}: <b>${OMENS[next.key].name}</b>${now ? '' : ` ${OMENS[next.key].desc}`}</span>`);
+  return bits.length ? `<p class="omen${now ? ' on' : ''}"><i>Omen</i>${bits.join(' ')}</p>` : '';
+}
+
+function trainSheet(): string {
+  const rows = (Object.keys(TRAINING) as TrainKey[]).map(k => {
+    const d = TRAINING[k], lv = meta.training[k], price = d.cost[lv];
+    const pips = Array.from({ length: d.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('');
+    const buy = lv >= d.max ? '<span class="maxed">Full</span>' : `<button class="btn small" data-act="buy" data-key="${k}" ${meta.gold >= price ? '' : 'disabled'}><b>${price} gold</b></button>`;
+    return `<li><div><b>${d.name}</b><span class="lv">${pips}</span><p>${d.desc}</p></div>${buy}</li>`;
+  }).join('');
+  return `<div class="veil" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="train-h">
+    <h2 id="train-h">Training</h2>
+    <p>Gold from every delve is banked, win or lose. Training is kept for good and starts with your next delve. You have <b class="num">${meta.gold}</b> gold.</p>
+    <ul class="train">${rows}</ul>
+    <button class="btn go" data-act="close-x"><b>Done</b></button>
+    <button class="link dark" data-act="wipe">${abandon ? 'Tap again to clear all training and gold' : 'Clear all training and gold'}</button>
+  </div></div>`;
 }
 
 function rules(): string {
   return `<div class="veil" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rules-h">
     <h2 id="rules-h">How a delve plays</h2>
     <ol>
-      <li>Each room turns up three monsters and four of your cards. Deal with the monsters, then move on. Survive ${G.cfg.rooms} rooms on ${G.cfg.health} health.</li>
+      <li>Each room turns up three monsters and four of your cards. Deal with the monsters, then move on. Survive ${G.cfg.rooms} rooms on ${G.maxHp} health.</li>
       <li>Tap one of your cards, then tap a monster. If your card's number meets the monster's, the monster is beaten.</li>
       <li>If they fall short, you choose: take the gap as damage, or the ally takes the blow and is wounded for the rest of the delve.</li>
       <li>A monster still standing when you leave hits you for its full number.</li>
@@ -199,6 +243,10 @@ function rules(): string {
       <li><i>${GLYPH.D}</i><b>Vermin</b> count one more for each other Vermin in the room.</li>
       <li><i>${GLYPH.H}</i><b>Undead</b> rise once at half their number.</li>
     </ul>
+    <h3>Hazards, omens and training</h3>
+    <p>Some rooms hold a hazard in place of a monster: a Trap, Curse, Affliction or Barricade. It is not fought. It changes the room while it sits there, and costs you health if you leave it. Any card of its class ends it, whatever its number.</p>
+    <p>An omen is one rule change over a few rooms. It is shown above the room before it starts.</p>
+    <p>Gold is banked after every delve and buys training that you keep.</p>
     <button class="btn go" data-act="begin"><b>${store.get(SEEN) ? 'Back to the room' : 'Enter the dungeon'}</b></button>
   </div></div>`;
 }
@@ -226,7 +274,8 @@ function endSheet(): string {
       <div><dt>Gold</dt><dd>${G.gold}</dd></div>
       <div><dt>Seed</dt><dd>${esc(G.seed)}</dd></div>
     </dl>
-    <div class="acts"><button class="btn go" data-act="new"><b>New delve</b></button><button class="btn" data-act="retry"><b>Same dungeon again</b></button></div>
+    <p class="bank">${G.gold} gold banked. You have <b class="num">${meta.gold}</b> to spend on training.</p>
+    <div class="acts"><button class="btn go" data-act="new"><b>New delve</b></button><button class="btn" data-act="train"><b>Training</b></button><button class="btn" data-act="retry"><b>Same dungeon again</b></button></div>
   </div>`;
 }
 
@@ -236,25 +285,25 @@ function render() {
   lastHp = G.hp;
   const arches = Array.from({ length: G.cfg.rooms }, (_, i) => `<i class="${i + 1 < G.room || G.over === 'won' ? 'done' : i + 1 === G.room ? 'now' : ''}"></i>`).join('');
   // Health is a row of mail rings. Rings lost on this turn break with a flash.
-  const rings = Array.from({ length: G.cfg.health }, (_, i) => `<i class="${i < G.hp ? '' : i < was ? 'lost now' : 'lost'}"></i>`).join('');
+  const rings = Array.from({ length: G.maxHp }, (_, i) => `<i class="${i < G.hp ? '' : i < was ? 'lost now' : 'lost'}"></i>`).join('');
   const wounded = G.wounded.length ? `<span class="warn" title="${esc(G.wounded.map(allyName).join(', '))}"><b>${G.wounded.length}</b> wounded</span>` : '<span><b>0</b> wounded</span>';
   const head = `<header class="mast">
     <h1>The Delve</h1>
     <div class="where"><span class="arches" aria-hidden="true">${arches}</span><span>Room ${Math.min(G.room, G.cfg.rooms)} of ${G.cfg.rooms}</span></div>
-    <div class="tools"><button class="link" data-act="rules">Rules</button><button class="link" data-act="abandon">${abandon ? 'Tap again to restart' : 'New delve'}</button></div>
+    <div class="tools"><button class="link" data-act="train">Training</button><button class="link" data-act="rules">Rules</button><button class="link" data-act="abandon">${abandon ? 'Tap again to restart' : 'New delve'}</button></div>
   </header>
   <div class="life${G.hp < was ? ' hit' : ''}">
-    <div class="hp" role="img" aria-label="Health ${G.hp} of ${G.cfg.health}"><b>${G.hp}</b><span class="mail">${rings}</span></div>
+    <div class="hp" role="img" aria-label="Health ${G.hp} of ${G.maxHp}"><b>${G.hp}</b><span class="mail">${rings}</span></div>
     <div class="ledger"><span><b>${G.deck.length}</b> in deck</span><span><b>${G.discard.length}</b> spent</span>${wounded}<span><b>${G.gold}</b> gold</span></div>
-  </div>`;
+  </div>${G.over ? '' : omenLine()}`;
   let body: string;
   if (G.over) body = endSheet();
   else {
     const c = chips();
     const last = G.log[G.log.length - 1];
-    const empty = Array.from({ length: Math.max(0, G.cfg.monstersPerRoom - G.monsters.length) }, () => '<div class="slot" aria-hidden="true"><span>Beaten</span></div>').join('');
+    const empty = Array.from({ length: Math.max(0, G.cfg.monstersPerRoom - G.monsters.length - (G.hazard ? 1 : 0)) }, () => '<div class="slot" aria-hidden="true"><span>Beaten</span></div>').join('');
     body = `<section class="dungeon" aria-label="Monsters in this room">
-      <div class="row mons">${G.monsters.map(m => monCard(m, c.get(m.id) ?? '')).join('')}${empty}</div>
+      <div class="row mons">${G.monsters.map(m => monCard(m, c.get(m.id) ?? '')).join('')}${empty}${hazardCard()}</div>
     </section>
     <section class="party" aria-label="Your cards">
       <div class="rubric${nudge ? ' nudge' : ''}" aria-live="polite"><p class="do">${hint()}</p>${last && !G.pending ? `<p class="was">${esc(last)}</p>` : ''}</div>
@@ -262,14 +311,21 @@ function render() {
       ${actions()}
     </section>`;
   }
-  app.innerHTML = `<div class="delve${G.over ? ' is-over' : ''}">${head}${body}</div>${modal === 'rules' ? rules() : modal === 'carry' ? carrySheet() : ''}`;
+  app.innerHTML = `<div class="delve${G.over ? ' is-over' : ''}">${head}${body}</div>${modal === 'rules' ? rules() : modal === 'carry' ? carrySheet() : modal === 'train' ? trainSheet() : ''}`;
   if (modal) (app.querySelector('.sheet .btn') as HTMLElement | null)?.focus();
   nudge = '';
 }
 
 const clearSel = () => { lead = null; joins = []; item = null; };
 const save = () => store.set(SAVE, JSON.stringify(G));
-function start(seed: string) { G = newDelve(seed); clearSel(); abandon = false; lastHp = G.hp; save(); }
+const saveMeta = () => store.set(META, JSON.stringify(meta));
+function start(seed: string) { G = newDelve(seed, {}, meta.training); clearSel(); abandon = false; lastHp = G.hp; save(); }
+/** Gold is banked once, when a delve ends either way. */
+function bank() {
+  const g = G as Delve & { banked?: boolean };
+  if (!G.over || g.banked) return;
+  g.banked = true; meta.gold += G.gold; saveMeta();
+}
 
 function tapAlly(id: number) {
   const a = G.allies.find(x => x.id === id);
@@ -286,13 +342,26 @@ function tapMon(id: number) {
   if (!m || G.pending) return;
   const it = G.allies.find(x => x.id === item), a = G.allies.find(x => x.id === lead);
   if (it) {
-    if ((it.suit === 'C' && m.suit === 'C') || (it.suit === 'D' && m.suit === 'D')) { useItem(G, it.id, m.id); clearSel(); } else nudge = it.suit === 'C' ? 'That item only works on a Bandit.' : it.suit === 'D' ? 'That item only works on Vermin.' : 'Use the Heal button for that item.';
+    if (it.suit === 'C' && (m.suit === 'C' || m.hidden)) { useItem(G, it.id, m.id); clearSel(); } else nudge = 'That only works on a Bandit or a face-down card.';
     return;
   }
+  if (shielded(G, m)) { nudge = `The Barricade is in the way. Any Fighter card breaks it.`; return; }
   if (!a) { nudge = joins.length ? 'Tap the card that leads the fight first.' : 'Tap one of your cards first, then a monster.'; return; }
   if (m.hidden && a.suit === 'C' && isPerson(a) && flip(G, a.id, m.id)) return; // the Rogue stays picked and can still fight
   fight(G, a.id, m.id, joins);
   if (G.pending && !canWound(G)) settle(G, 'damage'); // an item cannot take the blow, so there is no choice to offer
+  clearSel();
+}
+
+function tapHazard() {
+  const h = G.hazard;
+  if (!h || G.pending) return;
+  const d = HAZARDS[h.kind];
+  if (h.done) { nudge = `The ${d.name} is ${d.stamp.toLowerCase()}. It does nothing now.`; return; }
+  const picked = G.allies.find(x => x.id === lead) ?? G.allies.find(x => joins.includes(x.id)) ?? G.allies.find(x => x.id === item);
+  if (!picked) { nudge = `Tap one of your ${CLASS[h.kind]} cards first, then the ${d.name}.`; return; }
+  if (picked.suit !== h.kind) { nudge = `Only a ${CLASS[h.kind]} card can ${d.verb.toLowerCase()} the ${d.name}. It is not fought.`; return; }
+  answer(G, picked.id);
   clearSel();
 }
 
@@ -301,6 +370,12 @@ function onClick(e: Event) {
   if (!t) return;
   const act = t.dataset.act!, id = Number(t.dataset.id);
   if (act === 'close') { if (e.target !== t) return; modal = null; }
+  else if (act === 'close-x') modal = null;
+  else if (act === 'train') modal = 'train';
+  else if (act === 'buy') { const k = t.dataset.key as TrainKey, price = TRAINING[k].cost[meta.training[k]]; if (price !== undefined && meta.gold >= price) { meta.gold -= price; meta.training[k]++; saveMeta(); } }
+  else if (act === 'wipe') { if (abandon) { meta = { gold: 0, training: { ...NO_TRAINING } }; saveMeta(); } else { abandon = true; render(); return; } }
+  else if (act === 'hazard') tapHazard();
+  else if (act === 'slip') { leave(G, carryRoom(G) && G.allies.length ? [...G.allies].sort((x, y) => y.v - x.v)[0].id : null, true); clearSel(); }
   else if (act === 'begin') { store.set(SEEN, '1'); modal = null; }
   else if (act === 'rules') modal = 'rules';
   else if (act === 'abandon') { if (abandon) start(randomSeed()); else abandon = true; render(); return; }
@@ -314,10 +389,11 @@ function onClick(e: Event) {
   else if (act === 'trick') { if (lead !== null) useItem(G, lead); clearSel(); }
   else if (act === 'aim') { const id2 = lead; clearSel(); item = id2; }
   else if (act === 'leave') {
-    if (G.allies.length > 1 && G.room < G.cfg.rooms) modal = 'carry';
+    if (G.allies.length > 1 && G.room < G.cfg.rooms && carryRoom(G) > 0) modal = 'carry';
     else { leave(G, G.allies[0]?.id ?? null); clearSel(); }
   } else if (act === 'carry') { leave(G, id); clearSel(); modal = null; }
   abandon = false;
+  bank();
   save();
   render();
 }
@@ -334,7 +410,9 @@ export function boot() {
   try {
     const raw = store.get(SAVE);
     const g = raw ? (JSON.parse(raw) as Delve) : null;
-    if (g && g.cfg && Array.isArray(g.dungeon) && g.stats) { G = g; lastHp = G.hp; } else start(randomSeed());
+    const m = store.get(META);
+    if (m) { const j = JSON.parse(m) as typeof meta; if (j && typeof j.gold === 'number' && j.training) meta = { gold: j.gold, training: { ...NO_TRAINING, ...j.training } }; }
+    if (g && g.cfg && Array.isArray(g.dungeon) && g.stats && Array.isArray(g.hazards) && g.training) { G = g; lastHp = G.hp; } else start(randomSeed());
   } catch { start(randomSeed()); }
   if (!store.get(SEEN)) modal = 'rules';
   const app = document.getElementById('app')!;
