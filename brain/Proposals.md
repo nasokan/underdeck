@@ -15,5 +15,7 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Using cards:** a clean win spends the card. Items are spent on use. Clerics heal you or restore wounded cards. Reshuffling costs health. (The fall-short trade itself is decided.)
 - **The twist on each card** beyond its class ability, such as the Smuggler carrying an extra ally over.
 - **Every dungeon rules line and prize** in the atlas.
+- **Hazard numbers** (health lost, values needed), which the Delve build may tune, and floors of three rooms with five allies dealt, which that build is trying.
+- **The hazard card look:** the dungeon's black ground plus one diagonal accent band, and never a creature or a person, so a hazard reads differently from a monster. A pinned-notice or stamped look when answered is another idea.
 
 Back to [Home](Home.md).

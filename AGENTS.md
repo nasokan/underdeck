@@ -20,7 +20,8 @@ Make one illustration per card from the prompts in the atlas. Do not write or ch
 5. Extra takes sit beside the pick as `10-knight.v2.png`, `10-knight.v3.png`. The file with no suffix is the one the game will use.
 6. Order of work: stock cards first (`"stock": true`). Start with a test sheet of eight, one item or hazard and one person or threat from each of two player suits and two dungeon families, and stop for Nish to check the look before the full run of 112.
 7. Dungeon faces can cover several ranks (Petty Thief is 2 to 5). That is one picture, saved under the range name, such as `atlas/art/dungeon/bandits/02-05-petty-thief.png`. Skip cards with `"shelved": true`.
-8. Original work only. Do not imitate a specific existing game or a named living artist.
+8. Hazard cards (added December 13) are the current job: 20 cards under `atlas/cards/hazard/<barriers|traps|curses|afflictions>/`, with `"deck": "hazard"` in `atlas/index.json`. Save each to its `art.image` path, such as `atlas/art/hazard/barriers/01-barricade.png`. A hazard is a thing or a condition, never a creature or a person, and it carries one diagonal accent band so it reads differently from a monster. Start with one from each family and stop for Nish to check that look.
+9. Original work only. Do not imitate a specific existing game or a named living artist.
 
 ## Sync
 - Branch: `claude/project-thread-lbkusz` (draft pull request 10). Until it merges, the atlas exists only there.

@@ -1,7 +1,7 @@
 {
   "version": 5,
   "status": "provisional",
-  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Version 5 adds a measured number-and-suit safe zone at Nish's request. Version 4 established red for hearts and diamonds, dark blue for spades and clubs, fewer motifs and more quiet space. Future medieval is a medieval design aesthetic, with no science-fiction world or modern technology. Existing proof illustrations were generated from version 4; the version 5 layout proof applies a separate typeset index over them.",
+  "note": "Every card prompt is built from these blocks plus the card's own art.subject. Version 5 adds a measured number-and-suit safe zone at Nish's request. Version 4 established red for hearts and diamonds, dark blue for spades and clubs, fewer motifs and more quiet space. Future medieval is a medieval design aesthetic, with no science-fiction world or modern technology. Existing proof illustrations were generated from version 4; the version 5 layout proof applies a separate typeset index over them. Hazard cards (December 13) reuse the dungeon ground with a diagonal accent band; that treatment is Claude's proposal.",
   "order": [
     "style",
     "motifs",
@@ -17,32 +17,37 @@
   "avoid": "No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore.",
   "decks": {
     "player": "A flat pale neutral bone paper ground (#f1eadc) with firm black contours and ink masses (#171a1e), like a manuscript subject remixed into a contemporary printed poster. Keep paper wear subtle rather than brown sepia staining.",
-    "dungeon": "The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground."
+    "dungeon": "The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground.",
+    "hazard": "A hazard card: a thing or a condition, never a creature or a person. It shares the dungeon's charcoal black ground (#11151a) with the subject in pale bone (#f1eadc), and the mandatory upper-left zone is charcoal black. What sets it apart from a monster card is one broad hard-edged diagonal band of the accent colour crossing the card behind the subject, like a heraldic bend used as a warning stripe. No eyes, faces, figures or marginalia creatures anywhere."
   },
   "accents": {
     "S": {
       "name": "dark Prussian blue",
       "hex": "#294f73",
       "player": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
-      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours.",
+      "hazard": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for the one diagonal band and at most one small detail on the subject, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     },
     "C": {
       "name": "dark Prussian blue",
       "hex": "#294f73",
       "player": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
-      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+      "dungeon": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours.",
+      "hazard": "Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for the one diagonal band and at most one small detail on the subject, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     },
     "D": {
       "name": "vermilion red",
       "hex": "#c8372b",
       "player": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
-      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours.",
+      "hazard": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for the one diagonal band and at most one small detail on the subject, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     },
     "H": {
       "name": "vermilion red",
       "hex": "#c8372b",
       "player": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one bold flat geometric field and at most one subject detail. No additional accent colours.",
-      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
+      "dungeon": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours.",
+      "hazard": "Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for the one diagonal band and at most one small detail on the subject, keeping the bone subject clearly separate from the dark ground. No additional accent colours."
     }
   },
   "bands": {
@@ -57,6 +62,10 @@
       "threat": "One creature or mechanism filling most of the frame, caught in the moment before it acts.",
       "lord": "A full-length ruler of its kind, looming over the viewer, with lesser versions of its kind small in the shadows.",
       "legend": "One vast ancient thing dwarfing its surroundings, centred, with straight carved rays behind it like a dark sunburst."
+    },
+    "hazard": {
+      "common": "One object or condition, seen close and low, as you would notice it by torchlight just before walking into it. Still, waiting and unoccupied.",
+      "rare": "One large ancient obstacle or condition that dominates the frame and dwarfs its surroundings. Still, heavy and final."
     }
   },
   "direction": "future medieval",

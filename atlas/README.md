@@ -10,6 +10,7 @@ Nothing here is loaded by the game yet. `index.json` is shaped so a build can lo
 |---|---|
 | `cards/player/<class>/<value>-<name>.json` | One player card. Classes: `fighter` ♠, `rogue` ♣, `mage` ♦, `cleric` ♥. |
 | `cards/dungeon/<type>/<value>-<name>.json` | One dungeon face. Types: `beasts` ♠, `bandits` ♣, `vermin` ♦, `undead` ♥. A face that covers several ranks is named by its range, such as `02-05-petty-thief.json`, and lists them in `ranks`. |
+| `cards/hazard/<family>/<order>-<name>.json` | One hazard card. Families: `barriers` ♠, `traps` ♣, `curses` ♦, `afflictions` ♥. Order 1 to 5, the fifth is the rare one. No rank. Fields `whileItSits` and `ifLeft` hold the two halves of the rule. |
 | `cards/shelf/<old family>/` | Cards set aside for later (`"shelved": true`). They fill no slot. Their art is under `art/shelf/`. |
 | `art-direction.json` | The shared art blocks every prompt is built from: style, deck treatment, accent per suit, framing per rank band, format, what to avoid. |
 | `verbs.json` | The candidate shared verbs and their working dungeon definitions. |
@@ -73,3 +74,5 @@ Decided by Nish: a standard 52, suits as Fighter, Rogue, Mage and Cleric, higher
 Provisional on December 11: which suit is which class, the rank bands, every name, every rules line and number, and the verbs. See the December 12 note below for what has been settled since.
 
 December 12: the dungeon deck was rebuilt as one monster type per suit, all named by Nish: Beasts (Fighters), Bandits (Rogues), Vermin (Mages) and Undead (Clerics). The Bandit and Vermin ladders and all Rogue names are approved by Nish (`"nameStatus": "decided"`). The Beast and Undead ladders are carried over from Underdeck and not yet reviewed. Every rules line, prize and number is still provisional. The first pass (Traps and Locks, Hexes, Afflictions) is on the shelf.
+
+December 13: Nish approved a hazard deck of 20 room cards that are not monsters, four families of five, one per class. Any card of that class answers a hazard. The names are approved; the Delve build may tune the numbers. The hazard look (dungeon ground plus one diagonal accent band, no creatures) is a proposal.

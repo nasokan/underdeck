@@ -1,0 +1,23 @@
+{
+  "id": "h-D4-whispers",
+  "name": "Whispers",
+  "deck": "hazard",
+  "suit": "D",
+  "faction": "Curses",
+  "order": 4,
+  "value": 4,
+  "band": "common",
+  "type": "Curse",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "While it sits: Your highest ally cannot act. If you leave it: That ally is spent.",
+  "whileItSits": "Your highest ally cannot act.",
+  "ifLeft": "That ally is spent.",
+  "flavour": "It only says what your best already suspects.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Mage card dispels it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a stone mouth carved into a wall with thin curling lines of breath drifting out toward an empty helmet on the floor"
+  }
+}

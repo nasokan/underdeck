@@ -1,0 +1,23 @@
+{
+  "id": "h-S4-chained-door",
+  "name": "Chained Door",
+  "deck": "hazard",
+  "suit": "S",
+  "faction": "Barriers",
+  "order": 4,
+  "value": 4,
+  "band": "common",
+  "type": "Barrier",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "While it sits: The room's gold is locked away. If you leave it: No gold here.",
+  "whileItSits": "The room's gold is locked away.",
+  "ifLeft": "No gold here.",
+  "flavour": "Three chains, one lock, and the sound of coin behind it.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Fighter card breaks it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "an iron-bound door wrapped in heavy chains with one great padlock, a thin line of light under it"
+  }
+}

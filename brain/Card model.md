@@ -29,8 +29,18 @@ Bandit rank names must not cross over with Rogue card names.
 You have your own health, starting at 20 (tentative). Party health, how cards are used up, and Jokers are open.
 The first dungeon pass (Traps and Locks, Hexes, Afflictions) is on the shelf under `atlas/cards/shelf/`.
 
+## Hazard deck
+Approved by Nish on December 13. Room cards that are not monsters: things and conditions. Any card of the matching class answers one. The fifth in each family is the rare, nasty one.
+
+| Suit | Family | Answered by | Cards |
+|---|---|---|---|
+| ♠ | Barriers | Fighters break them | Barricade, Portcullis, Cave-in, Chained Door, The Sealed Gate |
+| ♣ | Traps | Rogues disarm them | Tripwire, Spike Pit, Snare, Dart Wall, The False Floor |
+| ♦ | Curses | Mages dispel them | Hex, Darkness, Binding Rune, Whispers, The Black Seal |
+| ♥ | Afflictions | Clerics cure them | Rot, Fever, Blight, Weeping Wound, The Wasting |
+
 ## Files
-- One card: `atlas/cards/<player|dungeon>/<folder>/<value>-<name>.json`
+- One card: `atlas/cards/<player|dungeon|hazard>/<folder>/<value>-<name>.json`
 - Everything at once, with composed image prompts: `atlas/index.json`
 - A readable table: [atlas/INDEX.md](../atlas/INDEX.md)
 

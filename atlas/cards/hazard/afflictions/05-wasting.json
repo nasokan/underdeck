@@ -1,0 +1,23 @@
+{
+  "id": "h-H5-wasting",
+  "name": "The Wasting",
+  "deck": "hazard",
+  "suit": "H",
+  "faction": "Afflictions",
+  "order": 5,
+  "value": 5,
+  "band": "rare",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "While it sits: Your maximum health is 2 lower. If you leave it: It follows you until cured.",
+  "whileItSits": "Your maximum health is 2 lower.",
+  "ifLeft": "It follows you until cured.",
+  "flavour": "It takes a little, and then it takes the habit of taking.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Cleric card cures it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "an empty chair with a cloak collapsed over it and an hourglass almost run out on the floor beside it"
+  }
+}

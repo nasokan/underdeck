@@ -1,0 +1,23 @@
+{
+  "id": "h-S2-portcullis",
+  "name": "Portcullis",
+  "deck": "hazard",
+  "suit": "S",
+  "faction": "Barriers",
+  "order": 2,
+  "value": 2,
+  "band": "common",
+  "type": "Barrier",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "While it sits: No ally carries over from this room. If you leave it: Lose 2 health.",
+  "whileItSits": "No ally carries over from this room.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "It came down fast and it is not going back up.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Fighter card breaks it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a heavy iron portcullis dropped shut across an archway, its spikes biting into the floor"
+  }
+}

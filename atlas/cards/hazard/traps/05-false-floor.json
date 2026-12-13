@@ -1,0 +1,23 @@
+{
+  "id": "h-C5-false-floor",
+  "name": "The False Floor",
+  "deck": "hazard",
+  "suit": "C",
+  "faction": "Traps",
+  "order": 5,
+  "value": 5,
+  "band": "rare",
+  "type": "Trap",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "While it sits: Nothing. It waits. If you leave it: Lose the ally you carry over.",
+  "whileItSits": "Nothing. It waits.",
+  "ifLeft": "Lose the ally you carry over.",
+  "flavour": "Solid all the way across, right up until it is not.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a floor of flagstones tilting open on a hidden hinge over a black drop, one loose stone falling"
+  }
+}
