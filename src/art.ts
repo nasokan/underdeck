@@ -597,6 +597,48 @@ function cauldron(): string {
   return svg('art-pot art-cauldron', fire + pot + rim + liquid + boneOut + bubbles + steam);
 }
 
+// ---------------------------------------------------------------- hazards
+
+function trapArt(): string {
+  const chain = ln('M84 78 C88 80 90 84 91 90', 2.2) + C('line', 91, 92, 2.4, ' stroke-width="1.6"');
+  const base = P('ink', 'M12 74 H88 V82 H12Z') + cut('M16 78 H84', 1.1) + P('hatch', 'M14 84 H86 L80 92 H20Z');
+  const jawBack = P('ink', 'M16 74 L22 56 L28 68 L34 50 L41 64 L50 44 L59 64 L66 50 L72 68 L78 56 L84 74 Z');
+  const jawFront = P('pi', 'M22 74 L27 64 L32 72 L38 60 L44 72 L50 58 L56 72 L62 60 L68 72 L73 64 L78 74 Z', ' stroke-width="1.3"');
+  const plate = E('pi', 50, 76, 9, 3.4, ' stroke-width="1.3"') + C('acc', 50, 76, 1.6);
+  const glint = cut('M50 48 L50 54 M35 54 L36 59 M65 54 L64 59', 1.1);
+  return svg('art-mon art-trap', shadow(50, 34) + g('a-body', jawBack + glint + base + jawFront + plate + chain));
+}
+function curseArt(): string {
+  const rays = ln('M50 18 V26 M50 78 V86 M18 52 H25 M75 52 H82 M27 30 L32.4 35.4 M73 30 L67.6 35.4 M27 74 L32.4 68.6 M73 74 L67.6 68.6', 2.2);
+  const ring = C('line', 50, 52, 23, ' stroke-width="2.4"') + C('line', 50, 52, 27.5, ' stroke-width="1" stroke-dasharray="1.4 3.2"');
+  const eye = P('pi', 'M29 52 C37 39 63 39 71 52 C63 65 37 65 29 52Z', ' stroke-width="1.8"') + P('hatch', 'M31 52 C38 42 62 42 69 52 C62 47 38 47 31 52Z');
+  const iris = C('ink', 50, 52, 8.4) + g('a-eyes', C('acc', 50, 52, 3.2)) + cut('M45 47.6 C47 45.6 50 45.2 52.4 46', 1);
+  const lashes = ln('M36 43 L33.6 39.4 M43 39.6 L42 35.6 M57 39.6 L58 35.6 M64 43 L66.4 39.4', 1.3);
+  return svg('art-mon art-curse', shadow(50, 30) + g('a-body', rays + ring + eye + iris + lashes));
+}
+function afflictionArt(): string {
+  const drop = P('ink', 'M50 20 C61 38 73 51 73 65 C73 79 63 90 50 90 C37 90 27 79 27 65 C27 51 39 38 50 20Z');
+  const skull = P('pi', 'M38 62 C38 50 62 50 62 62 C62 67 60.4 69.4 58.6 71 L58.6 76 L41.4 76 L41.4 71 C39.6 69.4 38 67 38 62Z', ' stroke-width="1.2"') +
+    E('ink', 44.6, 62.6, 3.2, 3.6) + E('ink', 55.4, 62.6, 3.2, 3.6) + P('ink', 'M50 66 L48.4 69.6 L51.6 69.6Z') +
+    ln('M44 73 H56 M46.8 71.6 V76 M50 71.6 V76 M53.2 71.6 V76', 0.9);
+  const eyes = g('a-eyes', C('acc', 44.8, 63, 1.3) + C('acc', 55.2, 63, 1.3));
+  const carve = cut('M44 34 C40 42 35 49 33 57 M58 38 C62 45 66 51 68 58', 1.3) + cut('M40 82 C46 86 54 86 60 82', 1.2);
+  const spores = C('pi', 22, 44, 2.6, ' stroke-width="1.1"') + C('pi', 80, 50, 2, ' stroke-width="1.1"') + C('acc', 78, 76, 1.6) + C('acc', 20, 70, 1.4);
+  return svg('art-mon art-affliction', shadow(50, 28) + g('a-body', drop + carve + skull + eyes + spores));
+}
+function rivalArt(): string {
+  const swords = ln('M18 88 L42 60 M82 88 L58 60', 3.4) + ln('M14 80 L24 90 M86 80 L76 90', 2.6) + C('ink', 16, 90.4, 2.2) + C('ink', 84, 90.4, 2.2);
+  const plume = P('acc', 'M50 30 C44 18 54 12 62 18 C56 19 55 24 55.6 30Z');
+  const helm = P('ink', 'M32 44 C32 26 68 26 68 44 V70 C68 80 32 80 32 70Z') + cut('M36 44 C36 31 64 31 64 44', 1.2) + cut('M50 30 V78', 1.4);
+  const visor = P('paper', 'M37 49 H63 V55 H37Z') + ln('M37 49 H63 V55 H37Z', 1.3) + g('a-eyes', C('acc', 44, 52, 1.5) + C('acc', 56, 52, 1.5));
+  const breaths = cut('M40 62 V62.1 M44.6 62 V62.1 M40 67 V67.1 M44.6 67 V67.1 M55.4 62 V62.1 M60 62 V62.1 M55.4 67 V67.1 M60 67 V67.1', 2);
+  const gorget = P('pi', 'M30 78 C38 74 62 74 70 78 L74 92 H26Z', ' stroke-width="1.3"') + P('hatch', 'M30 82 C40 79 60 79 70 82 L73 92 H27Z');
+  return svg('art-mon art-rival', shadow(50, 30) + g('a-body', swords + gorget + helm + visor + breaths + plume));
+}
+export function hazardArt(kind: 'trap' | 'curse' | 'affliction' | 'rival'): string {
+  return kind === 'trap' ? trapArt() : kind === 'curse' ? curseArt() : kind === 'affliction' ? afflictionArt() : rivalArt();
+}
+
 export function potionArt(v: number): string {
   if (v <= 4) return vial();
   if (v <= 7) return flask();

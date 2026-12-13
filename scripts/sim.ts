@@ -2,7 +2,7 @@
 // Usage: npm run sim -- [runs] [--starter]
 import { DEPTHS, FLOORS } from '../src/data';
 import {
-  Game, Mode, allyScore, canAlly, courtEffect, isCourt, isJoker, buyGood, buyRelic, canWeapon, chooseStarter, fleeState, flee, healAmount, isMon, killScore, leaveFloor, leaveShop, newGame, openShop, resolve, starterChoices,
+  Game, Mode, allyScore, canAlly, courtEffect, isCourt, isJoker, buyGood, buyRelic, buyUp, hazardPlan, isHazard, canWeapon, chooseStarter, fleeState, flee, healAmount, isMon, killScore, leaveFloor, leaveShop, newGame, openShop, resolve, starterChoices,
 } from '../src/game';
 
 function step(G: Game) {
@@ -18,6 +18,12 @@ function step(G: Game) {
       const e = courtEffect(G, c);
       const score = e.kind === 'fighter' ? (e.n - (f.ally?.power ?? 0)) * 3 : e.kind === 'heal' ? Math.min(e.n, G.maxHp - G.hp) * 5 : e.kind === 'ward' ? e.n * 3 : 30;
       consider({ id: c.id, score }); continue;
+    }
+    if (isHazard(c)) {
+      const h = hazardPlan(G, c);
+      if (h.can) consider({ id: c.id, mode: 'answer', score: h.glory + 5 });
+      else if (h.dmg < G.hp) consider({ id: c.id, mode: 'endure', score: -h.dmg * 8 - 4 });
+      continue;
     }
     if (isMon(c)) {
       if (canAlly(G, c)) { const k = allyScore(G, c); consider({ id: c.id, mode: 'ally', score: k.glory + k.str - 8 }); }
@@ -41,6 +47,7 @@ function play(seed: string) {
     else if (G.screen === 'cleared') openShop(G);
     else if (G.screen === 'shop') {
       for (let r = 0; r < 3; r++) buyRelic(G, r);
+      for (let u = 0; u < 3; u++) buyUp(G, u);
       G.shop!.goods.forEach((g, gi) => { if (['sigil', 'tonic', 'armory'].includes(g.k)) buyGood(G, gi); });
       leaveShop(G);
     } else break;

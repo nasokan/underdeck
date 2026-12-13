@@ -4,7 +4,7 @@ A roguelike deckbuilder built on the rules of Scoundrel (a solo card game by Zac
 with a score-chasing meta layer: Glory targets, relics, a shop and boss floors.
 
 ## Core rules (Scoundrel variant)
-- 52-card dungeon: ♠♣ monsters (2–14), ♦ weapons (2–10), ♥ potions (2–10), six ♦/♥ J/Q/K court allies and two Jokers. Red aces remain excluded.
+- 56-card dungeon (52 plus four hazards, see below): ♠♣ monsters (2–14), ♦ weapons (2–10), ♥ potions (2–10), six ♦/♥ J/Q/K court allies and two Jokers. Red aces remain excluded.
 - Rooms of 4 cards. Resolve 3, the 4th carries into the next room.
 - Flee an untouched room (cards to the bottom), never twice in a row. 1 flee per floor by default.
 - Weapon fights: take (monster − weapon) damage. After a kill the weapon only hits monsters below its last kill.
@@ -108,6 +108,36 @@ A card carries at most one mark for the rest of the run.
 
 ### Extras
 - **Codex**: every relic and mark, with found or not yet found (`underdeck-codex-v1`). Open from the title, the run footer, the shop and the end sheet.
-- **Hints**: seven one-line margin notes shown once each, with "No more hints" (`underdeck-hints-v1`). No tutorial mode.
+- **Hints**: nine one-line margin notes shown once each, with "No more hints" (`underdeck-hints-v1`). No tutorial mode.
 - **Sound**: small synthesised cues through WebAudio, off by default (`underdeck-sound-v1`). No audio files.
 - **Run card**: the end sheet copies a plain-text summary (seed, depth, Glory, relics) to the clipboard, with a text box fallback.
+
+## Hazards, omens and training (December 13, 2026)
+
+### Classes and hazards
+Each suit has a class: ♠ Rogue, ♣ Mage, ♦ Fighter, ♥ Cleric. Hazards are dungeon cards (suit `X`, `hz` kind) that are not monsters. Each one is answered by one class's resource, or endured.
+
+| Hazard | Class | Answer | Endure |
+|---|---|---|---|
+| Trap | ♠ Rogue | Disarm: spend 1 flee | Take its strength as damage, less 1 per ♠ sigil |
+| Curse | ♣ Mage | Dispel: pay half its strength in gold (rounded up), less 1 per ♣ sigil, at least 1 | Lose 1 floor Fury bonus |
+| Affliction | ♥ Cleric | Cure: use the room's potion | Take half its strength (rounded up) as unblockable damage, less 1 per ♥ sigil, at least 1, and the room's potion is spoiled |
+| Rival | ♦ Fighter | Duel: weapon power or a ready fighter at least as strong (the fighter leaves) | Take strength minus weapon power, at least 1, and lose the weapon chain |
+
+- Answering scores Glory: strength × floor Fury. ♠ and ♣ sigils add +3 Valor per level to traps and curses. Enduring scores nothing.
+- The deck starts with one of each at strength 4. Each new Depth adds two hazards of a seeded kind at strength 3 + Depth (at most 10).
+- Hazards count as room cards: they can be fled from and carried over, and a face-down hazard resolves as answer if possible, otherwise endure.
+
+### Omens
+From Depth 2, every Hall and Vault has one seeded omen (`floorOmen`), shown in the previous shop. Lairs keep their bosses.
+
+Grave Fog (cards dealt face down), Lean Season (healing −2), Damp Stone (weapons −1 power), Blood Moon (monsters +1 strength), Toll Gate (fleeing costs 2 gold), Crooked Halls (hazards +2 strength), The Tithe (target +15%), Restless Dead (undead rise at full value).
+
+### Training
+Every shop has a Training shelf with three permanent upgrades: the four class sigils (4 gold, +2 per level), Vigor (+max health; 5 gold, +2 per level) and Footwork (+1 flee per floor; 8 gold, +6 per level, two levels). Sigils no longer appear among Goods.
+
+### Compatibility
+`rulesVersion` is 4. Saves from versions 2 and 3 load and gain the four starting hazards once.
+
+### Scaling
+Targets are unchanged. Difficulty now comes from the growing hazard count and the omens; see docs/PLAYTEST.md.

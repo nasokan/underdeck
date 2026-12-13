@@ -10,24 +10,26 @@ function setup(cards: Omit<Card, 'id'>[]) {
 const deckCard = (g: Game, suit: Card['suit'], v: number) => g.deck.find(c => c.suit === suit && c.v === v)!;
 
 describe('court deck and compatible migration', () => {
-  it('deals 52 unique cards including six red court cards and two Jokers', () => {
+  it('deals 56 unique cards including six red court cards, two Jokers and four hazards', () => {
     const g = newGame('COURT01');
-    expect(g.deck).toHaveLength(52);
-    expect(new Set(g.deck.map(c => c.id)).size).toBe(52);
+    expect(g.deck).toHaveLength(56);
+    expect(new Set(g.deck.map(c => c.id)).size).toBe(56);
+    expect(g.deck.filter(c => c.suit === 'X')).toHaveLength(4);
     expect(g.deck.filter(isCourt)).toHaveLength(6);
     expect(g.deck.filter(isJoker)).toHaveLength(2);
-    expect([...g.f.room.map(s => s.c), ...g.f.draw]).toHaveLength(52);
+    expect([...g.f.room.map(s => s.c), ...g.f.draw]).toHaveLength(56);
     expect(g.deck.some(c => (c.suit === 'D' || c.suit === 'H') && c.v === 14)).toBe(false);
   });
   it('migrates old saves once, without replacing the current room, draw, progress or relics', () => {
     const g = newGame('LEGACY');
     delete g.rulesVersion; delete g.f.ally; delete g.f.ward;
-    g.deck = g.deck.filter(c => !isCourt(c) && !isJoker(c));
-    g.f.draw = g.f.draw.filter(c => !isCourt(c) && !isJoker(c));
-    g.f.room = g.f.room.filter(s => !isCourt(s.c) && !isJoker(s.c));
+    const old = (c: Card) => !isCourt(c) && !isJoker(c) && c.suit !== 'X';
+    g.deck = g.deck.filter(old);
+    g.f.draw = g.f.draw.filter(old);
+    g.f.room = g.f.room.filter(s => old(s.c));
     const before = JSON.stringify({ room: g.f.room, draw: g.f.draw, hp: g.hp, screen: g.screen, relics: g.relics });
     migrateGame(g);
-    expect(g.deck).toHaveLength(52);
+    expect(g.deck).toHaveLength(56);
     expect(JSON.stringify({ room: g.f.room, draw: g.f.draw, hp: g.hp, screen: g.screen, relics: g.relics })).toBe(before);
     const ids = g.deck.map(c => c.id);
     migrateGame(g);

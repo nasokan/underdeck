@@ -29,11 +29,11 @@ describe('compatible saves and presentation settings', () => {
     const before = JSON.stringify({ room: legacy.f.room, draw: legacy.f.draw, hp: legacy.hp, screen: legacy.screen });
     saveGame(legacy);
     const resumed = loadGame()!;
-    expect(resumed.deck).toHaveLength(52);
+    expect(resumed.deck).toHaveLength(56);
     expect(JSON.stringify({ room: resumed.f.room, draw: resumed.f.draw, hp: resumed.hp, screen: resumed.screen })).toBe(before);
     saveGame(resumed);
-    expect(loadGame()?.deck).toHaveLength(52);
-    expect(new Set(loadGame()?.deck.map(c => c.id)).size).toBe(52);
+    expect(loadGame()?.deck).toHaveLength(56);
+    expect(new Set(loadGame()?.deck.map(c => c.id)).size).toBe(56);
   });
   it('upgrades a legacy pending starter into the new dungeon exactly once', () => {
     const pending = newGame('OLDSTART', false, true);
@@ -41,9 +41,9 @@ describe('compatible saves and presentation settings', () => {
     saveGame(pending);
     const resumed = loadGame()!;
     expect(chooseStarter(resumed, starterChoices(resumed.seed)[0])).toBe(true);
-    expect(resumed.f.room.length + resumed.f.draw.length).toBe(52);
+    expect(resumed.f.room.length + resumed.f.draw.length).toBe(56);
     expect(resumed.relics).toHaveLength(1);
-    saveGame(resumed); expect(loadGame()?.deck).toHaveLength(52);
+    saveGame(resumed); expect(loadGame()?.deck).toHaveLength(56);
   });
   it('resumes a pending starter choice without changing dungeon state', () => {
     const pending = newGame('PENDING', false, true);

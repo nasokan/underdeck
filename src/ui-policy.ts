@@ -11,9 +11,9 @@ export function actionAllowed(screen: Screen | 'title', overlay: Overlay, action
   const allowed: Record<Screen | 'title', readonly string[]> = {
     title: ['continue', 'newrun', 'daily', 'seedrun', 'codex', 'sound'],
     starter: ['starter', 'deck', 'share', 'quit', 'codex', 'sound'],
-    play: ['sel', 'desel', 'fight', 'brawl', 'ally', 'recruit', 'support', 'invoke', 'discard', 'equip', 'drink', 'flee', 'leave', 'deck', 'share', 'quit', 'codex', 'sound', 'hint', 'hintsoff'],
+    play: ['sel', 'desel', 'fight', 'brawl', 'ally', 'recruit', 'support', 'invoke', 'discard', 'equip', 'drink', 'answer', 'endure', 'flee', 'leave', 'deck', 'share', 'quit', 'codex', 'sound', 'hint', 'hintsoff'],
     cleared: ['shop'],
-    shop: ['buyr', 'buyg', 'sell', 'reroll', 'leaveshop', 'deck', 'codex', 'hint', 'hintsoff'],
+    shop: ['buyr', 'buyg', 'buyu', 'sell', 'reroll', 'leaveshop', 'deck', 'codex', 'hint', 'hintsoff'],
     dead: ['newrun', 'seedrun', 'share', 'copycard', 'codex'],
     victory: ['newrun', 'seedrun', 'share', 'copycard', 'codex'],
   };

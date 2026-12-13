@@ -90,3 +90,16 @@ Method: seeds AUDIT0 to AUDIT119, each of the three offered starters, 360 correl
 - A first curio policy ranked Coffin Nail and the Phylactery above the common Glory engines and spent down to zero gold. It won only 43 to 44% because it sold Executioner, Hoarder or Trophy Rack for defence and then fell short of Glory at Depth 7 and 8. That was a policy error, not a rules problem: branches with no curio won 22 of 24. Curios now rank below the common engines and need 8 spare gold.
 - The interview asked for a harder late game. Late growth 1.11 raises Depth 5 to 8 Lairs to 440, 710, 1145 and 1840. All of the extra losses are at the final Lair; clears through Depth 7 are unchanged (264 branches in every row).
 - The planner does not plan around marks or curses, so it understates what a person can do with Keen, Echo and the cursed legendaries. Treat 58.9% as a floor for a careful player, not a forecast.
+
+## December 13, 2026: hazards, omens and training
+
+Planner cohort, 120 seeds × 3 starters (360 runs), paired on the same seeds. Share of runs that cleared each Depth:
+
+| Rules | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 (win) |
+|---|---|---|---|---|---|---|---|---|
+| Before (main) | 87 | 78 | 76 | 75 | 74 | 74 | 74 | 74 |
+| Two of each hazard (4, 7), omens from Depth 1 Vault, +1 per Depth | 67 | 52 | 45 | 41 | 39 | 38 | 35 | 28 |
+| Two of each (3, 5), omens from Depth 2, +1 per Depth | 69 | 56 | 49 | 44 | 42 | 40 | 38 | 28 |
+| Shipped: one of each (4), omens from Depth 2, +2 per Depth | 81 | 69 | 61 | 58 | 54 | 52 | 46 | 35 |
+
+The first two variants put most of the new deaths in Depths 1 and 2, before the player has training or relics. The shipped variant keeps the opening close to the old game and loses runs steadily through the late Depths, where the deck holds up to 18 hazards. Targets were left alone. The planner answers hazards greedily and may undervalue saving flees and gold for them, so human results should be somewhat better.

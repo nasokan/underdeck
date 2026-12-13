@@ -69,6 +69,12 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 ## Illuminated edition (December 2026)
 - Relics have tiers (`RELICS[k].tier`), tags and optional curses. Rare and legendary relics only appear in the shop's curio case from `CURIO_DEPTH`. New relics need an icon in `art.ts`, a rank in `scripts/playtest-policy.ts` and a test in `tests/relics.test.ts`.
 - A card holds one mark (`markOf(c)`); always set marks through `setMark` so the deck card and floor copies agree. Legacy `gild`/`serr` fields still read as marks.
-- `rulesVersion` is 3; v2 saves must keep loading (`migrateGame`). Extra localStorage keys: `underdeck-codex-v1`, `underdeck-hints-v1`, `underdeck-sound-v1`.
+- `rulesVersion` is 4 (see the hazards section); v2 and v3 saves must keep loading (`migrateGame`). Extra localStorage keys: `underdeck-codex-v1`, `underdeck-hints-v1`, `underdeck-sound-v1`.
 - Hints are one-line margin notes shown once each. Do not grow them into a tutorial mode.
 - The planner's curio ranks are deliberately below the common Glory engines; see docs/PLAYTEST.md before changing them or `LATE_GROWTH`.
+
+## Hazards, omens and training (December 13, 2026)
+- Hazard cards are suit `X` with `hz` (`trap`, `curse`, `affliction`, `rival`). `hazardPlan(G, c)` is the single source for whether one can be answered and what either choice costs; the UI and both bots read it. Resolve modes are `answer` and `endure`.
+- Omens come from `floorOmen(seed, depth, fi)` (null in Depth 1 and Lairs). A new omen needs an entry in `OMENS`, its rule in game.ts and a test.
+- Training upgrades are `UPGRADES` in data.ts, bought with `buyUp`. A new one needs a planner rank in `scripts/playtest-policy.ts` and a test.
+- `rulesVersion` is 4. `migrateGame` adds the starting hazards once to older saves.

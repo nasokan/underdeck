@@ -46,4 +46,4 @@ Scoundrel's rules are used with credit to its designers; this is an unofficial f
 
 Motion follows your device preference, with a saved Reduced option. Existing saved runs remain compatible. Read the [upgrade review](docs/UPGRADE.md) for research, decisions and verification.
 
-The dungeon now starts with 52 cards (six red court allies and two Jokers added; red aces excluded). Hoarder is capped at 20 Glory per room; after Depth 4 the target curve gains 5% per Depth. Read the [full-run balance report](docs/PLAYTEST.md).
+The dungeon starts with 56 cards (six red court allies, two Jokers and four hazards; red aces excluded) and gains two hazards each Depth. Hazards belong to a class: Traps ♠ Rogue, Curses ♣ Mage, Afflictions ♥ Cleric, Rivals ♦ Fighter. From Depth 2, Halls and Vaults carry an omen, and every shop has a Training shelf of permanent upgrades. Hoarder is capped at 20 Glory per room; after Depth 4 the target curve gains 5% per Depth. Read the [full-run balance report](docs/PLAYTEST.md).

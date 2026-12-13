@@ -1,14 +1,14 @@
-import { allyArt, artDefs, bossArt, jokerArt, monsterArt, potionArt, relicIcon, weaponArt } from './art';
+import { allyArt, artDefs, bossArt, hazardArt, jokerArt, monsterArt, potionArt, relicIcon, weaponArt } from './art';
 import { anim, center, countUp, fly, popup, pulse, shake, slash, wait } from './anim';
 import {
-  BOSSES, CURIO_DEPTH, DEPTHS, FAMILY, FLOORS, HALLOW_WARD, JOKER_EFFECTS, MARKS, MAX_RELICS, Mark, RELICS, RelicKey, SYM, TIER_NAME, Tier, bestiary, floorTarget, rankName,
+  BOSSES, CLASS, CURIO_DEPTH, DEPTHS, HAZARDS, HazardKey, OMENS, UPGRADES, hazardLore, FAMILY, FLOORS, HALLOW_WARD, JOKER_EFFECTS, MARKS, MAX_RELICS, Mark, RELICS, RelicKey, SYM, TIER_NAME, Tier, bestiary, floorTarget, rankName,
 } from './data';
 import { GLYPH, GlyphKey, GOOD_ART } from './glyphs';
 import { play, setSound, soundOn } from './sound';
 import {
   Card, Ev, Game, Mode, PICKERS, Score, allyScore, allyUses, buyGood, buyRelic, canAlly, canWeapon, carry, courtEffect, flee, fleeState, gildPay, has, healAmount, healRoom, hpCap, isCourt, isJoker, isMon, isPotion, isWeapon,
   keenReady, killScore, leaveFloor, leaveShop, markOf, needsPick, newGame, nextFloor, openShop, packBonus, pickGood, remaining, withinLimit,
-  starterChoices, chooseStarter,
+  starterChoices, chooseStarter, buyUp, floorOmen, hazardPlan, hazardStrength, isHazard, upCost, upLevel,
   reroll, resolve, roomSize, sellRelic, strength, weaponPower,
 } from './game';
 import { SEED_RE, dailySeed, normalizeSeed, randomSeed } from './rng';
@@ -47,7 +47,10 @@ function btn(o: Btn) {
 const markBadge = (m: Mark) => `<span class="badge mark-${m}">${MARKS[m].name}</span>`;
 
 /* ---------------- art + cards ---------------- */
+/** Name and caption for any card, hazards included. */
+const loreOf = (c: Card) => (isHazard(c) ? hazardLore(c.hz, c.v) : bestiary(c.suit, c.v, c.risen));
 function artFor(c: Card) {
+  if (isHazard(c)) return hazardArt(c.hz);
   if (isJoker(c)) return jokerArt();
   if (isCourt(c)) return allyArt(c.suit as 'D' | 'H', c.v);
   if (c.suit === 'S' || c.suit === 'C') return monsterArt(c.suit, c.v);
@@ -57,6 +60,10 @@ function artFor(c: Card) {
 function tipFor(c: Card): string {
   if (!G) return '';
   if (isJoker(c)) return 'Bargain or dismiss';
+  if (isHazard(c)) {
+    const h = hazardPlan(G, c), d = HAZARDS[c.hz];
+    return h.can ? `${d.answer} · <span class="gl">+${h.glory}</span>` : h.dmg ? `<span class="dmg">−${h.dmg}</span> · no answer` : `${h.also || 'No answer'}`;
+  }
   if (isCourt(c)) {
     const effect = courtEffect(G, c);
     if (effect.kind === 'fighter') return `Ally · power ${effect.n}`;
@@ -64,7 +71,7 @@ function tipFor(c: Card): string {
     if (effect.kind === 'ward') return `+${effect.n} ward`;
     return `+${effect.n} Fury`;
   }
-  if (isWeapon(c)) return `Power ${c.v + G.sigils.D}`;
+  if (isWeapon(c)) return `Power ${Math.max(0, c.v + G.sigils.D - (G.f.omen === 'dull' ? 1 : 0))}`;
   if (isPotion(c)) {
     if (has(G, 'blood')) return '+2 Fury';
     if (G.f.potionUsed) return has(G, 'censer') ? '+4 ward' : 'Sell · 2g';
@@ -79,24 +86,25 @@ const markDesc = (m: Mark) => (m === 'gild' && G ? `Pays ${gildPay(G)} gold each
 
 interface CardOpts { inRoom?: boolean; mini?: boolean; button?: string; dim?: boolean; selected?: boolean; i?: number }
 function cardHTML(c: Card, o: CardOpts = {}) {
-  const lore = bestiary(c.suit, c.v, c.risen);
+  const lore = loreOf(c), hz = isHazard(c) ? c.hz : null;
   const tag = o.button ? 'button' : 'div';
-  const shown = o.inRoom && G ? (isMon(c) ? strength(G, c) : c.v) : c.v;
+  const shown = o.inRoom && G ? (isMon(c) ? strength(G, c) : hz ? hazardStrength(G, c) : c.v) : c.v;
   const pack = o.inRoom && G && c.suit === 'C' ? packBonus(G, c) : 0;
   const mark = markOf(c);
   const badges = [
     isCourt(c) ? '<span class="badge ally">Ally</span>' : '',
+    hz ? `<span class="badge hazard">${HAZARDS[hz].name}</span>` : '',
     isJoker(c) ? '<span class="badge wild">Wild</span>' : '',
     c.risen ? '<span class="badge risen">Risen</span>' : '',
     pack ? `<span class="badge pack"><span class="w">Pack </span>+${pack}</span>` : '',
     mark ? markBadge(mark) : '',
   ].join('');
-  const cls = ['card', `s-${c.suit}`, mark ? `has-mark m-${mark}` : '', c.risen ? 'is-risen' : '', isCourt(c) ? 'is-court' : '', isJoker(c) ? 'is-joker' : '', o.mini ? 'mini' : '', o.selected ? 'sel' : '', o.dim ? 'dim' : ''].join(' ');
-  const suits = { S: 'spades', C: 'clubs', D: 'diamonds', H: 'hearts', J: 'Joker' };
-  const traits = [isCourt(c) ? 'Court ally, not a weapon or potion' : '', isJoker(c) ? 'Optional bargain: six possible outcomes, or dismiss safely' : '', c.risen ? 'Risen: cannot rise again' : '', pack ? `Pack bonus ${pack}` : '', mark ? `${MARKS[mark].name}: ${markDesc(mark)}` : ''].filter(Boolean);
-  const label = `${isJoker(c) ? 'Joker' : `${rankName(c.v)} of ${suits[c.suit]}, ${lore.name}`}${shown !== c.v ? `, strength ${shown}` : ''}${traits.length ? `, ${traits.join(', ')}` : ''}`;
+  const cls = ['card', `s-${c.suit}`, mark ? `has-mark m-${mark}` : '', c.risen ? 'is-risen' : '', isCourt(c) ? 'is-court' : '', isJoker(c) ? 'is-joker' : '', hz ? `is-hazard hz-${hz}` : '', o.mini ? 'mini' : '', o.selected ? 'sel' : '', o.dim ? 'dim' : ''].join(' ');
+  const suits = { S: 'spades', C: 'clubs', D: 'diamonds', H: 'hearts', J: 'Joker', X: 'hazards' };
+  const traits = [isCourt(c) ? 'Court ally, not a weapon or potion' : '', isJoker(c) ? 'Optional bargain: six possible outcomes, or dismiss safely' : '', hz ? `${HAZARDS[hz].name}, a ${CLASS[HAZARDS[hz].suit]} hazard` : '', c.risen ? 'Risen: cannot rise again' : '', pack ? `Pack bonus ${pack}` : '', mark ? `${MARKS[mark].name}: ${markDesc(mark)}` : ''].filter(Boolean);
+  const label = `${isJoker(c) ? 'Joker' : hz ? `${lore.name}, strength ${c.v}` : `${rankName(c.v)} of ${suits[c.suit]}, ${lore.name}`}${shown !== c.v ? `, strength ${shown}` : ''}${traits.length ? `, ${traits.join(', ')}` : ''}`;
   return `<${tag} class="${cls}" data-id="${c.id}" ${o.button ?? ''} style="--d:${-((c.id * 0.73) % 3).toFixed(2)}s;--i:${o.i ?? 0}" aria-label="${esc(label)}" ${o.inRoom && o.button ? `aria-pressed="${!!o.selected}"` : ''}>
-    <span class="c-rank ${isJoker(c) ? 'joker-rank' : ''}">${isJoker(c) ? 'Jkr' : shown !== c.v ? `<s>${rankName(c.v)}</s>${shown}` : rankName(c.v)}<i>${SYM[c.suit]}</i></span>
+    <span class="c-rank ${isJoker(c) ? 'joker-rank' : ''}">${isJoker(c) ? 'Jkr' : shown !== c.v ? `<s>${rankName(c.v)}</s>${shown}` : rankName(c.v)}<i>${SYM[hz ? HAZARDS[hz].suit : c.suit]}</i></span>
     <span class="c-art">${artFor(c)}</span>
     ${o.mini ? '' : `<span class="c-name">${lore.name}</span>`}
     ${o.inRoom ? `<span class="c-tip">${tipFor(c)}</span>` : ''}
@@ -127,7 +135,7 @@ function hud() {
   return `${routeHTML()}<header class="hud">
     <div class="hud-where">
       <div class="label">Depth ${g.depth}/${DEPTHS}${g.daily ? ' · Daily' : ''}</div>
-      <h1 class="illum">${FLOORS[g.fi]}${f.boss ? `<span class="boss-name"> · ${BOSSES[f.boss].name}</span>` : ''}</h1>
+      <h1 class="illum">${FLOORS[g.fi]}${f.boss ? `<span class="boss-name"> · ${BOSSES[f.boss].name}</span>` : f.omen ? `<span class="boss-name omen-name"> · ${OMENS[f.omen].name}</span>` : ''}</h1>
     </div>
     <div class="hud-glory ${f.cleared ? 'done' : ''}">
       <div class="row"><span class="label">Glory</span><span class="num"><b id="glory-num">${f.glory}</b> / ${f.target}</span></div>
@@ -178,9 +186,18 @@ function actionsHTML() {
     const n = remaining(g), more = f.draw.length + f.risenQueue.length;
     return `<div class="detail-empty"><b>Pick a card.</b> ${n} more to resolve in this room${more ? `; the last ${carry(g) > 1 ? carry(g) + ' carry' : 'one carries'} over` : ''}.</div>`;
   }
-  const c = slot.c, lore = bestiary(c.suit, c.v, c.risen);
+  const c = slot.c, lore = loreOf(c);
   let btns = '', extra = '';
-  if (isMon(c)) {
+  if (isHazard(c)) {
+    const h = hazardPlan(g, c), d = HAZARDS[c.hz], fatal = h.dmg >= g.hp;
+    const glyph: Record<HazardKey, GlyphKey> = { trap: 'door', curse: 'flame', affliction: 'flask', rival: 'blade' };
+    btns += h.can
+      ? btn({ act: 'answer', cls: 'primary', glyph: glyph[c.hz], title: d.answer, sub: `${h.cost} · ${h.valor}×${h.fury} = ${h.glory} Glory` })
+      : btn({ act: 'none', disabled: true, glyph: glyph[c.hz], title: `Cannot ${d.answer.toLowerCase()}`, sub: h.why });
+    const cost = [h.dmg ? `Take ${h.dmg}` : '', h.blocked ? `ward blocks ${h.blocked}` : '', h.saved ? 'the Phylactery leaves you at 1 HP' : '', h.also, c.hz === 'affliction' ? 'spoils this room’s potion' : ''].filter(Boolean).join(' · ');
+    btns += btn({ act: 'endure', cls: [h.can ? '' : 'primary', fatal ? 'fatal' : ''].filter(Boolean).join(' '), glyph: 'fist', title: fatal ? `${d.endure} (fatal)` : d.endure, sub: `${cost || 'No cost'} · no Glory` });
+    extra = `<span class="trait">${d.name}, a ${CLASS[d.suit]} ${SYM[d.suit]} hazard. ${d.rule}</span>`;
+  } else if (isMon(c)) {
     const weaponReady = canWeapon(g, c), allyReady = canAlly(g, c);
     const preferAlly = allyReady && (!weaponReady || killScore(g, c, true).dmg >= g.hp);
     if (f.weapon) {
@@ -259,6 +276,9 @@ function rulesHTML(open = false) {
     <li>♥ J heals 6 plus ♥ sigils, independently of potions, Blood Price and The Leech. ♥ Q adds 5 ward plus ♥ sigils, absorbing combat damage before HP. ♥ K adds +1 Fury for this floor. Allies, ward and bonus Fury expire when you change floors.</li>
     <li>Jokers offer a six-way bargain: gold, healing or Fury; gold loss, nonlethal HP loss or lost weapon chain. Dismiss one safely instead. Picking a face-down Joker invokes it automatically. Both choices resolve the card.</li>
     <li><b>Marks.</b> A card can carry one mark for the rest of the run. Scrolls in the shop apply Gilded, Honed and Hallowed. Keen, Marked and Echo come only from rare and legendary relics. The codex lists them all.</li>
+    <li><b>Hazards.</b> Four cards are not monsters, and each new Depth adds two stronger ones. Every hazard belongs to a suit’s class: Traps ♠ Rogue, Curses ♣ Mage, Afflictions ♥ Cleric, Rivals ♦ Fighter. Answer it for Glory (spend a flee, pay gold, use the room’s potion, or bring enough weapon or ally power) or endure its cost. That suit’s sigil softens it.</li>
+    <li><b>Omens.</b> From Depth 2, every Hall and Vault has an omen, a small rule change shown in the shop before you descend. Lairs have bosses.</li>
+    <li><b>Training.</b> Each shop offers three permanent upgrades: class sigils, Vigor and Footwork. Each level costs more than the last.</li>
     <li><b>Relics.</b> Five slots. Common relics are sold in every shop. From Depth ${CURIO_DEPTH} the curio case holds one rare or legendary relic; some legendary relics carry a curse.</li>
     <li>The same seed, starter relic and choices reproduce a run. A shared link starts at the beginning; it does not copy your current progress. Daily dungeons use the UTC date.</li>
     <li>Keys: 1–5 pick, Enter acts from the page, B brawl, F flee, L leave, Esc cancel. Focused buttons keep their normal keyboard behavior.</li>
@@ -272,7 +292,7 @@ function playHTML() {
   const lairBoss = BOSSES[g.bosses[g.depth - 1]];
   return `${hud()}${statusBar()}
   ${hintHTML()}<section class="room${f.boss ? ' is-lair' : ''}">
-    <div class="roomhead"><div><h2>Room <span class="n">${f.roomNo}</span></h2><span class="muted">${f.boss ? bossRule(f.boss) : `Lair ahead: ${lairBoss.name}`}</span></div>
+    <div class="roomhead"><div><h2>Room <span class="n">${f.roomNo}</span></h2><span class="muted">${f.boss ? bossRule(f.boss) : f.omen ? `<b class="omen">Omen:</b> ${OMENS[f.omen].desc}` : `Lair ahead: ${lairBoss.name}`}</span></div>
       ${btn({ act: 'flee', cls: 'small', kind: 'door', glyph: 'door', title: 'Flee', sub: why, disabled: !canF })}</div>
     <div class="map"><div class="map-floor" data-room="R${f.roomNo}"><div class="cards" style="--n:${Math.max(4, roomSize(g))}">${cards}</div></div></div>
   </section>
@@ -319,6 +339,8 @@ const HINTS: { id: string; when: (g: Game) => boolean; text: string }[] = [
   { id: 'potion', when: g => g.screen === 'play' && g.hp < g.maxHp && g.f.room.some(s => !s.hidden && isPotion(s.c)), text: 'Only the first ♥ potion in a room heals. A second one sells for 2 gold.' },
   { id: 'target', when: g => g.screen === 'play' && !g.f.cleared && g.f.glory * 2 >= g.f.target, text: 'Reach the Glory target to unlock the way out. If the dungeon runs out of cards before you do, the run ends.' },
   { id: 'cleared', when: g => g.screen === 'play' && g.f.cleared, text: 'Target reached. Leave for the shop, or stay for 1 gold per room at your own risk.' },
+  { id: 'hazard', when: g => g.screen === 'play' && g.f.room.some(x => !x.hidden && x.c.suit === 'X'), text: 'Ochre cards are hazards, not monsters. Each belongs to a class: answer it with that class’s tool for Glory, or endure what it costs.' },
+  { id: 'omen', when: g => g.screen === 'play' && !!g.f.omen, text: 'This floor has an omen: a rule change that lasts until you leave. The next floor’s omen is shown at the bottom of every shop.' },
   { id: 'shop', when: g => g.screen === 'shop', text: `Relics bend the rules for the rest of the run, and you can carry five. Scrolls mark a card for good. From Depth ${CURIO_DEPTH} a curio case sells rare relics.` },
 ];
 function currentHint(): string | null {
@@ -351,7 +373,7 @@ function titleHTML() {
     <div class="fan">${fan.map((a, i) => `<div class="card fan-card" style="--k:${i - 2}"><span class="c-art">${a}</span></div>`).join('')}</div>
     <h1 class="logo"><span class="rubric">U</span>nderdeck</h1>
     <p class="tagline">A Scoundrel roguelike, played on the map.</p>
-    <p>Choose a free starting relic, then crawl eight depths and 24 floors of a 52-card dungeon. Recruit court allies and weigh a Joker’s bargain. Kill monsters in falling order to build weapon chains: Glory is Valor × Fury, and Fury grows with every kill your weapon makes.</p>
+    <p>Choose a free starting relic, then crawl eight depths and 24 floors of a 56-card dungeon that grows as you descend. Recruit court allies, answer traps, curses, afflictions and rivals, and weigh a Joker’s bargain. Kill monsters in falling order to build weapon chains: Glory is Valor × Fury, and Fury grows with every kill your weapon makes.</p>
     <div class="menu">
       ${sharedSeed ? btn({ act: 'seedrun', arg: sharedSeed, cls: 'primary', glyph: 'stairs', title: `Play shared seed ${sharedSeed}`, sub: 'Someone sent you this dungeon' }) : ''}
       ${save ? btn({ act: 'continue', cls: sharedSeed ? '' : 'primary', glyph: 'stairs', title: 'Continue', sub: `${save.screen === 'starter' ? 'Choosing a relic' : `Depth ${save.depth} ${FLOORS[save.fi]}`} · seed ${esc(save.seed)}` }) : ''}
@@ -381,7 +403,7 @@ function clearedHTML() {
 
 function shopHTML() {
   const g = G!, sh = g.shop!, nx = nextFloor(g);
-  const nb = BOSSES[g.bosses[nx.d - 1]];
+  const nb = BOSSES[g.bosses[nx.d - 1]], nextOmen = floorOmen(g.seed, nx.d, nx.fi);
   const full = g.relics.length >= MAX_RELICS;
   const offer = (o: typeof sh.relics[number], i: number) => {
     const r = RELICS[o.k], ok = !o.sold && g.gold >= r.cost && !full;
@@ -398,6 +420,13 @@ function shopHTML() {
   <div class="shopgrid">${shelf || '<p class="muted">You own every common relic.</p>'}</div>
   ${curioAt >= 0 ? `<div class="curio"><div class="curio-h"><h2>The curio case</h2><span class="label">One rare or legendary relic, restocked with each shop and reroll</span></div>${offer(sh.relics[curioAt], curioAt)}</div>`
     : nx.d < CURIO_DEPTH ? `<p class="muted curio-locked">The curio case is locked until Depth ${CURIO_DEPTH}. It holds rare and legendary relics.</p>` : ''}
+  ${sh.ups?.length ? `<div class="section-h"><h2>Training</h2><span class="label">Permanent upgrades · prices rise with each level</span></div>
+  <div class="shopgrid training">${sh.ups.map((o, i) => {
+    const d = UPGRADES[o.k], cost = upCost(g, o.k), lvl = upLevel(g, o.k), ok = !o.sold && g.gold >= cost;
+    return `<div class="offer upgrade ${d.suit ? `up-${d.suit}` : `up-${o.k}`} ${o.sold ? 'sold' : ''}"><span class="up-emblem" aria-hidden="true">${d.suit ? SYM[d.suit] : o.k === 'vigor' ? GLYPH.heart : GLYPH.door}</span>
+      <h3>${d.name}</h3><span class="up-level label">${d.suit ? `${CLASS[d.suit]} · ` : ''}Level ${lvl}${d.max ? ` of ${d.max}` : ''}</span><p>${d.desc}</p>
+      ${btn({ act: 'buyu', arg: i, kind: 'tag', cls: ok ? 'primary' : '', disabled: !ok, title: o.sold ? 'Trained' : g.gold < cost ? `Need ${cost - g.gold} more gold` : 'Train', price: o.sold ? undefined : cost })}</div>`;
+  }).join('')}</div>` : ''}
   <div class="section-h"><h2>Goods</h2>${btn({ act: 'reroll', cls: 'small', kind: 'tag', glyph: 'dice', title: 'Reroll', price: sh.reroll, disabled: g.gold < sh.reroll })}</div>
   <div class="shopgrid">${sh.goods.map((gd, i) => {
     const hpFull = gd.k === 'tonic' && g.hp >= hpCap(g);
@@ -410,8 +439,8 @@ function shopHTML() {
   <div class="section-h"><h2>Your relics</h2><button class="link" data-act="deck">View deck</button></div>
   ${relicList(true)}
   <div class="next">
-    <div><div class="label">Next floor</div><h3>Depth ${nx.d} ${FLOORS[nx.fi]} · ${floorTarget(nx.d, nx.fi)} Glory</h3>
-      <div class="muted">${nx.fi === 2 ? `<b class="bad">${nb.name}</b>: ${bossRule(g.bosses[nx.d - 1])}` : `Lair boss this depth: ${nb.name}`}</div></div>
+    <div><div class="label">Next floor</div><h3>Depth ${nx.d} ${FLOORS[nx.fi]} · ${floorTarget(nx.d, nx.fi)} Glory${nextOmen === 'taxman' ? ' +15%' : ''}</h3>
+      <div class="muted">${nx.fi === 2 ? `<b class="bad">${nb.name}</b>: ${bossRule(g.bosses[nx.d - 1])}` : `${nextOmen ? `<b class="bad">Omen, ${OMENS[nextOmen].name}</b>: ${OMENS[nextOmen].desc}` : `Lair boss this depth: ${nb.name}`}`}</div></div>
     ${btn({ act: 'leaveshop', cls: 'primary center', kind: 'door', glyph: 'stairs', title: 'Descend' })}
   </div>`;
 }
@@ -475,7 +504,7 @@ function codexHTML() {
 function modalHTML() {
   if (modal === 'codex') return codexHTML();
   if (!G) return '';
-  const sorted = [...G.deck].sort((a, b) => 'SCDHJ'.indexOf(a.suit) - 'SCDHJ'.indexOf(b.suit) || b.v - a.v);
+  const sorted = [...G.deck].sort((a, b) => 'SCDHJX'.indexOf(a.suit) - 'SCDHJX'.indexOf(b.suit) || b.v - a.v);
   if (picker != null && G.screen === 'shop') {
     const gd = G.shop?.goods[picker];
     if (!gd || !needsPick(gd)) return '';
@@ -486,7 +515,7 @@ function modalHTML() {
   }
   if (modal === 'deck') {
     return `<div class="modal" role="dialog" aria-modal="true" tabindex="-1" aria-label="Your deck"><div class="box"><h2>Your deck · ${G.deck.length} cards</h2>
-      <p class="muted">${(['S', 'C', 'D', 'H', 'J'] as const).map(k => `${k === 'J' ? 'Jokers' : SYM[k]} ${G!.deck.filter(c => c.suit === k).length}`).join(' · ')}</p>
+      <p class="muted">${(['S', 'C', 'D', 'H', 'J', 'X'] as const).map(k => `${k === 'J' ? 'Jokers' : k === 'X' ? 'Hazards' : SYM[k]} ${G!.deck.filter(c => c.suit === k).length}`).join(' · ')}</p>
       <div class="grid">${sorted.map(c => cardHTML(c, { mini: true })).join('')}</div>
       ${btn({ act: 'closemodal', title: 'Close' })}</div></div>`;
   }
@@ -681,9 +710,11 @@ async function preAnimate(ev: Ev[], cardEl: HTMLElement | null) {
         { transform: 'translateY(-60px) scale(.6)', opacity: 0 },
       ], { duration: 520, easing: 'ease-in', fill: 'forwards' });
       void pulse(hp, 1.04);
+    } else if (e.t === 'hazard') {
+      await anim(cardEl, e.answered ? [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px) rotate(-6deg) scale(.8)', opacity: 0 }] : [{ transform: 'none', opacity: 1 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.35 }, { transform: 'translateY(20px) scale(.9)', opacity: 0 }], { duration: 420, fill: 'forwards' });
     } else if (e.t === 'wild') {
       await anim(cardEl, [{ transform: 'rotate(-5deg)', opacity: 1 }, { transform: 'rotate(6deg) translateY(-16px)', opacity: .8 }, { transform: 'translateY(-38px) scale(.8)', opacity: 0 }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
-    } else if (e.t === 'gold' && !ev.some(x => x.t === 'kill' || x.t === 'heal' || x.t === 'fury' || x.t === 'equip' || x.t === 'ally' || x.t === 'ward' || x.t === 'wild')) {
+    } else if (e.t === 'gold' && !ev.some(x => x.t === 'kill' || x.t === 'heal' || x.t === 'fury' || x.t === 'equip' || x.t === 'ally' || x.t === 'ward' || x.t === 'wild' || x.t === 'hazard')) {
       await anim(cardEl, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-30px) scale(.7)', opacity: 0 }], { duration: 380, fill: 'forwards' });
     }
   }
@@ -702,6 +733,10 @@ function postAnimate(ev: Ev[], rect: DOMRect | undefined, before: { glory: numbe
     }
     if (e.t === 'mark') popup(MARKS[e.mark].name, e.mark === 'gild' ? 'gold' : 'info', at.x, at.y - 34, delay + 260);
     if (e.t === 'echo') popup('Echo', 'info', at.x, at.y + 50, delay + 300);
+    if (e.t === 'hazard') {
+      popup(e.answered ? `${HAZARDS[e.kind].answer}: +${e.glory}` : e.dmg ? `−${e.dmg} HP` : HAZARDS[e.kind].endure, e.answered ? 'glory' : 'hurt', at.x, at.y, delay);
+      if (!e.answered && e.dmg) shake(q('#hp'));
+    }
     if (e.t === 'kill') {
       if (e.dmg > 0) { popup(`−${e.dmg}`, 'hurt', at.x - 30, at.y + 20, delay); }
       if (e.glory) { popup(`+${e.glory}${e.dbl ? ' ×2' : ''}`, 'glory', at.x + 20, at.y - 10, delay + 120); }
@@ -737,7 +772,9 @@ function cueFor(ev: Ev[]) {
   const kill = ev.find((e): e is Extract<Ev, { t: 'kill' }> => e.t === 'kill');
   if (t('dead')) return play('fall');
   if (G?.screen === 'victory') return play('win');
+  const hzEv = ev.find((e): e is Extract<Ev, { t: 'hazard' }> => e.t === 'hazard');
   if (t('target')) play('target');
+  else if (hzEv) play(hzEv.answered ? 'stamp' : 'hurt');
   else if (kill) { play(kill.weapon || kill.ally ? 'blade' : 'fist'); if (kill.dmg > 0) setTimeout(() => play('hurt'), 140); }
   else if (t('heal')) play('heal');
   else if (t('ward') || t('fury')) play('ward');
@@ -843,6 +880,8 @@ function act(a: string, arg?: string) {
     case 'recruit': case 'support': case 'invoke': if (sel != null) void doResolve(sel); return;
     case 'brawl': if (sel != null) void doResolve(sel, 'brawl'); return;
     case 'equip': case 'drink': if (sel != null) void doResolve(sel); return;
+    case 'answer': if (sel != null) void doResolve(sel, 'answer'); return;
+    case 'endure': if (sel != null) void doResolve(sel, 'endure'); return;
     case 'flee': void doFlee(); return;
     case 'leave': leaveFloor(G); if (G.screen === 'victory') { recordRun(G); play('win'); } else play('stamp'); break;
     case 'facboss': G.bossSeen = true; break;
@@ -851,6 +890,7 @@ function act(a: string, arg?: string) {
     case 'buyg': { const gold = G.gold; if (!buyGood(G, Number(arg))) picker = Number(arg); else if (G.gold < gold) play('coin'); break; }
     case 'pick': if (picker != null) { const gold = G.gold; pickGood(G, picker, Number(arg)); if (G.gold < gold) play('stamp'); picker = null; } break;
     case 'cancelpick': picker = null; break;
+    case 'buyu': if (buyUp(G, Number(arg))) play('stamp'); break;
     case 'sell': sellRelic(G, arg as RelicKey); play('coin'); break;
     case 'reroll': reroll(G); play('deal'); break;
     case 'leaveshop': resetTransient(); leaveShop(G); window.scrollTo(0, 0); play('deal'); break;

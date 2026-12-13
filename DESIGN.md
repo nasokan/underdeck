@@ -55,6 +55,9 @@ All three faces ship inside the build through `@fontsource` (see `src/main.ts`),
 - **Sections**: separated by double rules, like a ledger. There are no rounded panels with borders.
 - **Popups**: rubber stamps (New Rocker, boxed, tilted a few degrees), red for harm, blue for Glory, ochre for gold.
 - **Modals**: a sheet of card stock on a dimmed map, with no blur and no glow.
+- **Hazards**: ochre-bordered cards with a diagonal hatch, a kind tag and their class's suit symbol under the strength. Art is `hazardArt` in `src/art.ts`.
+- **Omens**: named beside the floor title in ochre, with the rule above the room.
+- **Training**: pennants with a swallowtail foot, coloured by class.
 
 ## Ruled out
 Dark mode with a single bright accent, gradient progress bars, glows, a radial vignette,

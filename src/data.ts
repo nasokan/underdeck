@@ -1,5 +1,9 @@
 export type StandardSuit = 'S' | 'C' | 'D' | 'H';
-export type Suit = StandardSuit | 'J';
+/** 'X' is a hazard card: a trap, curse, affliction or rival. */
+export type Suit = StandardSuit | 'J' | 'X';
+export type HazardKey = 'trap' | 'curse' | 'affliction' | 'rival';
+export type OmenKey = 'fog' | 'famine' | 'dull' | 'bloodmoon' | 'toll' | 'snare' | 'taxman' | 'restless';
+export type UpKey = 'sigilS' | 'sigilC' | 'sigilD' | 'sigilH' | 'vigor' | 'footwork';
 export type BossKey = 'warden' | 'leech' | 'rust' | 'crown' | 'mimic' | 'swarm';
 export type RelicKey =
   | 'whetstone' | 'trophy' | 'cloak' | 'blood' | 'packrat' | 'duelist' | 'exec'
@@ -11,12 +15,16 @@ export type Tag = 'Blade' | 'Blood' | 'Coin' | 'Court' | 'Grave';
 /** A card holds at most one mark. Gilded and Honed are stored in the legacy `gild` and `serr` fields. */
 export type Mark = 'gild' | 'hone' | 'hallow' | 'keen' | 'marked' | 'echo';
 
-export const SYM: Record<Suit, string> = { S: '♠', C: '♣', D: '♦', H: '♥', J: '✦' };
+export const SYM: Record<Suit, string> = { S: '♠', C: '♣', D: '♦', H: '♥', J: '✦', X: '✕' };
 export const rankName = (v: number) => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' } as Record<number, string>)[v] ?? String(v);
 
 export const FLOORS = ['Hall', 'Vault', 'Lair'] as const;
 // Tuning knobs. Targets for Hall / Vault / Lair at Depth 1, multiplied by GROWTH each Depth.
 export const BASE_TARGETS = [35, 60, 90];
+// Hazards: one of each kind at this strength in the starting deck, plus two more each new Depth.
+export const HAZARD_START = [4];
+export const TAXMAN = 1.15;
+export const TOLL = 2;
 export const GROWTH = 1.45;
 // A gentle extra scoring demand starts only after the opening four Depths.
 export const LATE_GROWTH = 1.11;
@@ -149,3 +157,55 @@ export const JOKER_EFFECTS = [
   { name: 'Barbed joke', desc: 'Lose up to 3 HP, never your last HP.', good: false },
   { name: 'Blunt punchline', desc: 'Lose your weapon chain; wear stays. Without a weapon, lose up to 2 gold.', good: false },
 ] as const;
+
+/* ---------------- classes, hazards, omens and upgrades ---------------- */
+export const CLASS: Record<StandardSuit, string> = { S: 'Rogue', C: 'Mage', D: 'Fighter', H: 'Cleric' };
+export interface HazardDef { name: string; suit: StandardSuit; answer: string; endure: string; rule: string; lore: [Lore, Lore] }
+/** Each hazard belongs to one suit's class. Answer it with that class's tool for Glory, or endure it. */
+export const HAZARDS: Record<HazardKey, HazardDef> = {
+  trap: {
+    name: 'Trap', suit: 'S', answer: 'Disarm', endure: 'Spring it',
+    rule: 'Disarm it by spending a flee, or spring it and take its strength as damage. Each ♠ sigil level blunts it by 1.',
+    lore: [{ name: 'Tripwire', caption: 'Thin, patient and already behind you.' }, { name: 'Spike Pit', caption: 'The floor was a suggestion.' }],
+  },
+  curse: {
+    name: 'Curse', suit: 'C', answer: 'Dispel', endure: 'Bear it',
+    rule: 'Dispel it with gold, or bear it and lose 1 Fury for the rest of the floor. Each ♣ sigil level makes dispelling 1 cheaper.',
+    lore: [{ name: 'Evil Eye', caption: 'It blinked first. It was not a contest.' }, { name: 'Old Hex', caption: 'Somebody meant this. Probably not for you.' }],
+  },
+  affliction: {
+    name: 'Affliction', suit: 'H', answer: 'Cure', endure: 'Suffer it',
+    rule: 'Cure it with this room’s potion use, or suffer half its strength as damage that ward cannot stop. Each ♥ sigil level eases it by 1.',
+    lore: [{ name: 'Grave Chill', caption: 'A cough with ambitions.' }, { name: 'Rot Fever', caption: 'You are warm. That is the problem.' }],
+  },
+  rival: {
+    name: 'Rival', suit: 'D', answer: 'Duel', endure: 'Take the beating',
+    rule: 'Duel it with a weapon or ready fighter at least as strong, or take the difference as damage and lose your weapon chain.',
+    lore: [{ name: 'Tomb Robber', caption: 'Got here first. Resents the company.' }, { name: 'Black Knight', caption: 'None shall pass. He has checked.' }],
+  },
+};
+export const hazardLore = (k: HazardKey, v: number): Lore => HAZARDS[k].lore[v >= 6 ? 1 : 0];
+
+export interface OmenDef { name: string; desc: string }
+/** Halls and Vaults each carry one omen: a small rule twist. Lairs have bosses instead. */
+export const OMENS: Record<OmenKey, OmenDef> = {
+  fog: { name: 'Grave Fog', desc: 'One card per room is face-down and resolves blind.' },
+  famine: { name: 'Lean Season', desc: 'Potions heal 2 less.' },
+  dull: { name: 'Damp Stone', desc: 'Weapons have 1 less power.' },
+  bloodmoon: { name: 'Blood Moon', desc: 'Monsters have +1 strength.' },
+  toll: { name: 'Toll Gate', desc: `Fleeing costs ${TOLL} gold.` },
+  snare: { name: 'Crooked Halls', desc: 'Traps, curses, afflictions and rivals are 2 stronger.' },
+  taxman: { name: 'The Tithe', desc: 'The Glory target is 15% higher.' },
+  restless: { name: 'Restless Dead', desc: 'Undead rise at full value.' },
+};
+
+export interface UpDef { name: string; desc: string; base: number; step: number; max?: number; suit?: StandardSuit }
+/** Permanent upgrades sold on the training shelf. Cost is base + step per level already bought. */
+export const UPGRADES: Record<UpKey, UpDef> = {
+  sigilS: { name: 'Rogue’s Sigil ♠', desc: 'Undead give +3 Valor. Traps give +3 Valor and hurt 1 less.', base: 4, step: 2, suit: 'S' },
+  sigilC: { name: 'Mage’s Sigil ♣', desc: 'Beasts give +3 Valor. Curses give +3 Valor and cost 1 less to dispel.', base: 4, step: 2, suit: 'C' },
+  sigilD: { name: 'Fighter’s Sigil ♦', desc: 'Weapons and fighters gain +1 power, which also counts against rivals.', base: 4, step: 2, suit: 'D' },
+  sigilH: { name: 'Cleric’s Sigil ♥', desc: 'Potions and medics heal +2 more; wards gain +2. Afflictions hurt 1 less.', base: 4, step: 2, suit: 'H' },
+  vigor: { name: 'Vigor', desc: '+2 max HP, and heal 2.', base: 5, step: 2 },
+  footwork: { name: 'Footwork', desc: '+1 flee on every floor.', base: 8, step: 6, max: 2 },
+};

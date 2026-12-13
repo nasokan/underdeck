@@ -1,5 +1,5 @@
-import { RELICS, RelicKey } from '../src/data';
-import { Game, Mode, buyGood, buyRelic, allyScore, canAlly, canWeapon, fleeState, isJoker, isMon, isWeapon, killScore, pickGood, resolve, sellRelic, weaponPower } from '../src/game';
+import { RELICS, RelicKey, UpKey } from '../src/data';
+import { Game, Mode, buyGood, buyRelic, buyUp, hazardPlan, isHazard, upCost, allyScore, canAlly, canWeapon, fleeState, isJoker, isMon, isWeapon, killScore, pickGood, resolve, sellRelic, weaponPower } from '../src/game';
 export type Choice = {
   type: 'leave';
 } | {
@@ -17,7 +17,7 @@ function utility(g: Game) {
   const hp = 5 * g.hp - 2 * Math.max(0, 8 - g.hp) ** 1.5;
   const weapon = w ? weaponPower(g) * 0.9 + Math.min(weaponPower(g) + 3, w.last ?? 20) * 1.0 + w.chain * 0.8 : 0;
   const support = (f.ally?.power ?? 0) * 1.5 + (f.ward ?? 0) * 3.5 + f.bonusFury * 5;
-  return hp + weapon + support + Math.min(f.glory, f.target) * 0.20 + progress * 28 + g.gold * 0.8 + (f.cleared ? 350 : 0);
+  return hp + weapon + support + Math.min(f.glory, f.target) * 0.20 + progress * 28 + g.gold * 0.8 + f.fleesLeft * 4 + (f.potionUsed ? 0 : 1.5) + (f.cleared ? 350 : 0);
 }
 /** Plans only visible current-room sequences. Future cards and hidden identities are erased. */
 export function chooseMove(real: Game): Choice {
@@ -41,7 +41,9 @@ export function chooseMove(real: Game): Choice {
       const c = slot.c;
       const modes: Mode[] = isMon(c)
         ? [...(canWeapon(s, c) ? ['weapon' as const] : []), ...(canAlly(s, c) ? ['ally' as const] : []), 'brawl']
-        : isJoker(c) ? ['discard'] : [undefined];
+        : isJoker(c) ? ['discard']
+        : isHazard(c) ? [...(hazardPlan(s, c).can ? ['answer' as const] : []), ...(hazardPlan(s, c).dmg < s.hp ? ['endure' as const] : [])]
+        : [undefined];
       let discardValue: number | null = null;
       for (const mode of modes) {
         if (isMon(c) && (mode === 'ally' ? allyScore(s, c) : killScore(s, c, mode === 'weapon')).dmg >= s.hp)
@@ -101,6 +103,10 @@ export type ShopChoice = {
   index: number;
   name: string;
 } | {
+  type: 'buyUp';
+  index: number;
+  key: UpKey;
+} | {
   type: 'sellRelic';
   key: RelicKey;
 } | {
@@ -149,6 +155,12 @@ export function shop(g: Game, onAction?: (action: ShopChoice, g: Game) => void) 
         sell(worst);
     }
     takeRelic(i);
+  }
+  // Training: fighter and cleric sigils first, then health; keep a little gold for interest.
+  const upRank: Record<UpKey, number> = { sigilD: 10, sigilH: 8, vigor: 7, footwork: 6, sigilS: 5, sigilC: 5 };
+  for (const { o, i } of (sh.ups ?? []).map((o, i) => ({ o, i })).sort((a, b) => upRank[b.o.k] - upRank[a.o.k])) {
+    if (o.sold || g.gold < upCost(g, o.k) + 2) continue;
+    if (buyUp(g, i)) onAction?.({ type: 'buyUp', index: i, key: o.k }, g);
   }
   const goods = sh.goods.map((o, i) => ({ o, i, rank: o.k === 'sigil' ? (o.suit === 'D' ? 10 : o.suit === 'H' ? 8 : 5) : o.k === 'armory' ? 7 : o.k === 'apoth' ? 4 : o.k === 'purge' ? 6 : o.k === 'hone' ? 3 : o.k === 'gild' ? 2 : 0 })).sort((a, b) => b.rank - a.rank);
   for (const { o, i, rank: r } of goods) {

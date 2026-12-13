@@ -236,10 +236,11 @@ describe('saves from before the upgrade', () => {
   it('a version 2 save loads, keeps its cards and plays on', () => {
     const G = newGame('OLDV2');
     G.rulesVersion = 2; delete G.f.echoed; delete G.f.midasDone; delete G.f.nailUsed;
+    G.deck = G.deck.filter(c => c.suit !== 'X'); G.f.draw = G.f.draw.filter(c => c.suit !== 'X'); G.f.room = G.f.room.filter(s => s.c.suit !== 'X');
     G.deck[0].gild = true;
     const loaded = migrateGame(JSON.parse(JSON.stringify(G)) as Game);
-    expect(loaded.rulesVersion).toBe(3);
-    expect(loaded.deck).toHaveLength(52);
+    expect(loaded.rulesVersion).toBe(4);
+    expect(loaded.deck).toHaveLength(56);
     expect(markOf(loaded.deck[0])).toBe('gild');
     resolve(loaded, loaded.f.room[0].c.id, 'brawl');
     expect(loaded.f.resolved + loaded.f.roomNo).toBeGreaterThan(0);
