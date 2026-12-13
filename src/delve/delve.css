@@ -254,7 +254,7 @@ p { margin: 0; }
 .hz.rare::before { border-style: solid; border-width: 3px; }
 .hz .art { flex: 0 0 44px; height: 44px; display: grid; place-items: center; background: var(--acc) center / cover; rotate: 45deg; scale: .78; }
 .hz .art i { font-style: normal; font-size: 24px; line-height: 1; rotate: -45deg; color: var(--bone); }
-.hz.has-art .art { rotate: none; scale: 1; }
+.hz.has-art .art { rotate: none; scale: 1; flex-basis: 50px; height: 64px; margin: -1px 0; background-position: center 60%; box-shadow: 0 0 0 2px var(--bone); }
 .hz.has-art .art i { display: none; }
 .hz.s-S, .hz.s-C { --acc: var(--blue); }
 .hz.s-D, .hz.s-H { --acc: var(--red-deep); }
@@ -278,6 +278,7 @@ p { margin: 0; }
   .hazards { grid-template-columns: minmax(0, 1fr); gap: 5px; margin-bottom: 6px; }
   .hz { padding: 4px 8px 5px 6px; gap: 7px; }
   .hz .art { flex-basis: 30px; height: 30px; }
+  .hz.has-art .art { flex-basis: 34px; height: 44px; }
   .hz .art i { font-size: 17px; }
   .hz-txt { font-size: 12.5px; }
   .hz-txt b { font-size: 16px; }
