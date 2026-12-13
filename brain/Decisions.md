@@ -37,7 +37,7 @@ Only things Nish has said. Claude's ideas live in [Proposals](Proposals.md).
 - Class abilities, accepted "if you think theyre going to be balanced and challenging" (December 12), so subject to balance testing: any ally fights one monster with its value. Fighters can join another ally's fight and add their value, the only stacking. A Mage fights every Vermin in the room at once. A Rogue flips a face-down Bandit before you commit and still fights. A Cleric can heal you for its value or restore a wounded ally in place of fighting, and Undead it kills do not rise.
 - A hazard deck (December 13, "yeah this works lets build it. add them to the codex atlas"). Hazards are room cards that are not monsters, with varied effects, and can appear in a room as extra cards. Four families of five, one per class, and any card of that class answers one: Barriers (Fighters break them), Traps (Rogues disarm them), Curses (Mages dispel them), Afflictions (Clerics cure them). Each says what it does while it sits and what it costs if you leave it. Nish picked Barricade as the Fighter hazard and rejected Rival. The full list is in the atlas under `atlas/cards/hazard/`.
 - Multiple rooms per floor, as Underdeck had (December 13).
-- Items fight alone at their own value in the delve.
+- Items fight alone at their own value in the delve. An item cannot take the blow: if it falls short, you take the gap.
 - Floated by Nish, not settled: five allies dealt to make room for hazards, an omen as a room with double hazards, hazards stacking on deeper levels.
 - Jokers get figured out last. Nish sees them as wild cards you draw with varying good or bad effects, as in the game today.
 - Open, in Nish's words: party health, and "how do cards get used and dissapate and when".
