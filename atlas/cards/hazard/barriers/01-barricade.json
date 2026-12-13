@@ -1,0 +1,23 @@
+{
+  "id": "h-S1-barricade",
+  "name": "Barricade",
+  "deck": "hazard",
+  "suit": "S",
+  "faction": "Barriers",
+  "order": 1,
+  "value": 1,
+  "band": "common",
+  "type": "Barrier",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "While it sits: The monster behind it cannot be fought. If you leave it: That monster hits you in full.",
+  "whileItSits": "The monster behind it cannot be fought.",
+  "ifLeft": "That monster hits you in full.",
+  "flavour": "Somebody on the other side did not want company.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Fighter card breaks it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a heap of overturned benches, barrels and sharpened stakes jammed across a stone corridor"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "h-C1-tripwire",
+  "name": "Tripwire",
+  "deck": "hazard",
+  "suit": "C",
+  "faction": "Traps",
+  "order": 1,
+  "value": 1,
+  "band": "common",
+  "type": "Trap",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "While it sits: Each fight costs 1 health. If you leave it: Lose 2 health.",
+  "whileItSits": "Each fight costs 1 health.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "Ankle height, hair thin, already too late.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a taut wire stretched ankle-high across a corridor to a small bell and a wooden peg"
+  }
+}

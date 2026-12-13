@@ -1,0 +1,23 @@
+{
+  "id": "h-H2-fever",
+  "name": "Fever",
+  "deck": "hazard",
+  "suit": "H",
+  "faction": "Afflictions",
+  "order": 2,
+  "value": 2,
+  "band": "common",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "While it sits: Lose 1 health when the room ends. If you leave it: It follows you until cured.",
+  "whileItSits": "Lose 1 health when the room ends.",
+  "ifLeft": "It follows you until cured.",
+  "flavour": "It starts as a chill and a bad idea.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Cleric card cures it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a damp abandoned bedroll and a guttering lamp with wavering lines of heat above them"
+  }
+}

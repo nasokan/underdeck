@@ -1,0 +1,23 @@
+{
+  "id": "h-C3-snare",
+  "name": "Snare",
+  "deck": "hazard",
+  "suit": "C",
+  "faction": "Traps",
+  "order": 3,
+  "value": 3,
+  "band": "common",
+  "type": "Trap",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "While it sits: Your lowest ally cannot act. If you leave it: That ally is spent.",
+  "whileItSits": "Your lowest ally cannot act.",
+  "ifLeft": "That ally is spent.",
+  "flavour": "It was set for something smaller. It will make do.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a rope noose laid in a loop on the floor and tied up to a bent springy pole with a counterweight"
+  }
+}

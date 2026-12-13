@@ -1,0 +1,23 @@
+{
+  "id": "h-H3-blight",
+  "name": "Blight",
+  "deck": "hazard",
+  "suit": "H",
+  "faction": "Afflictions",
+  "order": 3,
+  "value": 3,
+  "band": "common",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "While it sits: Undead here rise at full value. If you leave it: Lose 2 health.",
+  "whileItSits": "Undead here rise at full value.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "Nothing grows here. Things get up instead.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Cleric card cures it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "withered black roots and dead vines crawling over a leaning row of grave markers"
+  }
+}

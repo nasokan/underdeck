@@ -1,0 +1,23 @@
+{
+  "id": "h-S5-sealed-gate",
+  "name": "The Sealed Gate",
+  "deck": "hazard",
+  "suit": "S",
+  "faction": "Barriers",
+  "order": 5,
+  "value": 5,
+  "band": "rare",
+  "type": "Barrier",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "While it sits: Needs a Fighter of 10 or more, or two Fighters. If you leave it: Lose 5 health.",
+  "whileItSits": "Needs a Fighter of 10 or more, or two Fighters.",
+  "ifLeft": "Lose 5 health.",
+  "flavour": "It was shut by people who meant it.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Fighter card breaks it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a towering double gate of iron and stone held by a massive crossbar and wax seals, dwarfing the steps in front of it"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "h-H1-rot",
+  "name": "Rot",
+  "deck": "hazard",
+  "suit": "H",
+  "faction": "Afflictions",
+  "order": 1,
+  "value": 1,
+  "band": "common",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "While it sits: You cannot heal. If you leave it: Lose 2 health.",
+  "whileItSits": "You cannot heal.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "The bread went first. Then the bandages.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Cleric card cures it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "a loaf of bread, a waterskin and a roll of bandages gone to mould on a stone ledge"
+  }
+}

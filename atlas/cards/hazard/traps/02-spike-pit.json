@@ -1,0 +1,23 @@
+{
+  "id": "h-C2-spike-pit",
+  "name": "Spike Pit",
+  "deck": "hazard",
+  "suit": "C",
+  "faction": "Traps",
+  "order": 2,
+  "value": 2,
+  "band": "common",
+  "type": "Trap",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "While it sits: The first ally you play is wounded. If you leave it: Lose 3 health.",
+  "whileItSits": "The first ally you play is wounded.",
+  "ifLeft": "Lose 3 health.",
+  "flavour": "The floor was only ever a suggestion.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "art": {
+    "subject": "an open pit in a flagstone floor bristling with sharpened stakes, a broken trapdoor hanging by one hinge"
+  }
+}
