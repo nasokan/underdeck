@@ -10,7 +10,7 @@ import {
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
 const ART = artJson as { of: Record<string, string>; img: Record<string, string>; field: string[] };
-const SAVE = 'underdeck-delve-v3';
+const SAVE = 'underdeck-delve-v4';
 const META = 'underdeck-delve-meta-v1';
 const SEEN = 'underdeck-delve-rules-seen-v1';
 const GLYPH: Record<Suit, string> = { S: '♠︎', C: '♣︎', D: '♦︎', H: '♥︎' };
