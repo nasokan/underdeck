@@ -13,35 +13,36 @@ export interface Monster { id: number; suit: Suit; v: number; hidden: boolean; r
 export type HazKey = 'barricade' | 'portcullis' | 'cavein' | 'chained' | 'gate' | 'tripwire' | 'spikepit' | 'snare' | 'dartwall' | 'falsefloor'
   | 'hex' | 'darkness' | 'rune' | 'whispers' | 'seal' | 'rot' | 'fever' | 'blight' | 'weeping' | 'wasting';
 export interface Hazard { key: HazKey; done: boolean; shield?: number; held?: number; pot?: number; sprung?: boolean; came?: boolean }
-export interface HazardDef { kind: Suit; name: string; sits: string; left: string; cost: number; rare?: boolean; follows?: boolean }
+/** `v` is the card's rank in its dungeon suit; a hazard without one is benched as a swap face. `plain` hazards have no other effect when left, so they bite for their number. */
+export interface HazardDef { kind: Suit; v?: number; plain?: boolean; name: string; sits: string; left: string; cost: number; rare?: boolean; follows?: boolean }
 export const FAMILY: Record<Suit, { name: string; verb: string; stamp: string }> = {
   S: { name: 'Barrier', verb: 'Break', stamp: 'Broken' },
   C: { name: 'Trap', verb: 'Disarm', stamp: 'Disarmed' },
   D: { name: 'Curse', verb: 'Dispel', stamp: 'Dispelled' },
   H: { name: 'Affliction', verb: 'Cure', stamp: 'Cured' },
 };
-/** The hazard deck: four families of five. `cost` is health lost if you leave it; the rare one of each family waits for the last floor. */
+/** Hazards are cards of the dungeon deck: the odd ranks 3 to 9 of each suit, answered by that suit's class. Four are benched. `cost` is the old flat bite, used when `hazardBite` is 0 and for benched cards. */
 export const HAZARDS: Record<HazKey, HazardDef> = {
-  barricade: { kind: 'S', name: 'Barricade', sits: 'The monster behind it cannot be fought.', left: 'That monster hits you in full.', cost: 0 },
-  portcullis: { kind: 'S', name: 'Portcullis', sits: 'No card carries over from this room.', left: 'Lose 2 health.', cost: 2 },
-  cavein: { kind: 'S', name: 'Cave-in', sits: 'One of your cards is buried and cannot act.', left: 'That card is wounded.', cost: 0 },
+  barricade: { v: 7, kind: 'S', name: 'Barricade', sits: 'The monster behind it cannot be fought.', left: 'That monster hits you in full.', cost: 0 },
+  portcullis: { v: 3, plain: true, kind: 'S', name: 'Portcullis', sits: 'No card carries over from this room.', left: 'Lose 2 health.', cost: 2 },
+  cavein: { v: 5, kind: 'S', name: 'Cave-in', sits: 'One of your cards is buried and cannot act.', left: 'That card is wounded.', cost: 0 },
   chained: { kind: 'S', name: 'Chained Door', sits: 'Gold won in this room is locked behind it.', left: 'You get no gold here.', cost: 0 },
-  gate: { kind: 'S', name: 'The Sealed Gate', sits: 'Needs a Fighter of 10 or more, or two Fighter cards.', left: 'Lose 5 health.', cost: 5, rare: true },
-  tripwire: { kind: 'C', name: 'Tripwire', sits: 'Each fight costs you 1 health.', left: 'Lose 2 health.', cost: 2 },
-  spikepit: { kind: 'C', name: 'Spike Pit', sits: 'The first card you play is wounded.', left: 'Lose 3 health.', cost: 3 },
-  snare: { kind: 'C', name: 'Snare', sits: 'Your lowest card is held and cannot act.', left: 'That card is spent.', cost: 0 },
+  gate: { v: 9, plain: true, kind: 'S', name: 'The Sealed Gate', sits: 'Needs a Fighter of 10 or more, or two Fighter cards.', left: 'Lose 5 health.', cost: 5, rare: true },
+  tripwire: { v: 3, plain: true, kind: 'C', name: 'Tripwire', sits: 'Each fight costs you 1 health.', left: 'Lose 2 health.', cost: 2 },
+  spikepit: { v: 7, plain: true, kind: 'C', name: 'Spike Pit', sits: 'The first card you play is wounded.', left: 'Lose 3 health.', cost: 3 },
+  snare: { v: 5, kind: 'C', name: 'Snare', sits: 'Your lowest card is held and cannot act.', left: 'That card is spent.', cost: 0 },
   dartwall: { kind: 'C', name: 'Dart Wall', sits: 'It waits.', left: 'Lose 4 health.', cost: 4 },
-  falsefloor: { kind: 'C', name: 'The False Floor', sits: 'It waits.', left: 'No card carries over, and your best unused card is wounded.', cost: 0, rare: true },
-  hex: { kind: 'D', name: 'Hex', sits: 'Your cards count 2 less in a fight.', left: 'It follows you to the next room.', cost: 0, follows: true },
-  darkness: { kind: 'D', name: 'Darkness', sits: 'The monsters are face down.', left: 'It follows you to the next room.', cost: 0, follows: true },
+  falsefloor: { v: 9, kind: 'C', name: 'The False Floor', sits: 'It waits.', left: 'No card carries over, and your best unused card is wounded.', cost: 0, rare: true },
+  hex: { v: 3, kind: 'D', name: 'Hex', sits: 'Your cards count 2 less in a fight.', left: 'It follows you to the next room.', cost: 0, follows: true },
+  darkness: { v: 7, kind: 'D', name: 'Darkness', sits: 'The monsters are face down.', left: 'It follows you to the next room.', cost: 0, follows: true },
   rune: { kind: 'D', name: 'Binding Rune', sits: 'Monsters count 1 more.', left: 'Lose 2 health.', cost: 2 },
-  whispers: { kind: 'D', name: 'Whispers', sits: 'Your highest card is held and cannot act.', left: 'That card is spent.', cost: 0 },
-  seal: { kind: 'D', name: 'The Black Seal', sits: 'Class abilities and item tricks are switched off.', left: 'It follows you to the next room.', cost: 0, rare: true, follows: true },
-  rot: { kind: 'H', name: 'Rot', sits: 'You cannot heal.', left: 'Lose 2 health.', cost: 2 },
-  fever: { kind: 'H', name: 'Fever', sits: 'Lose 1 health when you leave the room.', left: 'It follows you until cured.', cost: 1, follows: true },
-  blight: { kind: 'H', name: 'Blight', sits: 'Undead here rise at full strength.', left: 'Lose 2 health.', cost: 2 },
+  whispers: { v: 5, kind: 'D', name: 'Whispers', sits: 'Your highest card is held and cannot act.', left: 'That card is spent.', cost: 0 },
+  seal: { v: 9, kind: 'D', name: 'The Black Seal', sits: 'Class abilities and item tricks are switched off.', left: 'It follows you to the next room.', cost: 0, rare: true, follows: true },
+  rot: { v: 3, plain: true, kind: 'H', name: 'Rot', sits: 'You cannot heal.', left: 'Lose 2 health.', cost: 2 },
+  fever: { v: 7, kind: 'H', name: 'Fever', sits: 'Lose 1 health when you leave the room.', left: 'It follows you until cured.', cost: 1, follows: true },
+  blight: { v: 5, plain: true, kind: 'H', name: 'Blight', sits: 'Undead here rise at full strength.', left: 'Lose 2 health.', cost: 2 },
   weeping: { kind: 'H', name: 'Weeping Wound', sits: 'A card wounded here can never be restored.', left: 'Lose 3 health.', cost: 3 },
-  wasting: { kind: 'H', name: 'The Wasting', sits: 'Your full health is 2 lower.', left: 'It follows you until cured.', cost: 0, rare: true, follows: true },
+  wasting: { v: 9, kind: 'H', name: 'The Wasting', sits: 'Your full health is 2 lower.', left: 'It follows you until cured.', cost: 0, rare: true, follows: true },
 };
 export const WASTING_HP = 2;
 
@@ -93,7 +94,9 @@ export interface Cfg {
   floorRooms: number;      // rooms on a floor; an omen lasts one floor and training opens between floors
   hazardsByFloor: number[]; // hazards added to each room of a floor; a fraction is the chance of one more
   hazardMax: number;       // most hazards in one room, counting ones that followed you in
-  hazardGold: number;      // gold for answering a hazard (double for a rare one)
+  cardsByFloor: number[];  // dungeon cards a room turns up on each floor; the ones that are not hazards are monsters
+  hazardBite: number;      // 0: old flat costs. 1: a hazard with no other effect when left bites for its number. 2: every hazard does
+  hazardRanks: number[][]; // the hazard ranks each floor can turn up
   floorRest: number;       // health restored on the stairs between floors
 }
 
@@ -102,7 +105,7 @@ export const DEFAULTS: Cfg = {
   partyPerClass: 5, partyPeopleMin: 2,
   packBonus: 1, beastBonus: 0, riseDivisor: 2, reshuffleCost: 0, mageCap: 99, healCap: 99,
   tiers: [3, 3], itemsLead: 1, carry: 1, itemsWound: 0,
-  floorRooms: 3, hazardsByFloor: [0, 1, 1.3], hazardMax: 3, hazardGold: 4, floorRest: 5,
+  floorRooms: 3, hazardsByFloor: [0.34, 1, 1.3], hazardMax: 3, cardsByFloor: [3, 3, 4], hazardBite: 1, hazardRanks: [[3], [3, 5], [5, 7, 9]], floorRest: 5,
 };
 
 export interface Pending { leadId: number; lead: Ally; gap: number }
@@ -150,7 +153,19 @@ export const floorOf = (g: Delve, room = g.room) => Math.ceil(room / g.cfg.floor
 export const sits = (g: Delve, key: HazKey) => g.hazards.find(h => h.key === key && !h.done);
 export const standing = (g: Delve) => g.hazards.filter(h => !h.done);
 /** Health lost on leaving for the hazards still standing. */
-export const hazardCost = (g: Delve) => standing(g).reduce((n, h) => n + HAZARDS[h.key].cost, 0);
+/** Health a hazard takes if left standing. */
+export function biteOf(g: Delve, key: HazKey): number {
+  const d = HAZARDS[key];
+  if (!d.v || !g.cfg.hazardBite) return d.cost;
+  return d.plain || g.cfg.hazardBite >= 2 ? d.v : d.cost;
+}
+/** What the card says happens if you leave it, with the number filled in. */
+export function leftText(g: Delve, key: HazKey): string {
+  const d = HAZARDS[key], n = biteOf(g, key);
+  if (/^Lose \d+ health\.$/.test(d.left)) return `Lose ${n} health.`;
+  return n && n !== d.cost ? `Lose ${n} health. ${d.left}` : d.left;
+}
+export const hazardCost = (g: Delve) => standing(g).reduce((n, h) => n + biteOf(g, h.key), 0);
 /** The monster a standing Barricade keeps you from. */
 export const shielded = (g: Delve, m: Monster) => sits(g, 'barricade')?.shield === m.id;
 /** The hazard holding this card down, if any. A held card cannot act or carry over. */
@@ -192,19 +207,27 @@ function buildParty(seed: string, cfg: Cfg): Ally[] {
   return out;
 }
 
-function buildDungeon(seed: string, cfg: Cfg): Monster[][] {
+function buildDungeon(seed: string, cfg: Cfg, hazards: number[]): Monster[][] {
   const r = mkRng(seed, 'delve-dungeon');
   const all: Monster[] = [];
   (['S', 'C', 'D', 'H'] as Suit[]).forEach((suit, si) => {
-    for (let v = 2; v <= 14; v++) all.push({ id: 100 + si * 13 + v - 2, suit, v, hidden: suit === 'C', risen: false, weak: 0 });
+    // The odd ranks 3 to 9 are the suit's hazards, so the monsters are 2, 4, 6, 8 and 10 to Ace.
+    for (const v of [2, 4, 6, 8, 10, 11, 12, 13, 14]) all.push({ id: 100 + si * 13 + v - 2, suit, v, hidden: suit === 'C', risen: false, weak: 0 });
   });
-  const n = cfg.rooms * cfg.monstersPerRoom;
+  // Each floor has its own count of monsters a room. The delve's monsters are sorted so every floor draws stronger ones than the last.
+  const per = Array.from({ length: cfg.rooms }, (_, i) => Math.max(1, (cfg.cardsByFloor[Math.min(Math.floor(i / cfg.floorRooms), cfg.cardsByFloor.length - 1)] ?? cfg.monstersPerRoom) - (hazards[i] ?? 0)));
+  const n = per.reduce((a, b) => a + b, 0);
   const picked = shuffle(r, all).slice(0, n).sort((a, b) => a.v - b.v);
-  // Rooms get harder: early rooms draw from the weakest monsters, the last rooms from the strongest.
-  const [lo, mid] = cfg.tiers;
-  const a = lo * cfg.monstersPerRoom, b = (lo + mid) * cfg.monstersPerRoom;
-  const order = [...shuffle(r, picked.slice(0, a)), ...shuffle(r, picked.slice(a, b)), ...shuffle(r, picked.slice(b))];
-  return Array.from({ length: cfg.rooms }, (_, i) => order.slice(i * cfg.monstersPerRoom, (i + 1) * cfg.monstersPerRoom));
+  const out: Monster[][] = [];
+  let at = 0;
+  for (let f = 0; f * cfg.floorRooms < cfg.rooms; f++) {
+    const rooms = per.slice(f * cfg.floorRooms, (f + 1) * cfg.floorRooms), size = rooms.reduce((a, b) => a + b, 0);
+    const floor = shuffle(r, picked.slice(at, at + size));
+    at += size;
+    let k = 0;
+    for (const c of rooms) { out.push(floor.slice(k, k + c)); k += c; }
+  }
+  return out;
 }
 
 /** One omen a floor. */
@@ -214,36 +237,40 @@ function buildOmens(seed: string, cfg: Cfg): OmenSpan[] {
   return Array.from({ length: floors }, (_, i) => ({ key: keys[i % keys.length], from: i * cfg.floorRooms + 1, to: Math.min(cfg.rooms, (i + 1) * cfg.floorRooms) }));
 }
 
-/** Which hazards each room adds. Drawn from the shuffled hazard deck without repeats; a room never gets two of one family. */
-function buildPlan(seed: string, cfg: Cfg, omens: OmenSpan[]): HazKey[][] {
+/** Which hazards each room adds. Drawn from the 16 hazard cards of the dungeon deck without repeats; each floor turns up its own ranks, and a room never gets two of one suit. */
+function buildPlan(seed: string, cfg: Cfg, omens: OmenSpan[]): { plan: HazKey[][]; base: number[] } {
   const r = mkRng(seed, 'delve-hazards');
-  const deck = shuffle(r, Object.keys(HAZARDS) as HazKey[]);
-  const floors = Math.ceil(cfg.rooms / cfg.floorRooms);
-  return Array.from({ length: cfg.rooms }, (_, i) => {
+  const deck = shuffle(r, (Object.keys(HAZARDS) as HazKey[]).filter(k => HAZARDS[k].v));
+  const base: number[] = [];
+  const plan = Array.from({ length: cfg.rooms }, (_, i) => {
     const floor = Math.floor(i / cfg.floorRooms);
     const want = cfg.hazardsByFloor[Math.min(floor, cfg.hazardsByFloor.length - 1)] ?? 0;
     const roll = next(r);
     let n = Math.floor(want) + (roll < want - Math.floor(want) ? 1 : 0);
+    base.push(n); // the omen's extra hazard is on top of the room's cards, so it does not take a monster's place
     if (omens.find(o => i + 1 >= o.from && i + 1 <= o.to)?.key === 'crooked') n++;
     const out: HazKey[] = [];
     while (out.length < Math.min(n, cfg.hazardMax)) {
-      const at = deck.findIndex(k => (floor === floors - 1 || !HAZARDS[k].rare) && !out.some(o => HAZARDS[o].kind === HAZARDS[k].kind));
+      const ok = cfg.hazardRanks[Math.min(floor, cfg.hazardRanks.length - 1)] ?? [];
+      const at = deck.findIndex(k => ok.includes(HAZARDS[k].v!) && !out.some(o => HAZARDS[o].kind === HAZARDS[k].kind));
       if (at < 0) break;
       out.push(deck.splice(at, 1)[0]);
     }
     return out;
   });
+  return { plan, base };
 }
 
 export function newDelve(seed: string, cfg: Partial<Cfg> = {}, training: Training = NO_TRAINING): Delve {
   const c = { ...DEFAULTS, ...cfg };
   const maxHp = c.health + VIGOR_HP * training.vigor;
   const omens = buildOmens(seed, c);
+  const hz = buildPlan(seed, c, omens);
   const g: Delve = {
     seed, cfg: c, hp: maxHp, maxHp, room: 0, gold: 0,
-    plan: buildPlan(seed, c, omens), hazards: [], trail: [], scarred: [], omens, training: { ...training }, slips: training.footwork,
+    plan: hz.plan, hazards: [], trail: [], scarred: [], omens, training: { ...training }, slips: training.footwork,
     deck: shuffle(mkRng(seed, 'delve-deck'), buildParty(seed, c)), discard: [], wounded: [],
-    dungeon: buildDungeon(seed, c), allies: [], monsters: [], flipped: [], pending: null,
+    dungeon: buildDungeon(seed, c, hz.base), allies: [], monsters: [], flipped: [], pending: null,
     over: null, cause: '', log: [], shuffles: 0,
     stats: { dmg: { S: 0, C: 0, D: 0, H: 0 }, wounds: 0, healed: 0, reshuffles: 0, clean: 0, rose: 0, leftover: 0 },
   };
@@ -421,7 +448,7 @@ export function answer(g: Delve, key: HazKey, allyId: number, withId?: number): 
   if (key === 'chained') { g.gold += h.pot ?? 0; h.pot = 0; }
   if (key === 'wasting') g.maxHp += WASTING_HP;
   if (key === 'darkness') g.monsters.forEach(m => { if (m.fog) { m.hidden = false; m.fog = false; } });
-  gain(g, g.cfg.hazardGold * (d.rare ? 2 : 1));
+  gain(g, d.v ?? 4);
   g.stats.answered = (g.stats.answered ?? 0) + 1;
   g.log.push(`${cap(naming.ally(cards[0]!))} answered ${d.name.startsWith('The ') ? d.name : `the ${d.name}`}. ${FAMILY[d.kind].stamp}.`);
   (cards as Ally[]).forEach(a => spend(g, a));
@@ -520,7 +547,8 @@ export function leave(g: Delve, carryId: number | number[] | null = null, slip =
   g.stats.endured = (g.stats.endured ?? 0) + standing(g).length;
   if (!slip) for (const h of standing(g)) {
     const d = HAZARDS[h.key];
-    if (d.cost) { g.log.push(`${d.name} cost you ${d.cost} health as you left.`); hurt(g, d.cost, null, `Killed in room ${g.room} by ${d.name.startsWith('The ') ? d.name : `the ${d.name}`}, left standing.`); }
+    const n = biteOf(g, h.key);
+    if (n) { g.log.push(`${d.name} cost you ${n} health as you left.`); hurt(g, n, null, `Killed in room ${g.room} by ${d.name.startsWith('The ') ? d.name : `the ${d.name}`}, left standing.`); }
   }
   g.monsters.forEach((m, i) => {
     if (!slip) m.hidden = false;

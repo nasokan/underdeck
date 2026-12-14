@@ -5,7 +5,7 @@ import { randomSeed } from '../rng';
 import { wallSvg } from './wall';
 import {
   Ally, CLASS, Delve, FAMILY, HAZARDS, HazKey, Hazard, KIND, Monster, NO_TRAINING, OMENS, Suit, TRAINING, TrainKey, Training, answer, answers, canHeal, canJoin, canWound, carryRoom, exitToll, fight, flip, floorOf,
-  hazardCost, healFor, heldBy, isItem, isPerson, leave, naming, newDelve, omenAt, powerOf, preview, rank, restorable, riseAt, settle, shielded, sits, standing, strength, tend, train, tricks, useItem, worthOf,
+  hazardCost, healFor, heldBy, leftText, isItem, isPerson, leave, naming, newDelve, omenAt, powerOf, preview, rank, restorable, riseAt, settle, shielded, sits, standing, strength, tend, train, tricks, useItem, worthOf,
 } from './rules';
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
@@ -109,10 +109,11 @@ function hazardBar(h: Hazard): string {
   const chip = h.done ? `<span class="chip stamp">${f.stamp}</span>`
     : sel.length ? (answers(G, h, sel) ? `<span class="chip good">${f.verb} it</span>` : sel[0].suit === d.kind && h.key === 'gate' ? '<span class="chip">Add a second Fighter</span>' : '') : '';
   const pot = h.key === 'chained' && !h.done ? ` ${h.pot ?? 0} gold is behind it.` : '';
-  return `<button class="hz s-${d.kind}${h.done ? ' done' : ''}${d.rare ? ' rare' : ''}${artClass(hazArt(h.key))}" data-act="hazard" data-key="${h.key}" aria-label="${esc(`${d.name}, a ${f.name}. ${d.sits} If you leave it: ${d.left} Any ${CLASS[d.kind]} card ends it.`)}">
+  return `<button class="hz s-${d.kind}${h.done ? ' done' : ''}${d.rare ? ' rare' : ''}${artClass(hazArt(h.key))}" data-act="hazard" data-key="${h.key}" aria-label="${esc(`${d.name}, ${d.v ? `${rank(d.v)} of ${KIND[d.kind]}, ` : ''}a ${f.name}. ${d.sits} If you leave it: ${leftText(G, h.key)} Any ${CLASS[d.kind]} card ends it.`)}">
+    <span class="hz-idx"><b>${d.v ? rank(d.v) : ''}</b><i>${GLYPH[d.kind]}</i></span>
     <span class="art"><i>${GLYPH[d.kind]}</i></span>
     <span class="hz-txt"><b>${d.name}</b><em>${f.name}${h.came ? ', followed you' : ''}. ${h.key === 'gate' ? 'A strong Fighter' : `Any ${CLASS[d.kind]} card`} ends it</em>
-      ${h.done ? `<span>${f.stamp}. It does nothing now.</span>` : `<span>${d.sits}${pot}</span><span class="hz-left">Left: ${d.left}</span>`}</span>
+      ${h.done ? `<span>${f.stamp}. It does nothing now.</span>` : `<span>${d.sits}${pot}</span><span class="hz-left">Left: ${leftText(G, h.key)}</span>`}</span>
     ${chip}
   </button>`;
 }
@@ -222,7 +223,7 @@ function floorSheet(): string {
     <h2 id="floor-h">Floor ${f - 1} is behind you</h2>
     <p>${rest ? `${esc(rest)} ` : ''}You are at <b class="num">${G.hp}</b> health with <b class="num">${meta.gold}</b> gold to spend.</p>
     ${o ? `<p><b>This floor's omen is ${OMENS[o.key].name}.</b> ${OMENS[o.key].desc}</p>` : ''}
-    <p>${f === 2 ? 'From here each room holds a hazard as well as its monsters.' : 'The last floor. Rooms can hold two hazards, and the worst of them wait here.'}</p>
+    <p>${f === 2 ? 'From here every room turns up a hazard among its cards.' : 'The last floor. Rooms turn up four cards, one or two of them hazards, and the 9s wait here.'}</p>
     <div class="acts"><button class="btn go" data-act="close-x"><b>Go down</b></button><button class="btn" data-act="train"><b>Training</b><span>Spend gold before you go</span></button></div>
   </div></div>`;
 }
@@ -247,7 +248,7 @@ function rules(): string {
   return `<div class="veil" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rules-h">
     <h2 id="rules-h">How a delve plays</h2>
     <ol>
-      <li>Each room turns up three monsters and five of your cards. Deal with the monsters, then move on. Survive three floors of ${G.cfg.floorRooms} rooms on ${G.maxHp} health.</li>
+      <li>Each room turns up three or four cards from the dungeon deck and five of your cards. Deal with the dungeon's cards, then move on. Survive three floors of ${G.cfg.floorRooms} rooms on ${G.maxHp} health.</li>
       <li>Tap one of your cards, then tap a monster. If your card's number meets the monster's, the monster is beaten.</li>
       <li>If they fall short, you choose: take the gap as damage, or the ally takes the blow and is wounded for the rest of the delve.</li>
       <li>A monster still standing when you leave hits you for its full number.</li>
@@ -269,7 +270,7 @@ function rules(): string {
       <li><i>${GLYPH.H}</i><b>Undead</b> rise once at half their number.</li>
     </ul>
     <h3>Hazards</h3>
-    <p>From the second floor, rooms also hold hazards: Barriers, Traps, Curses and Afflictions. A hazard is not fought. It sits above the room and changes it, and if you leave it there it takes what its plaque says. Any card of its class ends it, whatever its number: a Fighter breaks a Barrier, a Rogue disarms a Trap, a Mage dispels a Curse, a Cleric cures an Affliction.</p>
+    <p>The dungeon deck is 52 cards in the same four suits. The 3, 5, 7 and 9 of each suit are hazards, not monsters: Barriers in ${GLYPH.S}, Traps in ${GLYPH.C}, Curses in ${GLYPH.D}, Afflictions in ${GLYPH.H}. A hazard is not fought. It sits above the room and changes it, and if you leave it there it takes what its plaque says. Any card of the same suit ends it, whatever its number: a Fighter breaks a Barrier, a Rogue disarms a Trap, a Mage dispels a Curse, a Cleric cures an Affliction. Low hazards turn up early and the 9s wait on the last floor.</p>
     <h3>Floors, omens and training</h3>
     <p>Each floor has one omen, a rule change shown above the room. On the stairs between floors you rest and heal ${G.cfg.floorRest}, your gold is banked, and you can spend it on training that you keep.</p>
     <button class="btn go" data-act="begin"><b>${store.get(SEEN) ? 'Back to the room' : 'Enter the dungeon'}</b></button>
@@ -326,7 +327,7 @@ function render() {
   else {
     const c = chips();
     const last = G.log[G.log.length - 1];
-    const empty = Array.from({ length: Math.max(0, G.cfg.monstersPerRoom - G.monsters.length) }, () => '<div class="slot" aria-hidden="true"><span>Beaten</span></div>').join('');
+    const empty = Array.from({ length: Math.max(0, (G.dungeon[G.room - 1]?.length ?? G.cfg.monstersPerRoom) - G.monsters.filter(m => !m.risen).length) }, () => '<div class="slot" aria-hidden="true"><span>Beaten</span></div>').join('');
     body = `<section class="dungeon" aria-label="Monsters in this room">
       ${G.hazards.length ? `<div class="hazards n${G.hazards.length}">${G.hazards.map(hazardBar).join('')}</div>` : ''}
       <div class="row mons">${G.monsters.map(m => monCard(m, c.get(m.id) ?? '')).join('')}${empty}</div>

@@ -34,6 +34,38 @@ Items fight alone with their number (December 12, "sure lets items fight alone")
 - **Mage:** no cap. **Beasts:** no bonus. **Pack:** +1 per other Vermin.
 - **Not in this build:** Jokers, the shadow mechanic, card rules text from the atlas beyond the class tricks.
 
+## Hazards are cards of the 52 (December 14)
+Nish: "we have drifted away from core deck style since the hazard cards dont have a suit and number", then proposed putting hazards in the repeated low monster slots, and said "sure" to this layout. It replaces the separate hazard deck in the next section; the hazard effects there still hold.
+
+| Rank | Spades | Clubs | Diamonds | Hearts |
+|---|---|---|---|---|
+| 2, 4 | low Beast | low Bandit | low Vermin | low Undead |
+| 3 | Portcullis | Tripwire | Hex | Rot |
+| 5 | Cave-in | Snare | Whispers | Blight |
+| 6, 8 | mid Beast | mid Bandit | mid Vermin | mid Undead |
+| 7 | Barricade | Spike Pit | Darkness | Fever |
+| 9 | The Sealed Gate | The False Floor | The Black Seal | The Wasting |
+| 10 to A | unchanged | unchanged | unchanged | unchanged |
+
+So the dungeon deck is 36 monsters and 16 hazards. Chained Door, Dart Wall, Binding Rune and Weeping Wound are benched as swap faces: their rules and art stay in the code (`HAZARDS` entries with no `v`) but are never dealt.
+
+**Claude's defaults for this, not reviewed by Nish.**
+- **The number as bite** (`hazardBite` 1): a hazard whose only cost for leaving it was health now takes its number. Portcullis, Tripwire and Rot 3, Blight 5, Spike Pit 7, The Sealed Gate 9. Hazards that already do something else when left (wound or lose a card, follow you, the Barricade's monster) keep that and take no health. Making every hazard bite for its number as well (`hazardBite=2`) drops the careless player from 10% to 5% in the same setting, so it was not adopted.
+- **A hazard takes a card slot.** A room turns up three dungeon cards on floors one and two and four on floor three (`cardsByFloor` 3, 3, 4); the ones that are not hazards are monsters. Before, hazards were on top of three monsters. Without this the game got much harder, because taking 3, 5, 7 and 9 out of the monsters raised the average monster from 8 to 8.9 (careless 6% with three monsters plus hazards).
+- **Floors turn up ranks** (`hazardRanks`): floor one only 3s, floor two 3s and 5s, floor three 5s, 7s and 9s. Floor one has a hazard in about one room in three (`hazardsByFloor` 0.34, 1, 1.3). The Crooked Halls omen adds a hazard on top of the room's cards.
+- Answering a hazard pays its number in gold, like beating a monster.
+- On screen hazards are still plaques above the room, now with rank and suit on the left.
+
+**Balance (planner 1,000 delves, careless 3,000).**
+| Setting | Planner | Careless |
+|---|---|---|
+| Before (separate hazard deck, hazards on top of 3 monsters) | 94% | 15% |
+| Hazards in the deck, still on top of 3 monsters | not run | 6% |
+| Hazards in the deck, 3 cards then 4 and 4 | not run | 10% |
+| **Current: 3, 3 and 4 cards a room** | **95%** | **24%** |
+
+Almost every careless death is now on floor three (rooms 7 to 9); floors one and two are gentle.
+
 ## The hazard deck and floors (December 13, later)
 Nish approved a 20-card hazard deck ("yeah this works lets build it") and asked for several rooms a floor, hazards as extra cards in the room, five allies a room, a double-hazard omen and hazards stacking deeper. Nish picked Barricade as the Fighter hazard. This replaces the four-hazard version described in the next section.
 

@@ -285,3 +285,10 @@ p { margin: 0; }
   .hz-txt em { display: none; }
   .hz .chip { font-size: 13px; }
 }
+
+/* A hazard is a card of the dungeon deck, so it carries its rank and suit like any other. */
+.hz-idx { flex: 0 0 auto; display: grid; justify-items: center; line-height: .9; min-width: 22px; }
+.hz-idx b { font-family: var(--index); font-size: 26px; font-weight: 700; }
+.hz-idx i { font-style: normal; font-size: 17px; }
+.hz.s-D .hz-idx, .hz.s-H .hz-idx { color: #ff8a7d; }
+@media (max-width: 560px) { .hz-idx b { font-size: 19px; } .hz-idx i { font-size: 13px; } .hz-idx { min-width: 16px; } }

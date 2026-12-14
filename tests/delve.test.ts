@@ -19,7 +19,7 @@ describe('delve rules', () => {
     const party = [...a.deck, ...a.allies];
     expect(party).toHaveLength(20);
     for (const s of ['S', 'C', 'D', 'H']) expect(party.filter(c => c.suit === s && c.v >= 6 && c.v <= 13).length).toBeGreaterThanOrEqual(2);
-    expect(a.dungeon.flat()).toHaveLength(27);
+    expect(a.dungeon.flat().length + a.plan.flat().length).toBeGreaterThanOrEqual(27);
     expect(a.omens).toEqual(b.omens);
     expect(a.omens).toHaveLength(3);
     expect(a.plan).toEqual(b.plan);
@@ -148,19 +148,31 @@ describe('delve rules', () => {
     expect(h.hp).toBe(16);
   });
 
-  it('the hazard deck is four families of five, dealt from floor two and never twice', () => {
-    expect(Object.keys(HAZARDS)).toHaveLength(20);
-    for (const s of ['S', 'C', 'D', 'H']) expect(Object.values(HAZARDS).filter(h => h.kind === s)).toHaveLength(5);
+  it('hazards are the odd ranks 3 to 9 of the dungeon deck, gated by floor, and a hazard takes a card slot', () => {
+    const inDeck = Object.values(HAZARDS).filter(h => h.v);
+    expect(inDeck).toHaveLength(16);
+    for (const s of ['S', 'C', 'D', 'H']) expect(inDeck.filter(h => h.kind === s).map(h => h.v).sort()).toEqual([3, 5, 7, 9]);
     for (let i = 0; i < 30; i++) {
       const g = newDelve(`H${i}`);
       const all = g.plan.flat();
       expect(new Set(all).size).toBe(all.length);
+      expect(g.dungeon.flat().every(m => ![3, 5, 7, 9].includes(m.v))).toBe(true);
       g.plan.forEach((room, r) => {
+        const floor = Math.floor(r / 3);
         expect(new Set(room.map(k => HAZARDS[k].kind)).size).toBe(room.length);
-        if (r < 6) expect(room.some(k => HAZARDS[k].rare)).toBe(false);
-        if (r >= 3 && r < 6) expect(room.length).toBeGreaterThanOrEqual(1);
+        for (const k of room) expect([[3], [3, 5], [5, 7, 9]][floor]).toContain(HAZARDS[k].v);
+        const extra = g.omens[floor].key === 'crooked' ? 1 : 0;
+        expect(g.dungeon[r].length + room.length - extra).toBeLessThanOrEqual([3, 3, 4][floor]);
       });
     }
+  });
+
+  it('a plain hazard bites for its number when left', () => {
+    const g = stage([A(1, 'S', 9)], []);
+    g.hazards = [{ key: 'spikepit', done: false }];
+    expect(hazardCost(g)).toBe(7);
+    g.hazards = [{ key: 'hex', done: false }];
+    expect(hazardCost(g)).toBe(0);
   });
 
   it('each hazard changes the room while it sits', () => {
