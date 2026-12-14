@@ -10,7 +10,7 @@ Nothing here is loaded by the game yet. `index.json` is shaped so a build can lo
 |---|---|
 | `cards/player/<class>/<value>-<name>.json` | One player card. Classes: `fighter` ♠, `rogue` ♣, `mage` ♦, `cleric` ♥. |
 | `cards/dungeon/<type>/<value>-<name>.json` | One dungeon face. Types: `beasts` ♠, `bandits` ♣, `vermin` ♦, `undead` ♥. A face that covers several ranks is named by its range, such as `02-05-petty-thief.json`, and lists them in `ranks`. |
-| `cards/hazard/<family>/<order>-<name>.json` | One hazard card. Families: `barriers` ♠, `traps` ♣, `curses` ♦, `afflictions` ♥. Order 1 to 5, the fifth is the rare one. No rank. Fields `whileItSits` and `ifLeft` hold the two halves of the rule. |
+| `cards/hazard/<family>/<nn>-<name>.json` | One hazard. Hazards are dungeon cards (`"deck": "dungeon"`, `"kind": "hazard"`) with a suit and an odd rank from 3 to 9. Families: `barriers` ♠, `traps` ♣, `curses` ♦, `afflictions` ♥. The number in the file name is left over from the first layout and is not the rank. Fields `whileItSits` and `ifLeft` hold the two halves of the rule; `artBand` picks the art framing. |
 | `cards/shelf/<old family>/` | Cards set aside for later (`"shelved": true`). They fill no slot. Their art is under `art/shelf/`. |
 | `art-direction.json` | The shared art blocks every prompt is built from: style, deck treatment, accent per suit, framing per rank band, format, what to avoid. |
 | `verbs.json` | The candidate shared verbs and their working dungeon definitions. |
@@ -76,3 +76,5 @@ Provisional on December 11: which suit is which class, the rank bands, every nam
 December 12: the dungeon deck was rebuilt as one monster type per suit, all named by Nish: Beasts (Fighters), Bandits (Rogues), Vermin (Mages) and Undead (Clerics). The Bandit and Vermin ladders and all Rogue names are approved by Nish (`"nameStatus": "decided"`). The Beast and Undead ladders are carried over from Underdeck and not yet reviewed. Every rules line, prize and number is still provisional. The first pass (Traps and Locks, Hexes, Afflictions) is on the shelf.
 
 December 13: Nish approved a hazard deck of 20 room cards that are not monsters, four families of five, one per class. Any card of that class answers a hazard. The names are approved; the Delve build may tune the numbers. The hazard look (dungeon ground plus one diagonal accent band, no creatures) is a proposal.
+
+December 14: Nish folded the hazards into the 52-card dungeon deck so every card has a suit and number. In each suit, 2 and 4 are the low monster, 6 and 8 the mid monster, 3, 5, 7 and 9 are hazards the same class answers, and 10 to Ace are unchanged. That is 36 monster slots and 16 hazards. Chained Door, Dart Wall, Binding Rune and Weeping Wound are benched as alternate faces. No file or image path changed.

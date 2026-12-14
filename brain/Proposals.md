@@ -17,5 +17,6 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Every dungeon rules line and prize** in the atlas.
 - **Hazard numbers** (health lost, values needed), which the Delve build may tune, and floors of three rooms with five allies dealt, which that build is trying.
 - **The hazard card look:** the dungeon's black ground plus one diagonal accent band, and never a creature or a person, so a hazard reads differently from a monster. A pinned-notice or stamped look when answered is another idea.
+- **A hazard's number is its bite if you leave it,** so the 9s are the nasty ones. The delve build may reword hazard rules to fit.
 
 Back to [Home](Home.md).

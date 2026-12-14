@@ -16,28 +16,33 @@ Proposed bands: 2 to 5 items, 6 to 10 people, Jack to King heroes, Ace a legenda
 A slot can hold more than one face. The atlas has the stock 52 plus alternates, for example a Berserker in the Knight's slot.
 
 ## Dungeon deck
-One monster type per suit, all named by Nish. A name can cover several ranks.
+One monster type per suit, all named by Nish. A low or mid monster covers two ranks.
 
 | Suit | Type | Weak to | Trait | Ladder |
 |---|---|---|---|---|
-| ♠ | Beasts | Fighters | Single big hitters | Wild Boar 2 to 5, then Dire Wolf, Cave Bear, Basilisk, Manticore, Wyrm, The Elder Beast (not reviewed) |
-| ♣ | Bandits | Rogues | Face down | Petty Thief 2 to 5, Cutthroat 6 to 9, Highwayman 10, Knave, Poisoner, Bandit King, The Robber Baron (approved) |
-| ♦ | Vermin | Mages | Pack | Rat Swarm 2 to 5, Bat Cloud 6 to 9, Spider Brood 10, Imp Gang, The Brood Mother, The Rat King, The Plague (approved) |
-| ♥ | Undead | Clerics, whose heals and wards hurt them | Rise | Skeleton 2 to 5, Ghoul 6 to 9, Wraith 10, Revenant, Banshee, Lich, Bone King (not reviewed) |
+| ♠ | Beasts | Fighters | Single big hitters | Wild Boar 2 and 4, Dire Wolf 6 and 8, then Cave Bear, Basilisk, Manticore, Wyrm, The Elder Beast (not reviewed) |
+| ♣ | Bandits | Rogues | Face down | Petty Thief 2 and 4, Cutthroat 6 and 8, Highwayman 10, Knave, Poisoner, Bandit King, The Robber Baron (approved) |
+| ♦ | Vermin | Mages | Pack | Rat Swarm 2 and 4, Bat Cloud 6 and 8, Spider Brood 10, Imp Gang, The Brood Mother, The Rat King, The Plague (approved) |
+| ♥ | Undead | Clerics, whose heals and wards hurt them | Rise | Skeleton 2 and 4, Ghoul 6 and 8, Wraith 10, Revenant, Banshee, Lich, Bone King (not reviewed) |
 
 Bandit rank names must not cross over with Rogue card names.
 You have your own health, starting at 20 (tentative). Party health, how cards are used up, and Jokers are open.
 The first dungeon pass (Traps and Locks, Hexes, Afflictions) is on the shelf under `atlas/cards/shelf/`.
 
-## Hazard deck
-Approved by Nish on December 13. Room cards that are not monsters: things and conditions. Any card of the matching class answers one. The fifth in each family is the rare, nasty one.
+## Hazards inside the dungeon deck
+Since December 14 hazards are dungeon cards with a suit and number, so the dungeon deck is one standard 52: 36 monster slots and 16 hazards. A hazard is a thing or a condition, and any card of the matching class answers it.
 
-| Suit | Family | Answered by | Cards |
-|---|---|---|---|
-| ♠ | Barriers | Fighters break them | Barricade, Portcullis, Cave-in, Chained Door, The Sealed Gate |
-| ♣ | Traps | Rogues disarm them | Tripwire, Spike Pit, Snare, Dart Wall, The False Floor |
-| ♦ | Curses | Mages dispel them | Hex, Darkness, Binding Rune, Whispers, The Black Seal |
-| ♥ | Afflictions | Clerics cure them | Rot, Fever, Blight, Weeping Wound, The Wasting |
+| Rank | ♠ Beasts and Barriers | ♣ Bandits and Traps | ♦ Vermin and Curses | ♥ Undead and Afflictions |
+|---|---|---|---|---|
+| 2, 4 | Wild Boar | Petty Thief | Rat Swarm | Skeleton |
+| 3 | Portcullis | Tripwire | Hex | Rot |
+| 5 | Cave-in | Snare | Whispers | Blight |
+| 6, 8 | Dire Wolf | Cutthroat | Bat Cloud | Ghoul |
+| 7 | Barricade | Spike Pit | Darkness | Fever |
+| 9 | The Sealed Gate | The False Floor | The Black Seal | The Wasting |
+| 10 to Ace | unchanged | unchanged | unchanged | unchanged |
+
+Benched as swap faces: Chained Door, Dart Wall, Binding Rune, Weeping Wound.
 
 ## Files
 - One card: `atlas/cards/<player|dungeon|hazard>/<folder>/<value>-<name>.json`

@@ -1,14 +1,13 @@
 {
   "id": "h-H4-weeping-wound",
   "name": "Weeping Wound",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "H",
   "faction": "Afflictions",
-  "order": 4,
-  "value": 4,
-  "band": "common",
+  "value": 5,
+  "band": "hazard",
   "type": "Affliction",
-  "stock": true,
+  "stock": false,
   "answeredBy": "Cleric",
   "rules": "While it sits: Wounds taken here cannot be restored. If you leave it: Lose 3 health.",
   "whileItSits": "Wounds taken here cannot be restored.",
@@ -16,8 +15,11 @@
   "flavour": "It should have closed by now.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Cleric card cures it. The Delve build may tune the numbers.",
+  "basis": "Benched on December 14 as a swap face for later, like the roach card. Only four hazards fit each suit. Its rank here is a placeholder.",
   "art": {
     "subject": "a discarded gauntlet with a long bandage unwinding from it, dark drops spotting the flagstones"
-  }
+  },
+  "kind": "hazard",
+  "rank": "5",
+  "artBand": "common"
 }

@@ -1,14 +1,13 @@
 {
   "id": "h-D3-binding-rune",
   "name": "Binding Rune",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "D",
   "faction": "Curses",
-  "order": 3,
   "value": 3,
-  "band": "common",
+  "band": "hazard",
   "type": "Curse",
-  "stock": true,
+  "stock": false,
   "answeredBy": "Mage",
   "rules": "While it sits: Monsters are 1 stronger. If you leave it: Lose 2 health.",
   "whileItSits": "Monsters are 1 stronger.",
@@ -16,8 +15,11 @@
   "flavour": "It holds something up, or holds something in.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Mage card dispels it. The Delve build may tune the numbers.",
+  "basis": "Benched on December 14 as a swap face for later, like the roach card. Only four hazards fit each suit. Its rank here is a placeholder.",
   "art": {
     "subject": "a ring of abstract angular marks cut into a floor slab around an iron ring bolt, chains leading away from it"
-  }
+  },
+  "kind": "hazard",
+  "rank": "3",
+  "artBand": "common"
 }

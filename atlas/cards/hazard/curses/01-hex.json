@@ -1,12 +1,11 @@
 {
   "id": "h-D1-hex",
   "name": "Hex",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "D",
   "faction": "Curses",
-  "order": 1,
-  "value": 1,
-  "band": "common",
+  "value": 3,
+  "band": "hazard",
   "type": "Curse",
   "stock": true,
   "answeredBy": "Mage",
@@ -16,8 +15,11 @@
   "flavour": "Somebody down here knows your name.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Mage card dispels it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Mage card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a small doll of straw and cloth stuck with pins and nailed to a door post"
-  }
+  },
+  "kind": "hazard",
+  "rank": "3",
+  "artBand": "common"
 }

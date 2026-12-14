@@ -1,12 +1,11 @@
 {
   "id": "h-D4-whispers",
   "name": "Whispers",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "D",
   "faction": "Curses",
-  "order": 4,
-  "value": 4,
-  "band": "common",
+  "value": 5,
+  "band": "hazard",
   "type": "Curse",
   "stock": true,
   "answeredBy": "Mage",
@@ -16,8 +15,11 @@
   "flavour": "It only says what your best already suspects.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Mage card dispels it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Mage card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a stone mouth carved into a wall with thin curling lines of breath drifting out toward an empty helmet on the floor"
-  }
+  },
+  "kind": "hazard",
+  "rank": "5",
+  "artBand": "common"
 }

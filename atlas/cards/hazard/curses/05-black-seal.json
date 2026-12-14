@@ -1,12 +1,11 @@
 {
   "id": "h-D5-black-seal",
   "name": "The Black Seal",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "D",
   "faction": "Curses",
-  "order": 5,
-  "value": 5,
-  "band": "rare",
+  "value": 9,
+  "band": "threat",
   "type": "Curse",
   "stock": true,
   "answeredBy": "Mage",
@@ -16,8 +15,11 @@
   "flavour": "Whatever it closes, it closes completely.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Mage card dispels it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Mage card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a great disc of black wax pressed with an abstract knot pattern sealing a stone slab, cracks radiating from it"
-  }
+  },
+  "kind": "hazard",
+  "rank": "9",
+  "artBand": "rare"
 }

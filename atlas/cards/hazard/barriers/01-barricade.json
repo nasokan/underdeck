@@ -1,12 +1,11 @@
 {
   "id": "h-S1-barricade",
   "name": "Barricade",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "S",
   "faction": "Barriers",
-  "order": 1,
-  "value": 1,
-  "band": "common",
+  "value": 7,
+  "band": "threat",
   "type": "Barrier",
   "stock": true,
   "answeredBy": "Fighter",
@@ -16,8 +15,11 @@
   "flavour": "Somebody on the other side did not want company.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Fighter card breaks it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Fighter card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a heap of overturned benches, barrels and sharpened stakes jammed across a stone corridor"
-  }
+  },
+  "kind": "hazard",
+  "rank": "7",
+  "artBand": "common"
 }
