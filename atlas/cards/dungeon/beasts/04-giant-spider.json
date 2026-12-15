@@ -8,13 +8,13 @@
   "value": 4,
   "band": "hazard",
   "type": "Beast",
-  "stock": false,
+  "stock": true,
   "answeredBy": "Fighter",
   "rules": "An ally who falls short against it misses the next room.",
   "prize": "Silk. One item guards for 1 more.",
   "flavour": "Patient in a way warm things are not.",
   "status": "provisional",
-  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
+  "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Its place at this rank is a proposal Nish has not confirmed.",
   "art": {
     "subject": "a hound-sized spider descending on a thread above a web strung with husks"
   },

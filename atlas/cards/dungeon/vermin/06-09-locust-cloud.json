@@ -1,24 +1,20 @@
 {
-  "id": "d-D6-9-locust-cloud",
+  "id": "d-D8-locust-cloud",
   "name": "Locust Cloud",
   "deck": "dungeon",
   "suit": "D",
   "faction": "Vermin",
-  "rank": "6",
-  "ranks": [
-    "6",
-    "8"
-  ],
-  "value": 6,
+  "rank": "8",
+  "value": 8,
   "band": "threat",
   "type": "Vermin",
-  "stock": false,
+  "stock": true,
   "answeredBy": "Mage",
   "rules": "Pack.",
   "prize": "Gold equal to its value.",
   "flavour": "It eats the torchlight first.",
   "status": "provisional",
-  "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+  "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Nish asked to keep this one for future cards. Its place at this rank is a proposal Nish has not confirmed.",
   "art": {
     "subject": "a dense cloud of locusts stripping a hanging banner to threads"
   }

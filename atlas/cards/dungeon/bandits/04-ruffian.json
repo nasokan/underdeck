@@ -1,0 +1,21 @@
+{
+  "id": "d-C4-ruffian",
+  "name": "Ruffian",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Bandit",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Face down.",
+  "prize": "Gold equal to its value.",
+  "flavour": "Hired by the hour and worth about that.",
+  "status": "provisional",
+  "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
+  "art": {
+    "subject": "a thick-set ruffian in a patched jerkin tapping a cudgel against one palm, blocking a narrow passage"
+  }
+}
