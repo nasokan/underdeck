@@ -11,7 +11,8 @@
   --index: Georgia, 'Times New Roman', serif;
   /* A card is as wide as a fifth of the row, or as two rows of cards allow in the height left, whichever is smaller. */
   --gap: 10px;
-  --cw: max(62px, min(calc((100vw - 28px - 4 * var(--gap)) / 5), calc((100dvh - 312px - var(--hz, 0px)) * 5 / 14), 196px));
+  --n: 5;
+  --cw: max(62px, min(calc((min(100vw, 860px) - 52px - (var(--n) - 1) * var(--gap)) / var(--n)), calc((100dvh - 312px) * 5 / 14), 196px));
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; }
@@ -143,18 +144,24 @@ p { margin: 0; }
 .omen .next { color: var(--mute); }
 .omen .next b { color: var(--mute); }
 
-/* A hazard is not a monster: an arched plaque with a dashed edge and no number in the corner. */
+/* A hazard is a card in the row like the monsters, with rank and suit, but nobody fights it: its frame is dashed and a tab names the suit that ends it. */
 .hazard { color: var(--bone); }
-.hazard .art { background-color: var(--char-2); border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
-.hazard::after { border-style: dashed; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
-.hazard:not(.has-art) .art::before { content: ''; position: absolute; inset: 22% 14% 36%; background: var(--acc); rotate: 45deg; }
-.hazard:not(.has-art) .big { color: var(--bone); right: auto; left: 50%; translate: -50% 0; top: 17cqw; font-size: 56cqw; }
-.hazard.s-S, .hazard.s-C { --acc: var(--blue); }
-.hazard.s-D, .hazard.s-H { --acc: var(--red); }
-.hazard .foot { background: var(--char); box-shadow: 0 -2px 0 var(--bone); }
-.hazard .cap { font-size: max(6.2cqw, 10px); }
+.hazard .art { background-color: var(--char-2); }
+.hazard::after { border-style: dashed; }
+.hazard:not(.has-art) .big { color: var(--acc); right: auto; left: 50%; translate: -50% 0; top: 17cqw; font-size: 56cqw; }
+.hazard.s-S, .hazard.s-C { --acc: var(--blue-lit); }
+.hazard.s-D, .hazard.s-H { --acc: #ff8a7d; }
+.hazard .idx { --halo: var(--char); }
+.hazard.s-D .idx, .hazard.s-H .idx { color: #ff8a7d; }
+.hazard .foot { background: var(--char); border-top: 2px dashed var(--bone); }
+.hazard .cap.left { color: #e9a79f; }
+.hazard .ends { position: absolute; right: -3cqw; top: 5cqw; rotate: 3deg; white-space: nowrap; color: var(--ink); font-weight: 900; font-size: max(7.4cqw, 11px); line-height: 1; padding: 2cqw 4cqw 2.4cqw; z-index: 1; isolation: isolate; }
+.hazard .ends::before { content: ''; position: absolute; inset: 0; background: var(--bone); filter: url(#ink2); z-index: -1; }
 .hazard.done .art { filter: grayscale(1) brightness(.5); }
 .hazard.done { opacity: .85; }
+.hazard:hover { translate: 0 -3px; }
+/* the dungeon's row can hold more than a hand's worth when hazards follow you or the dead rise, so its cards may shrink */
+.row.mons > .card, .row.mons > .slot { flex-shrink: 1; }
 .chip.stamp { color: var(--red-deep); font-size: max(13cqw, 16px); rotate: -11deg; top: 38%; }
 .chip.stamp::before { border-color: var(--red-deep); border-width: max(3px, 1.8cqw); }
 .mon.walled .art { filter: brightness(.45) grayscale(.6); }
@@ -217,7 +224,7 @@ p { margin: 0; }
 .end dd { margin: 0; font-family: var(--index); font-weight: 700; font-size: 20px; }
 
 @media (max-width: 560px) {
-  :root { --gap: 5px; --cw: max(58px, min(calc((100vw - 16px - 12px - 4 * var(--gap)) / 5), calc((100dvh - 350px - var(--hz, 0px)) * 5 / 14))); }
+  :root { --gap: 5px; --cw: max(52px, min(calc((100vw - 16px - 12px - (var(--n) - 1) * var(--gap)) / var(--n)), calc((100dvh - 350px) * 5 / 14))); }
   .delve { padding: 8px 8px 10px; }
   .party { padding: 8px 6px 10px; }
   .mast h1 { font-size: 26px; }
@@ -306,3 +313,28 @@ p { margin: 0; }
 .tier-rules { margin: 4px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-soft); }
 .tier-rules li { margin: 0; }
 .end .opened { margin: 12px 0 0; padding: 8px 10px; border: 2px dashed var(--red-deep); color: var(--red-deep); }
+
+/* The two decks, laid out by suit and rank, for counting. */
+.cnt { display: grid; gap: 3px; margin: 6px 0; }
+.cnt-row { display: grid; grid-template-columns: 22px repeat(13, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.cnt-row i { font-style: normal; font-size: 19px; line-height: 1; }
+.cnt-row.s-S i, .cnt-row.s-C i { color: var(--blue); }
+.cnt-row.s-D i, .cnt-row.s-H i { color: var(--red); }
+.cnt-row b { font-family: var(--index); font-size: 15px; text-align: center; padding: 4px 0 5px; border: 1.5px solid var(--ink); line-height: 1; }
+.cnt-row b.hzc { border-style: dashed; }
+.cnt.dark .cnt-row b.hzc { border-color: var(--bone); }
+.cnt-row b.gone { opacity: .38; text-decoration: line-through; }
+.cnt-row b.here { box-shadow: 0 0 0 2px var(--bone), 0 0 0 4px var(--blue); position: relative; z-index: 1; }
+.cnt-row b.wound { background: var(--red); border-color: var(--red); color: #fff; }
+.cnt.dark .cnt-row b { background: var(--ink); color: var(--bone); }
+.cnt-key { font-size: 14px; color: var(--ink-soft); margin: 4px 0 0 !important; }
+.arches i.ace { border-radius: 0; rotate: 45deg; width: 11px; height: 11px; border-bottom-width: 2px; margin: 0 3px 4px 4px; }
+.arches i.ace.now { width: 12px; height: 12px; }
+@media (max-width: 560px) { .cnt-row b { font-size: 12.5px; } .cnt-row { grid-template-columns: 16px repeat(13, minmax(0, 1fr)); gap: 2px; } }
+/* On a phone six cards do not fit across, so both rows wrap three to a line and the page scrolls. */
+@media (max-width: 560px) {
+  :root { --cw: calc((100vw - 28px - 2 * var(--gap)) / 3 - 1px); }
+  .row { flex-wrap: wrap; row-gap: 10px; }
+  .row.mons > .card, .row.mons > .slot { flex-shrink: 0; }
+  .ledger { flex-wrap: wrap; }
+}

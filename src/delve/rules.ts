@@ -7,7 +7,7 @@ export const CLASS: Record<Suit, string> = { S: 'Fighter', C: 'Rogue', D: 'Mage'
 export const KIND: Record<Suit, string> = { S: 'Beast', C: 'Bandit', D: 'Vermin', H: 'Undead' };
 
 export interface Ally { id: number; suit: Suit; v: number }
-export interface Monster { id: number; suit: Suit; v: number; hidden: boolean; risen: boolean; weak: number; fog?: boolean }
+export interface Monster { id: number; suit: Suit; v: number; hidden: boolean; risen: boolean; weak: number; fog?: boolean; boss?: number }
 
 /** A hazard is a room card that is not a monster. Any card of its class answers it; nobody fights it. */
 export type HazKey = 'barricade' | 'portcullis' | 'cavein' | 'chained' | 'gate' | 'tripwire' | 'spikepit' | 'snare' | 'dartwall' | 'falsefloor'
@@ -101,14 +101,22 @@ export interface Cfg {
   tier: number;            // prestige tier: each one stacks a harder rule on the dungeon (see PRESTIGE)
   monsterBonus: number;    // every monster counts this much more
   goldPct: number;         // gold earned, as a percentage
+  full: number;            // 1: the whole 52 against the whole 52. Every dungeon card is dealt once and your party is your whole deck
+  spread: number;          // full deck: how far ranks drift between floors. 0 deals strict bands (2 to 4, 5 to 7, 8 to 10, Jack to King)
+  bossBonus: number[];     // full deck: what the Ace that closes each floor counts on top of 14
+  goldDiv: number;         // gold is divided by this: the full deck has about three times the cards to beat, and training prices are unchanged
+  aceLeads: number;        // 1: an Ace fights alone like a character and is not carried
+  wieldMax: number;        // most items one character carries into a fight
+  wield: number;           // Nish: an item only attacks in a character's hands. 0: off. 1: any character leads and carries one item. 2: only a character of the item's suit
 }
 
 export const DEFAULTS: Cfg = {
-  health: 20, rooms: 9, monstersPerRoom: 3, alliesPerRoom: 5,
+  health: 20, rooms: 16, monstersPerRoom: 4, alliesPerRoom: 6,
   partyPerClass: 5, partyPeopleMin: 2,
   packBonus: 1, beastBonus: 0, riseDivisor: 2, reshuffleCost: 0, mageCap: 99, healCap: 99,
-  tiers: [3, 3], itemsLead: 1, carry: 1, itemsWound: 0,
-  floorRooms: 3, hazardsByFloor: [0.34, 1, 1.3], hazardMax: 3, cardsByFloor: [3, 3, 4], hazardBite: 1, hazardRanks: [[3], [3, 5], [5, 7, 9]], floorRest: 5, tier: 0, monsterBonus: 0, goldPct: 100,
+  tiers: [3, 3], itemsLead: 0, carry: 1, itemsWound: 0,
+  floorRooms: 4, hazardsByFloor: [0.34, 1, 1.3], hazardMax: 9, cardsByFloor: [4, 4, 4, 4], hazardBite: 1, hazardRanks: [[3], [3, 5], [5, 7, 9]], floorRest: 5, tier: 0, monsterBonus: 0, goldPct: 100,
+  full: 1, spread: 0, bossBonus: [0, 2, 4, 6], wield: 1, wieldMax: 1, aceLeads: 1, goldDiv: 3,
 };
 
 /** Prestige: winning at your highest tier opens the next. Each tier keeps every rule of the tiers below it and adds one. */
@@ -116,10 +124,10 @@ export interface PrestigeDef { name: string; adds: string; gold: number; set: Pa
 export const PRESTIGE: PrestigeDef[] = [
   { name: 'The Delve', adds: 'The dungeon as it is.', gold: 100, set: {} },
   { name: 'Prestige 1', adds: 'Every monster counts 1 more.', gold: 125, set: { monsterBonus: 1 } },
-  { name: 'Prestige 2', adds: 'Floor two turns up four cards a room.', gold: 150, set: { cardsByFloor: [3, 4, 4] } },
+  { name: 'Prestige 2', adds: 'The Ace that closes each floor counts 3 more.', gold: 150, set: { bossBonus: [3, 5, 7, 9] } },
   { name: 'Prestige 3', adds: 'No rest on the stairs.', gold: 175, set: { floorRest: 0 } },
   { name: 'Prestige 4', adds: 'Every monster counts 2 more.', gold: 200, set: { monsterBonus: 2 } },
-  { name: 'Prestige 5', adds: 'Every hazard also bites for its number, and floor one turns up four cards.', gold: 250, set: { hazardBite: 2, cardsByFloor: [4, 4, 4] } },
+  { name: 'Prestige 5', adds: 'Every hazard also bites for its number, and each Ace counts 3 more again.', gold: 250, set: { hazardBite: 2, bossBonus: [6, 8, 10, 12] } },
 ];
 /** The knobs a tier sets: its own and those of every tier below. */
 export function prestigeCfg(tier: number): Partial<Cfg> {
@@ -128,6 +136,9 @@ export function prestigeCfg(tier: number): Partial<Cfg> {
 }
 /** Each tier cleared for the first time leaves a mark: 1 more starting health, for good. */
 export const MARK_HP = 1;
+
+/** The earlier Delve's shape (nine rooms, a 20-card party, items fight alone), kept so its rules stay tested. */
+export const CLASSIC: Partial<Cfg> = { full: 0, goldDiv: 1, wield: 0, itemsLead: 1, aceLeads: 0, alliesPerRoom: 5, rooms: 9, floorRooms: 3, monstersPerRoom: 3, hazardMax: 3, cardsByFloor: [3, 3, 4] };
 
 export interface Pending { leadId: number; lead: Ally; gap: number }
 export interface Stats { dmg: Record<Suit, number>; wounds: number; healed: number; reshuffles: number; clean: number; rose: number; leftover: number; dealt?: number; idle?: number; idleItems?: number; idleRooms?: number; shortRooms?: number; cantLead?: number; answered?: number; endured?: number; hazardDmg?: number; slipped?: number; followed?: number }
@@ -201,7 +212,7 @@ export const powerOf = (g: Delve, a: Ally) => Math.max(0, worthOf(g, a) - (sits(
 const healOf = (g: Delve, a: Ally) => Math.max(0, worthOf(g, a) - (under(g, 'lean') ? 2 : 0));
 export const canHeal = (g: Delve) => !sits(g, 'rot') && tricks(g);
 const gain = (g: Delve, n: number) => {
-  const got = Math.round((under(g, 'tithe') ? Math.floor(n / 2) : n) * (g.cfg.goldPct ?? 100) / 100), door = sits(g, 'chained');
+  const got = Math.round((under(g, 'tithe') ? Math.floor(n / 2) : n) * (g.cfg.goldPct ?? 100) / 100 / (g.cfg.goldDiv || 1)), door = sits(g, 'chained');
   if (door) door.pot = (door.pot ?? 0) + got; else g.gold += got;
 };
 
@@ -209,7 +220,7 @@ const gain = (g: Delve, n: number) => {
 export const riseAt = (g: Delve, m: Monster) => (under(g, 'restless') || sits(g, 'blight') ? m.v : Math.floor(m.v / g.cfg.riseDivisor));
 
 export function strength(g: Delve, m: Monster): number {
-  let s = m.v - m.weak + (g.cfg.monsterBonus ?? 0) + (under(g, 'moon') ? 1 : 0) + (sits(g, 'rune') ? 1 : 0);
+  let s = m.v - m.weak + (m.boss ?? 0) + (g.cfg.monsterBonus ?? 0) + (under(g, 'moon') ? 1 : 0) + (sits(g, 'rune') ? 1 : 0);
   if (m.suit === 'S') s += g.cfg.beastBonus;
   if (m.suit === 'D') s += g.cfg.packBonus * g.monsters.filter(o => o !== m && o.suit === 'D').length;
   return Math.max(0, s);
@@ -220,6 +231,7 @@ function buildParty(seed: string, cfg: Cfg): Ally[] {
   const out: Ally[] = [];
   (['S', 'C', 'D', 'H'] as Suit[]).forEach((suit, si) => {
     const all = Array.from({ length: 13 }, (_, i) => ({ id: si * 13 + i, suit, v: i + 2 }));
+    if (cfg.full) { out.push(...all); return; }
     const people = shuffle(r, all.filter(isPerson)), items = shuffle(r, all.filter(isItem));
     const take = people.splice(0, Math.min(cfg.partyPeopleMin, cfg.partyPerClass));
     const rest = shuffle(r, [...people, ...items]);
@@ -251,9 +263,38 @@ function buildDungeon(seed: string, cfg: Cfg, hazards: number[]): Monster[][] {
   return out;
 }
 
+/** The whole dungeon deck, dealt once. Four floors of 13: three rooms of four cards, then the floor's Ace alone.
+ *  Low ranks come first. Every room holds at least one monster. */
+function buildFull(seed: string, cfg: Cfg): { dungeon: Monster[][]; plan: HazKey[][] } {
+  const r = mkRng(seed, 'delve-full');
+  type Card = { suit: Suit; v: number; haz?: HazKey; key: number };
+  const hazAt = (suit: Suit, v: number) => (Object.keys(HAZARDS) as HazKey[]).find(k => HAZARDS[k].kind === suit && HAZARDS[k].v === v);
+  const suits: Suit[] = ['S', 'C', 'D', 'H'];
+  const cards: Card[] = [];
+  for (const suit of suits) for (let v = 2; v <= 13; v++) cards.push({ suit, v, haz: hazAt(suit, v), key: v + next(r) * (cfg.spread + 0.5) });
+  cards.sort((a, b) => a.key - b.key);
+  const aces = shuffle(r, suits);
+  const mk = (c: { suit: Suit; v: number }, boss?: number): Monster => ({ id: 100 + suits.indexOf(c.suit) * 13 + c.v - 2, suit: c.suit, v: c.v, hidden: c.suit === 'C' && boss === undefined, risen: false, weak: 0, ...(boss ? { boss } : {}) });
+  const dungeon: Monster[][] = [], plan: HazKey[][] = [];
+  const per = cfg.floorRooms - 1, size = Math.floor(cards.length / 4 / per);
+  for (let f = 0; f < 4; f++) {
+    let floor = cards.slice(f * 12, f * 12 + 12);
+    const ok = (rooms: Card[][]) => rooms.every(x => x.some(c => !c.haz));
+    let rooms: Card[][] = [];
+    for (let t = 0; t < 60; t++) {
+      floor = shuffle(r, floor);
+      rooms = Array.from({ length: per }, (_, i) => floor.slice(i * size, (i + 1) * size));
+      if (ok(rooms)) break;
+    }
+    for (const room of rooms) { dungeon.push(room.filter(c => !c.haz).map(c => mk(c))); plan.push(room.filter(c => c.haz).map(c => c.haz!)); }
+    dungeon.push([mk({ suit: aces[f], v: 14 }, cfg.bossBonus[f] ?? 0)]); plan.push([]);
+  }
+  return { dungeon, plan };
+}
+
 /** One omen a floor. */
 function buildOmens(seed: string, cfg: Cfg): OmenSpan[] {
-  const keys = shuffle(mkRng(seed, 'delve-omens'), Object.keys(OMENS) as OmenKey[]);
+  const keys = shuffle(mkRng(seed, 'delve-omens'), (Object.keys(OMENS) as OmenKey[]).filter(k => !(cfg.full && k === 'crooked'))); // every hazard is already dealt, so no room can hold one more
   const floors = Math.ceil(cfg.rooms / cfg.floorRooms);
   return Array.from({ length: floors }, (_, i) => ({ key: keys[i % keys.length], from: i * cfg.floorRooms + 1, to: Math.min(cfg.rooms, (i + 1) * cfg.floorRooms) }));
 }
@@ -286,12 +327,13 @@ export function newDelve(seed: string, cfg: Partial<Cfg> = {}, training: Trainin
   const c = { ...DEFAULTS, ...prestigeCfg(cfg.tier ?? 0), ...cfg };
   const maxHp = c.health + VIGOR_HP * training.vigor;
   const omens = buildOmens(seed, c);
-  const hz = buildPlan(seed, c, omens);
+  const whole = c.full ? buildFull(seed, c) : null;
+  const hz = whole ? { plan: whole.plan, base: [] } : buildPlan(seed, c, omens);
   const g: Delve = {
     seed, cfg: c, hp: maxHp, maxHp, room: 0, gold: 0,
     plan: hz.plan, hazards: [], trail: [], scarred: [], omens, training: { ...training }, slips: training.footwork,
     deck: shuffle(mkRng(seed, 'delve-deck'), buildParty(seed, c)), discard: [], wounded: [],
-    dungeon: buildDungeon(seed, c, hz.base), allies: [], monsters: [], flipped: [], pending: null,
+    dungeon: whole ? whole.dungeon : buildDungeon(seed, c, hz.base), allies: [], monsters: [], flipped: [], pending: null,
     over: null, cause: '', log: [], shuffles: 0,
     stats: { dmg: { S: 0, C: 0, D: 0, H: 0 }, wounds: 0, healed: 0, reshuffles: 0, clean: 0, rose: 0, leftover: 0 },
   };
@@ -373,15 +415,22 @@ export function targetsOf(g: Delve, lead: Ally, m: Monster): Monster[] {
   return [m];
 }
 
-export const canLead = (a: Ally, cfg?: Cfg) => isPerson(a) || !!cfg?.itemsLead;
-export const canJoin = (a: Ally, g?: Delve) => a.suit === 'S' && (!g || (tricks(g) && canAct(g, a)));
+export const canLead = (a: Ally, cfg?: Cfg) => isPerson(a) || !!cfg?.itemsLead || (!!cfg?.aceLeads && a.v === 14);
+/** Whether a card can add its number to a fight led by `lead`. A Fighter joins any fight. With `wield`, an item joins a fight led by a character, one item a fight. */
+export function canJoin(a: Ally, g?: Delve, lead?: Ally): boolean {
+  if (g && !canAct(g, a)) return false;
+  if (g?.cfg.wield && isItem(a) && !canLead(a, g.cfg)) return !lead || (isPerson(lead) && (g.cfg.wield === 1 || lead.suit === a.suit));
+  return a.suit === 'S' && (!g || tricks(g));
+}
+const joinsOk = (g: Delve, lead: Ally, joins: (Ally | undefined)[]) => joins.every(a => a && a !== lead && canJoin(a, g, lead)) && (!g.cfg.wield || joins.filter(a => isItem(a!)).length <= g.cfg.wieldMax);
 
 export interface Preview { power: number; targets: { m: Monster; str: number | null; gap: number | null; rises: boolean }[]; gap: number | null }
 /** What a fight would do. Strength and gap are null for a face-down Bandit: the player commits blind. */
 export function preview(g: Delve, leadId: number, monsterId: number, joinIds: number[]): Preview | null {
   const lead = ally(g, leadId), m = mon(g, monsterId);
   if (!lead || !m || !canLead(lead, g.cfg) || !canAct(g, lead) || shielded(g, m)) return null;
-  const joins = joinIds.map(id => ally(g, id)).filter((a): a is Ally => !!a && a !== lead && canJoin(a, g));
+  const joins = [...new Set(joinIds)].map(id => ally(g, id)).filter((a): a is Ally => !!a && a !== lead && canJoin(a, g, lead));
+  if (!joinsOk(g, lead, joins)) return null;
   const power = powerOf(g, lead) + joins.reduce((n, a) => n + powerOf(g, a), 0);
   const targets = targetsOf(g, lead, m).map(t => {
     const str = t.hidden ? null : strength(g, t);
@@ -396,7 +445,7 @@ export function fight(g: Delve, leadId: number, monsterId: number, joinIds: numb
   const lead = ally(g, leadId), m = mon(g, monsterId);
   if (!lead || !m || !canLead(lead, g.cfg) || !canAct(g, lead) || shielded(g, m)) return false;
   const joins = [...new Set(joinIds)].map(id => ally(g, id));
-  if (joins.some(a => !a || a === lead || !canJoin(a, g))) return false;
+  if (!joinsOk(g, lead, joins)) return false;
   const power = powerOf(g, lead) + joins.reduce((n, a) => n + powerOf(g, a!), 0);
   const targets = targetsOf(g, lead, m);
   const strs = targets.map(t => strength(g, t)); // taken together, before any of them falls
@@ -409,7 +458,7 @@ export function fight(g: Delve, leadId: number, monsterId: number, joinIds: numb
     g.monsters = g.monsters.filter(o => o !== t);
     if (t.suit === 'H' && !t.risen && !(lead.suit === 'H' && tricks(g))) {
       const v = riseAt(g, t);
-      if (v >= 1) risen.push({ ...t, v, risen: true, weak: 0, hidden: false, fog: false });
+      if (v >= 1) risen.push({ ...t, v, risen: true, weak: 0, hidden: false, fog: false, boss: 0 });
     }
   });
   g.monsters.push(...risen);

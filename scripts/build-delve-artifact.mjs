@@ -4,9 +4,9 @@ import { build } from 'vite';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SEARCH = 'The Delve is a single-player dungeon card game prototype. Each room turns up three monsters and four cards from your party of Fighters, Rogues, Mages and Clerics, '
-  + 'and you match allies to monsters across eight rooms, choosing between taking damage and wounding an ally when a fight falls short. '
-  + 'It looks like black and bone playing cards with red and blue accents and blackletter titles. Also a solitaire dungeon crawler or roguelike card game.';
+const SEARCH = 'The Delve, 52 against 52, is a single-player dungeon card game prototype. The dungeon is a full deck of 52 monsters and hazards and your party is a full deck of Fighters, Rogues, Mages and Clerics. '
+  + 'You face every dungeon card once over four floors, each closed by an Ace, matching characters and the items they carry to monsters and ending hazards with cards of the same suit. '
+  + 'It looks like black and bone playing cards with red and blue accents and blackletter titles. Also a solitaire dungeon crawler or roguelike card game with card counting.';
 const outDir = 'dist-delve';
 const out = await build({ configFile: false, base: './', logLevel: 'warn', build: { outDir, write: false, assetsInlineLimit: 1e7, rollupOptions: { input: { index: 'delve.html' } } } });
 const files = (Array.isArray(out) ? out : [out]).flatMap(o => o.output);

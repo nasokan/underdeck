@@ -76,3 +76,4 @@ Pushing to `main` runs tests, builds and deploys to GitHub Pages (`.github/workf
 ## The Delve (dungeon mode prototype)
 - Separate page `delve.html`, code in `src/delve/`, rules pure in `src/delve/rules.ts` with knobs on `Cfg`. See [docs/DELVE.md](docs/DELVE.md) for what Nish decided, what is a default, and the balance numbers.
 - Change a default only with `npm run delve:sim` evidence, and keep the scripted player blind to face-down Bandits and the draw.
+- **This branch is the full-deck variant** (52 against 52, its own artifact). Defaults in `rules.ts` are the variant's; the earlier game is `CLASSIC`. Do not publish this branch to the live Delve artifact. See the top of docs/DELVE.md.
