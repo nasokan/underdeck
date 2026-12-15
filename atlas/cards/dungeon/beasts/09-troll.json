@@ -8,13 +8,13 @@
   "value": 8,
   "band": "threat",
   "type": "Beast",
-  "stock": false,
+  "stock": true,
   "answeredBy": "Fighter",
   "rules": "Left unbeaten, it returns next room at full value.",
   "prize": "The troll's hoard. 9 gold.",
   "flavour": "Hit it again. Then again. Then run.",
   "status": "provisional",
-  "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
+  "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Its place at this rank is a proposal Nish has not confirmed.",
   "art": {
     "subject": "a hunched long-armed troll with mossy hide dragging a tree-limb club under a low arch"
   },

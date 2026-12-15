@@ -1,0 +1,21 @@
+{
+  "id": "d-H4-zombie",
+  "name": "Zombie",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Undead",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Undead",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "Left unbeaten, it follows you into the next room.",
+  "prize": "Grave goods worth its value in gold.",
+  "flavour": "Slow, and in no hurry at all.",
+  "status": "provisional",
+  "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
+  "art": {
+    "subject": "a shambling corpse in a torn burial shroud with arms half raised and head lolling, dragging one foot"
+  }
+}

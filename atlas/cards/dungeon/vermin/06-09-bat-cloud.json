@@ -5,10 +5,6 @@
   "suit": "D",
   "faction": "Vermin",
   "rank": "6",
-  "ranks": [
-    "6",
-    "8"
-  ],
   "value": 6,
   "band": "threat",
   "type": "Vermin",

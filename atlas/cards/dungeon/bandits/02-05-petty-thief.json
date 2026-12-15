@@ -5,10 +5,6 @@
   "suit": "C",
   "faction": "Bandits",
   "rank": "2",
-  "ranks": [
-    "2",
-    "4"
-  ],
   "value": 2,
   "band": "hazard",
   "type": "Bandit",

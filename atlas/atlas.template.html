@@ -160,7 +160,7 @@ function deckView(deck) {
     ? 'The hazards on their own. They are part of the dungeon deck, at the odd ranks from 3 to 9 of each suit. Each shows what it does while it sits in the room and what it costs if you leave it. Any card of the matching class answers it.'
     : deck === 'player'
     ? 'The stock 52. Suit is the class and rank is the value. A slot can hold other faces, shown indented with a dashed edge.'
-    : 'One 52-card deck. In each suit the even low ranks and the 10 to Ace are monsters, and the odd ranks from 3 to 9 are hazards that the same class answers. A monster name can cover two ranks, such as Petty Thief at 2 and 4.';
+    : 'One 52-card deck. In each suit the even low ranks and the 10 to Ace are monsters, and the odd ranks from 3 to 9 are hazards that the same class answers. Every card has its own face and picture.';
   const cols = SUITS.map((s) => {
     const mine = live.filter((c) => inView(c, deck) && c.suit === s && match(c));
     const bands = BANDS[deck].map(([b, label]) => {
@@ -245,7 +245,7 @@ document.addEventListener('click', async (e) => {
 q.addEventListener('input', render);
 addEventListener('hashchange', render);
 const n = (deck, stock) => live.filter((c) => c.deck === deck && c.stock === stock).length;
-document.getElementById('sub').textContent = `${n('player', true)} player cards and ${n('player', false)} alternate faces, a 52-card dungeon deck of ${live.filter((c) => c.deck === 'dungeon' && c.stock && c.kind !== 'hazard').length} monster faces and ${live.filter((c) => c.kind === 'hazard' && c.stock).length} hazards, with ${n('dungeon', false)} alternates. ${cards.filter((c) => c.art.hasImage).length} have art so far. Select a card for its picture and image prompt.`;
+document.getElementById('sub').textContent = `${n('player', true)} player cards and ${n('player', false)} alternate faces, a 52-card dungeon deck of ${live.filter((c) => c.deck === 'dungeon' && c.stock && c.kind !== 'hazard').length} monster faces and ${live.filter((c) => c.kind === 'hazard' && c.stock).length} hazards, with ${n('dungeon', false)} alternates. ${cards.filter((c) => c.art.hasImage).length} have art so far. Select a card for its picture and image prompt.` + (live.some((c) => !c.art.hasImage) ? ` Still needs art: ${live.filter((c) => !c.art.hasImage).map((c) => c.name).join(', ')}.` : '');
 render();
 </script>
 </body>

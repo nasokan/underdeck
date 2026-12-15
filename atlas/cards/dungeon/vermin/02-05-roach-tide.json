@@ -1,24 +1,20 @@
 {
-  "id": "d-D2-5-roach-tide",
+  "id": "d-D4-roach-tide",
   "name": "Roach Tide",
   "deck": "dungeon",
   "suit": "D",
   "faction": "Vermin",
-  "rank": "2",
-  "ranks": [
-    "2",
-    "4"
-  ],
-  "value": 2,
+  "rank": "4",
+  "value": 4,
   "band": "hazard",
   "type": "Vermin",
-  "stock": false,
+  "stock": true,
   "answeredBy": "Mage",
   "rules": "Pack.",
   "prize": "Gold equal to its value.",
   "flavour": "Turn the stone over and the floor leaves.",
   "status": "provisional",
-  "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+  "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Nish asked to keep this one for future cards. Its place at this rank is a proposal Nish has not confirmed.",
   "art": {
     "subject": "a glistening carpet of roaches pouring out from under a lifted flagstone"
   }
