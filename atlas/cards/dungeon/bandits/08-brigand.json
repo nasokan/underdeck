@@ -14,8 +14,9 @@
   "prize": "A full purse. 6 gold.",
   "flavour": "The road is his, and so is whatever comes down it.",
   "status": "provisional",
-  "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
+  "basis": "Nish approved this face for this slot on December 15, so every dungeon card has its own face and picture. The rule and prize are a first proposal.",
   "art": {
     "subject": "a weathered brigand in a mail shirt and scarf with a drawn sword and a round shield, one boot up on a fallen milestone"
-  }
+  },
+  "nameStatus": "decided"
 }

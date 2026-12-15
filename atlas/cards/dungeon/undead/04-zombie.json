@@ -14,8 +14,9 @@
   "prize": "Grave goods worth its value in gold.",
   "flavour": "Slow, and in no hurry at all.",
   "status": "provisional",
-  "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
+  "basis": "Nish approved this face for this slot on December 15, so every dungeon card has its own face and picture. The rule and prize are a first proposal.",
   "art": {
     "subject": "a shambling corpse in a torn burial shroud with arms half raised and head lolling, dragging one foot"
-  }
+  },
+  "nameStatus": "decided"
 }
