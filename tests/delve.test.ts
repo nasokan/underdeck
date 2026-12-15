@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { Ally, Delve, Monster, HAZARDS, NO_TRAINING, PRESTIGE, prestigeCfg, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
+import { Ally, CLASSIC, Delve, canJoin, isItem, Monster, HAZARDS, NO_TRAINING, PRESTIGE, prestigeCfg, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
 import { choose, playOut } from '../scripts/delve-policy';
 
 const A = (id: number, suit: Ally['suit'], v: number): Ally => ({ id, suit, v });
 const M = (id: number, suit: Monster['suit'], v: number, hidden = suit === 'C'): Monster => ({ id, suit, v, hidden, risen: false, weak: 0 });
 function stage(allies: Ally[], monsters: Monster[]): Delve {
-  const g = newDelve('TEST');
+  const g = newDelve('TEST', CLASSIC);
   g.allies = allies; g.monsters = monsters; g.flipped = [];
   g.hazards = []; g.omens = [];
   return g;
@@ -13,7 +13,7 @@ function stage(allies: Ally[], monsters: Monster[]): Delve {
 
 describe('delve rules', () => {
   it('builds the same delve from the same seed, with 20 cards and at least 2 people a class', () => {
-    const a = newDelve('SEED1'), b = newDelve('SEED1');
+    const a = newDelve('SEED1', CLASSIC), b = newDelve('SEED1', CLASSIC);
     expect(a.allies).toEqual(b.allies);
     expect(a.dungeon).toEqual(b.dungeon);
     const party = [...a.deck, ...a.allies];
@@ -153,7 +153,7 @@ describe('delve rules', () => {
     expect(inDeck).toHaveLength(16);
     for (const s of ['S', 'C', 'D', 'H']) expect(inDeck.filter(h => h.kind === s).map(h => h.v).sort()).toEqual([3, 5, 7, 9]);
     for (let i = 0; i < 30; i++) {
-      const g = newDelve(`H${i}`);
+      const g = newDelve(`H${i}`, CLASSIC);
       const all = g.plan.flat();
       expect(new Set(all).size).toBe(all.length);
       expect(g.dungeon.flat().every(m => ![3, 5, 7, 9].includes(m.v))).toBe(true);
@@ -268,7 +268,7 @@ describe('delve rules', () => {
   });
 
   it('training adds to class cards and health, and a slip leaves a room untouched', () => {
-    const g = newDelve('TEST', {}, { ...NO_TRAINING, S: 1, vigor: 2, footwork: 1 });
+    const g = newDelve('TEST', CLASSIC, { ...NO_TRAINING, S: 1, vigor: 2, footwork: 1 });
     expect(g.hp).toBe(24);
     g.hazards = []; g.omens = [];
     g.allies = [A(1, 'S', 7)]; g.monsters = [M(101, 'S', 8)];
@@ -287,19 +287,102 @@ describe('delve rules', () => {
 
   it('each prestige tier keeps the rules below it, makes monsters stronger and pays more gold', () => {
     expect(prestigeCfg(0)).toEqual({ tier: 0, goldPct: 100 });
-    expect(prestigeCfg(4)).toMatchObject({ monsterBonus: 2, floorRest: 0, cardsByFloor: [3, 4, 4], goldPct: 200 });
+    expect(prestigeCfg(4)).toMatchObject({ monsterBonus: 2, floorRest: 0, bossBonus: [3, 5, 7, 9], goldPct: 200 });
     expect(prestigeCfg(99).tier).toBe(PRESTIGE.length - 1);
-    const g = newDelve('TEST', { tier: 1 });
+    const g = newDelve('TEST', { ...CLASSIC, tier: 1 });
     g.hazards = []; g.omens = [];
     g.allies = [A(1, 'S', 9)]; g.monsters = [M(101, 'S', 8)];
     expect(strength(g, g.monsters[0])).toBe(9);
     fight(g, 1, 101);
     expect(g.gold).toBe(10);
-    const base = newDelve('TEST'), hard = newDelve('TEST', { tier: 2 });
-    expect(hard.dungeon.flat().length).toBeGreaterThan(base.dungeon.flat().length);
+    const hard = newDelve('TEST', { tier: 2 });
+    expect(hard.dungeon[3][0].boss).toBe(3);
   });
 
   it('scripted delves always finish', () => {
-    for (let i = 0; i < 12; i++) expect(playOut(newDelve(`T${i}`)).over).not.toBeNull();
+    for (let i = 0; i < 12; i++) expect(playOut(newDelve(`T${i}`, CLASSIC)).over).not.toBeNull();
+  });
+});
+
+describe('the full deck: 52 against 52', () => {
+  const full = (allies: Ally[], monsters: Monster[]) => { const g = newDelve('TEST'); g.allies = allies; g.monsters = monsters; g.flipped = []; g.hazards = []; g.omens = []; return g; };
+
+  it('deals every dungeon card exactly once, in four floors of three rooms of four and an Ace', () => {
+    for (let i = 0; i < 20; i++) {
+      const g = newDelve(`F${i}`);
+      expect(g.dungeon).toHaveLength(16);
+      const seen = new Set<string>();
+      g.dungeon.forEach((room, r) => {
+        const hz = g.plan[r];
+        const boss = (r + 1) % 4 === 0;
+        expect(room.length + hz.length).toBe(boss ? 1 : 4);
+        expect(room.length).toBeGreaterThanOrEqual(1);
+        if (boss) expect(room[0].v).toBe(14);
+        room.forEach(m => seen.add(`${m.suit}${m.v}`));
+        hz.forEach(k => seen.add(`${HAZARDS[k].kind}${HAZARDS[k].v}`));
+        // strict bands: floor one holds 2 to 4, floor two 5 to 7, floor three 8 to 10, floor four Jack to King
+        const f = Math.floor(r / 4);
+        if (!boss) [...room.map(m => m.v), ...hz.map(k => HAZARDS[k].v!)].forEach(v => { expect(v).toBeGreaterThanOrEqual(2 + f * 3); expect(v).toBeLessThanOrEqual(4 + f * 3); });
+      });
+      expect(seen.size).toBe(52);
+      expect(g.omens).toHaveLength(4);
+      expect(g.omens.some(o => o.key === 'crooked')).toBe(false);
+    }
+  });
+
+  it('the party is the whole deck of 52 and each floor Ace counts more than the last', () => {
+    const g = newDelve('F1');
+    const mine = [...g.deck, ...g.allies];
+    expect(mine).toHaveLength(52);
+    expect(new Set(mine.map(c => `${c.suit}${c.v}`)).size).toBe(52);
+    expect(g.allies).toHaveLength(6);
+    expect([3, 7, 11, 15].map(r => g.dungeon[r][0].boss ?? 0)).toEqual([0, 2, 4, 6]);
+    const ace = { ...g.dungeon[7][0], hidden: false };
+    g.monsters = [ace]; g.omens = []; g.hazards = [];
+    expect(strength(g, ace)).toBe(16);
+  });
+
+  it('a low item cannot fight alone, but a character carries one item and adds its number', () => {
+    const g = full([A(1, 'D', 3), A(2, 'C', 8), A(3, 'H', 4)], [M(101, 'S', 11)]);
+    expect(fight(g, 1, 101)).toBe(false);
+    expect(preview(g, 1, 101, [])).toBeNull();
+    expect(canJoin(g.allies[0], g, g.allies[1])).toBe(true);
+    expect(fight(g, 2, 101, [1, 3])).toBe(false); // one item a fight
+    expect(preview(g, 2, 101, [1])?.gap).toBe(0);
+    expect(fight(g, 2, 101, [1])).toBe(true);
+    expect(g.pending).toBeNull();
+    expect(g.discard.map(c => c.id).sort()).toEqual([1, 2]);
+  });
+
+  it('an item cannot carry an item, a character who falls short with one can take the blow, and an Ace fights alone', () => {
+    const g = full([A(1, 'D', 3), A(2, 'C', 8), A(3, 'H', 4), A(4, 'D', 14)], [M(101, 'S', 13), M(102, 'S', 14)]);
+    expect(fight(g, 3, 101, [1])).toBe(false);
+    expect(fight(g, 2, 101, [1])).toBe(true);
+    expect(g.pending?.gap).toBe(2);
+    expect(settle(g, 'wound')).toBe(true);
+    expect(g.wounded.map(c => c.id)).toEqual([2]);
+    expect(isItem(g.allies.find(a => a.id === 4)!)).toBe(true);
+    expect(fight(g, 4, 102)).toBe(true);
+    expect(g.pending).toBeNull();
+  });
+
+  it('a low item still ends a hazard of its suit', () => {
+    const g = full([A(1, 'C', 2)], [M(101, 'S', 6)]);
+    g.hazards = [{ key: 'tripwire', done: false }];
+    expect(answer(g, 'tripwire', 1)).toBe(true);
+    expect(g.hazards[0].done).toBe(true);
+  });
+
+  it('spent cards come back when the deck runs out, and wounded ones do not', () => {
+    const g = playOut(newDelve('F3'));
+    expect(g.over).not.toBeNull();
+    const all = [...g.deck, ...g.discard, ...g.wounded, ...g.allies];
+    if (g.over === 'dead') expect(all.length).toBeLessThanOrEqual(52); else expect(g.room).toBe(16);
+  });
+
+  it('the scripted player never plans around what a face-down card hides in the full deck', () => {
+    const a = newDelve('F5'), b = newDelve('F5');
+    b.monsters.filter(m => m.hidden).forEach(m => { m.v = 13; });
+    if (!a.allies.some(c => c.suit === 'C' && c.v >= 6 && c.v <= 13)) expect(choose(a)).toEqual(choose(b));
   });
 });

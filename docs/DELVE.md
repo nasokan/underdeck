@@ -1,3 +1,60 @@
+# The Delve: 52 against 52 (full-deck variant)
+
+**This branch is a variant, not the live game.** The Delve as published lives on `claude/project-thread-hrqwn0` (PR 11). This branch (`claude/project-thread-ygg6lr`) changes the defaults to the full-deck game below and is published as its own artifact, "The Delve: 52 against 52". The earlier shape is still in the code as `CLASSIC` in `rules.ts` and its tests still run against it. Everything under "The Delve (first playable)" further down describes that earlier shape.
+
+## What Nish asked for (December 15)
+- "what do you think about making them have to face all 52?" and "why dont we have access to our whole deck too?", then "yeah can we do it as a separate branch and artifact".
+- "lets have the hazard cards appear in the same row as the others. Its like each room in a dungeon has some hazards and some monsters you need to tackle with your party."
+- "to make it harder let's not let the low card items attack anymore unless used by a character suit?? Maybe they still serve a purpose against hazards though?"
+
+## The rules as built
+| | The Delve (live) | 52 against 52 |
+|---|---|---|
+| Dungeon | 27 or so of the 52, drawn at random | All 52, each dealt once |
+| Your party | 20 cards picked for you | Your whole deck of 52 |
+| Shape | 3 floors of 3 rooms | 4 floors: 3 rooms of four cards, then an Ace alone (16 rooms) |
+| Order | Rooms get harder | Strict bands: floor one is 2 to 4, floor two 5 to 7, floor three 8 to 10, floor four Jack to King. An Ace closes each floor |
+| Cards dealt a room | 5 | 6 |
+| Low items (2 to 5) | Fight alone | Cannot fight alone. A character (6 to King) carries one item into a fight and adds its number |
+| Hazards | Plaques above the room | Cards in the same row as the monsters, dashed frame, a tab naming the suit that ends them |
+| Counting | none | A Decks sheet shows which dungeon cards are behind you and where your own cards are |
+
+## Claude's defaults here, not reviewed by Nish
+- **Four floors of 13, an Ace closing each** (`floorRooms` 4, `rooms` 16). Which Ace closes which floor is set by the seed. The Ace counts 14, 16, 18, 20 by floor (`bossBonus` 0, 2, 4, 6), since one card alone against six of yours was no threat.
+- **Strict bands** (`spread` 0). It makes counting simple. A side effect: floor two holds eight of the sixteen hazards (the 5s and 7s) and only four monsters (the 6s); floor four holds no hazards. `spread=4` blends neighbouring floors and plays about the same (83% and 14% in a short run, before the Ace bonus).
+- **Six cards a room** (`alliesPerRoom`). With five, the last floor was a wall: the planner won 33%. Six means you see your whole deck by about room 10, your spent cards come back once, and floor four is fought by everyone who is not wounded. That is where a wound costs you.
+- **An item is carried by any character, one item a fight** (`wield` 1, `wieldMax` 1). `wield=2` (only a character of the item's own suit) left more items idle. If the pair falls short the character can take the blow.
+- **Aces fight alone** (`aceLeads` 1). Nish said "low card items". The Ace is an item by name but counts 14, so it leads its own fight and is not carried. Without this the planner wins 61%.
+- **Items against hazards:** unchanged. Any card of the suit ends a hazard, so a low item is the cheap answer; 13 of the 16 hazards get answered in a typical delve. Items also keep their small tricks (Rogue item cuts a Bandit, Mage item burns Vermin, Cleric item heals).
+- **Crooked Halls is out of the omen pool:** every hazard is already dealt, so no room can hold one more.
+- **Gold is divided by three** (`goldDiv`), because there are about three times as many cards to beat and training prices are unchanged. A delve earns about 100.
+- **Prestige tiers 2 and 5 changed** to fit the shape: tier 2 is "each floor's Ace counts 3 more", tier 5 is "every hazard bites and each Ace counts 3 more again".
+- Health is still 20, the stairs rest is still 5, leftover monsters still hit in full, Jokers are still out.
+
+## Balance (planner 500 delves, careless 1,500)
+| | Planner | Careless |
+|---|---|---|
+| **52 against 52, as built** | **76%** | **6%** |
+| The live Delve, for comparison | 95% | 24% |
+
+- **Length:** 16 rooms against 9, and 52 dungeon cards against about 30. About 81 of your cards are dealt.
+- **Where runs end:** almost nobody dies before room 10. The planner's deaths are on floor four (rooms 13 to 15); the careless player's are spread over floors three and four.
+- **Do low items feel useless?** About 30% of dealt cards cannot lead a fight. Of all cards dealt, 18% are neither played nor carried, and six in ten of those are items, so about one dealt card in nine is an item that did nothing. They are not lost: unused cards come back when the deck turns over.
+- **Damage:** Undead do half of it (12.6 of 24 a delve). Hazards left standing cost 8.5 health a delve.
+
+What moved the number while tuning (150 to 200 planner delves each):
+| Setting | Planner | Careless |
+|---|---|---|
+| Five cards a room, items need a character, Aces are items | 19% | 0% |
+| Same, but items fight alone as in the live game | 67% | 0% |
+| Five cards, Aces fight alone | 33% | 0% |
+| Five cards, Aces fight alone, 24 health | 45% | 1% |
+| Six cards, Aces are items | 61% | 4% |
+| Six cards, Aces fight alone, no Ace bonus | 80% | 14% |
+| **Six cards, Aces fight alone, Ace bonus 0, 2, 4, 6** | **76%** | **6%** |
+
+Known soft spots: a wound is nearly free on floor four, as before. Floor one is very gentle (2s, 3s and 4s) apart from its Ace.
+
 # The Delve (first playable)
 
 A dungeon mode prototype built on the decisions in `brain/Decisions.md`. It is a separate page (`delve.html`) and does not touch Underdeck.

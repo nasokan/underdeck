@@ -28,7 +28,7 @@ export function apply(g: Delve, a: Act): boolean {
 
 /** A copy that is safe to play forward inside one room. Hidden Bandits are replaced by a public guess. */
 function view(g: Delve): Delve {
-  const guess = g.room <= g.cfg.tiers[0] ? 5 : g.room <= g.cfg.tiers[0] + g.cfg.tiers[1] ? 8 : 11;
+  const guess = g.cfg.full ? [3, 6, 9, 12][Math.min(3, Math.ceil(g.room / g.cfg.floorRooms) - 1)] : g.room <= g.cfg.tiers[0] ? 5 : g.room <= g.cfg.tiers[0] + g.cfg.tiers[1] ? 8 : 11;
   // A card hidden by fog shows nothing, so its type is masked too.
   return clone({ ...g, monsters: g.monsters.map(m => (m.hidden ? { ...m, v: guess, suit: m.fog ? 'S' : m.suit } : m)) });
 }
@@ -66,7 +66,6 @@ function leaveScore(g: Delve, start: Delve, slip = false): number {
 function moves(g: Delve): Act[] {
   if (g.pending) return canWound(g) ? [{ t: 'settle', take: 'damage' }, { t: 'settle', take: 'wound' }] : [{ t: 'settle', take: 'damage' }];
   const out: Act[] = [];
-  const joiners = g.allies.filter(a => canJoin(a, g));
   for (const lead of g.allies.filter(a => canLead(a, g.cfg) && canAct(g, a))) {
     const seenVermin = new Set<string>();
     for (const m of g.monsters) {
@@ -76,7 +75,8 @@ function moves(g: Delve): Act[] {
       if (seenVermin.has(key)) continue;
       seenVermin.add(key);
       const need = Math.max(...ts.map(t => strength(g, t)));
-      for (const js of subsets(joiners.filter(j => j !== lead))) {
+      for (const js of subsets(g.allies.filter(j => j !== lead && canJoin(j, g, lead)))) {
+        if (g.cfg.wield && js.filter(isItem).length > g.cfg.wieldMax) continue;
         const power = powerOf(g, lead) + js.reduce((n, j) => n + powerOf(g, j), 0);
         // Skip a joiner that adds nothing: the fight was already won without the smallest one.
         if (js.length && power - Math.min(...js.map(j => powerOf(g, j))) >= need) continue;
@@ -151,7 +151,9 @@ export function chooseNaive(g: Delve): Act {
   const lead = g.allies.filter(a => canLead(a, g.cfg) && canAct(g, a)).sort((a, b) => b.v - a.v)[0];
   const seen = (m: Monster) => (m.hidden ? 8 : strength(g, m));
   const m = g.monsters.filter(x => !shielded(g, x)).sort((a, b) => seen(b) - seen(a))[0];
-  if (lead && m) return { t: 'fight', lead: lead.id, mon: m.id, joins: [] };
+  // If the lead falls short it picks up its biggest item, when items need a character.
+  const tool = lead && m && g.cfg.wield && powerOf(g, lead) < seen(m) ? g.allies.filter(a => a !== lead && isItem(a) && canJoin(a, g, lead)).sort((a, b) => b.v - a.v).slice(0, g.cfg.wieldMax) : [];
+  if (lead && m) return { t: 'fight', lead: lead.id, mon: m.id, joins: tool.map(a => a.id) };
   return { t: 'leave', carry: carryOf(g).map(a => a.id) };
 }
 
