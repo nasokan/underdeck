@@ -292,3 +292,17 @@ p { margin: 0; }
 .hz-idx i { font-style: normal; font-size: 17px; }
 .hz.s-D .hz-idx, .hz.s-H .hz-idx { color: #ff8a7d; }
 @media (max-width: 560px) { .hz-idx b { font-size: 19px; } .hz-idx i { font-size: 13px; } .hz-idx { min-width: 16px; } }
+
+/* Prestige: a row of numbered tiers, the open ones inked, the rest ghosted. */
+.rank-tag { font-family: var(--title); font-size: 15px; color: #fff; background: var(--red); padding: 1px 8px 3px; rotate: -2deg; white-space: nowrap; align-self: center; }
+.prestige { margin-top: 18px; padding-top: 12px; border-top: 3px double var(--ink); }
+.prestige h3 { margin: 0 0 4px; }
+.prestige p { margin: 0 0 8px; font-size: 15px; }
+.tiers { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; }
+.tier { min-width: 46px; height: 42px; padding: 0 10px; border: 2px solid var(--ink); background: none; color: var(--ink); font-family: var(--index); font-weight: 700; font-size: 18px; cursor: pointer; filter: url(#ink1); }
+.tier.on { background: var(--ink); color: var(--bone); }
+.tier:disabled { opacity: .35; border-style: dashed; cursor: default; }
+.tier:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.tier-rules { margin: 4px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-soft); }
+.tier-rules li { margin: 0; }
+.end .opened { margin: 12px 0 0; padding: 8px 10px; border: 2px dashed var(--red-deep); color: var(--red-deep); }

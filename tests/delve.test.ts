@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Ally, Delve, Monster, HAZARDS, NO_TRAINING, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
+import { Ally, Delve, Monster, HAZARDS, NO_TRAINING, PRESTIGE, prestigeCfg, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
 import { choose, playOut } from '../scripts/delve-policy';
 
 const A = (id: number, suit: Ally['suit'], v: number): Ally => ({ id, suit, v });
@@ -283,6 +283,20 @@ describe('delve rules', () => {
     const a = stage([A(1, 'S', 9), A(2, 'D', 7)], [M(101, 'C', 2), M(102, 'S', 6)]);
     const b = stage([A(1, 'S', 9), A(2, 'D', 7)], [M(101, 'C', 14), M(102, 'S', 6)]);
     expect(choose(a)).toEqual(choose(b));
+  });
+
+  it('each prestige tier keeps the rules below it, makes monsters stronger and pays more gold', () => {
+    expect(prestigeCfg(0)).toEqual({ tier: 0, goldPct: 100 });
+    expect(prestigeCfg(4)).toMatchObject({ monsterBonus: 2, floorRest: 0, cardsByFloor: [3, 4, 4], goldPct: 200 });
+    expect(prestigeCfg(99).tier).toBe(PRESTIGE.length - 1);
+    const g = newDelve('TEST', { tier: 1 });
+    g.hazards = []; g.omens = [];
+    g.allies = [A(1, 'S', 9)]; g.monsters = [M(101, 'S', 8)];
+    expect(strength(g, g.monsters[0])).toBe(9);
+    fight(g, 1, 101);
+    expect(g.gold).toBe(10);
+    const base = newDelve('TEST'), hard = newDelve('TEST', { tier: 2 });
+    expect(hard.dungeon.flat().length).toBeGreaterThan(base.dungeon.flat().length);
   });
 
   it('scripted delves always finish', () => {

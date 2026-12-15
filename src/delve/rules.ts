@@ -98,6 +98,9 @@ export interface Cfg {
   hazardBite: number;      // 0: old flat costs. 1: a hazard with no other effect when left bites for its number. 2: every hazard does
   hazardRanks: number[][]; // the hazard ranks each floor can turn up
   floorRest: number;       // health restored on the stairs between floors
+  tier: number;            // prestige tier: each one stacks a harder rule on the dungeon (see PRESTIGE)
+  monsterBonus: number;    // every monster counts this much more
+  goldPct: number;         // gold earned, as a percentage
 }
 
 export const DEFAULTS: Cfg = {
@@ -105,8 +108,26 @@ export const DEFAULTS: Cfg = {
   partyPerClass: 5, partyPeopleMin: 2,
   packBonus: 1, beastBonus: 0, riseDivisor: 2, reshuffleCost: 0, mageCap: 99, healCap: 99,
   tiers: [3, 3], itemsLead: 1, carry: 1, itemsWound: 0,
-  floorRooms: 3, hazardsByFloor: [0.34, 1, 1.3], hazardMax: 3, cardsByFloor: [3, 3, 4], hazardBite: 1, hazardRanks: [[3], [3, 5], [5, 7, 9]], floorRest: 5,
+  floorRooms: 3, hazardsByFloor: [0.34, 1, 1.3], hazardMax: 3, cardsByFloor: [3, 3, 4], hazardBite: 1, hazardRanks: [[3], [3, 5], [5, 7, 9]], floorRest: 5, tier: 0, monsterBonus: 0, goldPct: 100,
 };
+
+/** Prestige: winning at your highest tier opens the next. Each tier keeps every rule of the tiers below it and adds one. */
+export interface PrestigeDef { name: string; adds: string; gold: number; set: Partial<Cfg> }
+export const PRESTIGE: PrestigeDef[] = [
+  { name: 'The Delve', adds: 'The dungeon as it is.', gold: 100, set: {} },
+  { name: 'Prestige 1', adds: 'Every monster counts 1 more.', gold: 125, set: { monsterBonus: 1 } },
+  { name: 'Prestige 2', adds: 'Floor two turns up four cards a room.', gold: 150, set: { cardsByFloor: [3, 4, 4] } },
+  { name: 'Prestige 3', adds: 'No rest on the stairs.', gold: 175, set: { floorRest: 0 } },
+  { name: 'Prestige 4', adds: 'Every monster counts 2 more.', gold: 200, set: { monsterBonus: 2 } },
+  { name: 'Prestige 5', adds: 'Every hazard also bites for its number, and floor one turns up four cards.', gold: 250, set: { hazardBite: 2, cardsByFloor: [4, 4, 4] } },
+];
+/** The knobs a tier sets: its own and those of every tier below. */
+export function prestigeCfg(tier: number): Partial<Cfg> {
+  const t = Math.max(0, Math.min(PRESTIGE.length - 1, Math.floor(tier)));
+  return PRESTIGE.slice(0, t + 1).reduce<Partial<Cfg>>((c, p) => ({ ...c, ...p.set }), { tier: t, goldPct: PRESTIGE[t].gold });
+}
+/** Each tier cleared for the first time leaves a mark: 1 more starting health, for good. */
+export const MARK_HP = 1;
 
 export interface Pending { leadId: number; lead: Ally; gap: number }
 export interface Stats { dmg: Record<Suit, number>; wounds: number; healed: number; reshuffles: number; clean: number; rose: number; leftover: number; dealt?: number; idle?: number; idleItems?: number; idleRooms?: number; shortRooms?: number; cantLead?: number; answered?: number; endured?: number; hazardDmg?: number; slipped?: number; followed?: number }
@@ -180,7 +201,7 @@ export const powerOf = (g: Delve, a: Ally) => Math.max(0, worthOf(g, a) - (sits(
 const healOf = (g: Delve, a: Ally) => Math.max(0, worthOf(g, a) - (under(g, 'lean') ? 2 : 0));
 export const canHeal = (g: Delve) => !sits(g, 'rot') && tricks(g);
 const gain = (g: Delve, n: number) => {
-  const got = under(g, 'tithe') ? Math.floor(n / 2) : n, door = sits(g, 'chained');
+  const got = Math.round((under(g, 'tithe') ? Math.floor(n / 2) : n) * (g.cfg.goldPct ?? 100) / 100), door = sits(g, 'chained');
   if (door) door.pot = (door.pot ?? 0) + got; else g.gold += got;
 };
 
@@ -188,7 +209,7 @@ const gain = (g: Delve, n: number) => {
 export const riseAt = (g: Delve, m: Monster) => (under(g, 'restless') || sits(g, 'blight') ? m.v : Math.floor(m.v / g.cfg.riseDivisor));
 
 export function strength(g: Delve, m: Monster): number {
-  let s = m.v - m.weak + (under(g, 'moon') ? 1 : 0) + (sits(g, 'rune') ? 1 : 0);
+  let s = m.v - m.weak + (g.cfg.monsterBonus ?? 0) + (under(g, 'moon') ? 1 : 0) + (sits(g, 'rune') ? 1 : 0);
   if (m.suit === 'S') s += g.cfg.beastBonus;
   if (m.suit === 'D') s += g.cfg.packBonus * g.monsters.filter(o => o !== m && o.suit === 'D').length;
   return Math.max(0, s);
@@ -262,7 +283,7 @@ function buildPlan(seed: string, cfg: Cfg, omens: OmenSpan[]): { plan: HazKey[][
 }
 
 export function newDelve(seed: string, cfg: Partial<Cfg> = {}, training: Training = NO_TRAINING): Delve {
-  const c = { ...DEFAULTS, ...cfg };
+  const c = { ...DEFAULTS, ...prestigeCfg(cfg.tier ?? 0), ...cfg };
   const maxHp = c.health + VIGOR_HP * training.vigor;
   const omens = buildOmens(seed, c);
   const hz = buildPlan(seed, c, omens);

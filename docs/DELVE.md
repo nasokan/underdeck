@@ -34,6 +34,22 @@ Items fight alone with their number (December 12, "sure lets items fight alone")
 - **Mage:** no cap. **Beasts:** no bonus. **Pack:** +1 per other Vermin.
 - **Not in this build:** Jokers, the shadow mechanic, card rules text from the atlas beyond the class tricks.
 
+## Prestige (December 15)
+Nish: "make sure we're finding ways to incorporate prestige mechanics into the delve runs with increased dungeon difficulty". Everything below is Claude's default, not reviewed.
+
+Winning at your highest open tier opens the next (`PRESTIGE` in `rules.ts`, knob `tier`). Each tier keeps every rule below it and adds one. Gold is multiplied by the tier. The first win at each tier leaves a mark: 1 more starting health for good (`MARK_HP`). Training and gold are never reset. The tier for the next delve is picked on the Training sheet or the end sheet.
+
+| Tier | Adds | Gold | Planner | Careless | Careless, some training |
+|---|---|---|---|---|---|
+| Base | | 100% | 95% | 24% | |
+| 1 | Every monster counts 1 more | 125% | 93% | 15% | 29% |
+| 2 | Floor two turns up four cards a room | 150% | 89% | 7% | 19% |
+| 3 | No rest on the stairs | 175% | 86% | 5% | 13% |
+| 4 | Every monster counts 2 more | 200% | 80% | 2% | 6% |
+| 5 | Every hazard also bites for its number; floor one turns up four cards | 250% | 35% | 0.5% | 1% |
+
+Planner 400 delves a tier, careless 1,000, no marks counted. "Some training" is one level of each sigil and two of Vigor. With every training bought, tier 5 is 85% for the planner and 8% for the careless player.
+
 ## Hazards are cards of the 52 (December 14)
 Nish: "we have drifted away from core deck style since the hazard cards dont have a suit and number", then proposed putting hazards in the repeated low monster slots, and said "sure" to this layout. It replaces the separate hazard deck in the next section; the hazard effects there still hold.
 

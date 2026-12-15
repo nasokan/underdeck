@@ -4,7 +4,7 @@ import artJson from './gen/art.json';
 import { randomSeed } from '../rng';
 import { wallSvg } from './wall';
 import {
-  Ally, CLASS, Delve, FAMILY, HAZARDS, HazKey, Hazard, KIND, Monster, NO_TRAINING, OMENS, Suit, TRAINING, TrainKey, Training, answer, answers, canHeal, canJoin, canWound, carryRoom, exitToll, fight, flip, floorOf,
+  Ally, CLASS, DEFAULTS, Delve, FAMILY, MARK_HP, PRESTIGE, HAZARDS, HazKey, Hazard, KIND, Monster, NO_TRAINING, OMENS, Suit, TRAINING, TrainKey, Training, answer, answers, canHeal, canJoin, canWound, carryRoom, exitToll, fight, flip, floorOf,
   hazardCost, healFor, heldBy, leftText, isItem, isPerson, leave, naming, newDelve, omenAt, powerOf, preview, rank, restorable, riseAt, settle, shielded, sits, standing, strength, tend, train, tricks, useItem, worthOf,
 } from './rules';
 
@@ -21,7 +21,9 @@ let joins: number[] = [];
 let item: number | null = null;
 let modal: null | 'rules' | 'carry' | 'train' | 'floor' = null;
 /** What is kept between delves: banked gold and training bought with it. */
-let meta: { gold: number; training: Training } = { gold: 0, training: { ...NO_TRAINING } };
+/** `cleared` counts the prestige tiers won so far, so tiers 0 to `cleared` are open; `tier` is the one the next delve uses. */
+let meta: { gold: number; training: Training; tier: number; cleared: number } = { gold: 0, training: { ...NO_TRAINING }, tier: 0, cleared: 0 };
+const topTier = () => Math.min(meta.cleared, PRESTIGE.length - 1);
 let nudge = '';
 let abandon = false;
 let lastHp = 0;
@@ -228,6 +230,20 @@ function floorSheet(): string {
   </div></div>`;
 }
 
+/** Pick the dungeon for the next delve. Tiers open one at a time by winning the one before. */
+function tierPicker(): string {
+  const btns = PRESTIGE.map((p, i) => `<button class="tier${i === meta.tier ? ' on' : ''}" data-act="tier" data-n="${i}" ${i <= topTier() ? '' : 'disabled'} aria-pressed="${i === meta.tier}">${i === 0 ? 'Base' : i}</button>`).join('');
+  const rules = PRESTIGE.slice(1, meta.tier + 1).map(p => `<li>${p.adds}</li>`).join('');
+  const next = topTier() < PRESTIGE.length - 1 ? ` Win at ${PRESTIGE[topTier()].name === 'The Delve' ? 'the base dungeon' : PRESTIGE[topTier()].name} to open the next.` : '';
+  return `<div class="prestige">
+    <h3>Prestige</h3>
+    <p>A harder dungeon for more gold. Each tier keeps the rules of the ones below it.${next}${meta.cleared ? ` You hold <b class="num">${meta.cleared}</b> ${meta.cleared === 1 ? 'mark' : 'marks'}: ${MARK_HP * meta.cleared} more starting health.` : ''}</p>
+    <div class="tiers" role="group" aria-label="Prestige tier for the next delve">${btns}</div>
+    <p class="tier-now"><b>${meta.tier ? PRESTIGE[meta.tier].name : 'Base dungeon'}</b>${meta.tier ? `, gold counts ${PRESTIGE[meta.tier].gold}%` : ''}${G.cfg.tier !== meta.tier ? '. Starts with your next delve' : ''}</p>
+    ${rules ? `<ul class="tier-rules">${rules}</ul>` : ''}
+  </div>`;
+}
+
 function trainSheet(): string {
   const rows = (Object.keys(TRAINING) as TrainKey[]).map(k => {
     const d = TRAINING[k], lv = meta.training[k], price = d.cost[lv];
@@ -239,8 +255,9 @@ function trainSheet(): string {
     <h2 id="train-h">Training</h2>
     <p>Gold is banked at the end of every floor, win or lose. Training is kept for good and starts at once. You have <b class="num">${meta.gold}</b> gold.</p>
     <ul class="train">${rows}</ul>
+    ${tierPicker()}
     <button class="btn go" data-act="close-x"><b>Done</b></button>
-    <button class="link dark" data-act="wipe">${abandon ? 'Tap again to clear all training and gold' : 'Clear all training and gold'}</button>
+    <button class="link dark" data-act="wipe">${abandon ? 'Tap again to clear all training, gold and prestige' : 'Clear all training, gold and prestige'}</button>
   </div></div>`;
 }
 
@@ -273,6 +290,8 @@ function rules(): string {
     <p>The dungeon deck is 52 cards in the same four suits. The 3, 5, 7 and 9 of each suit are hazards, not monsters: Barriers in ${GLYPH.S}, Traps in ${GLYPH.C}, Curses in ${GLYPH.D}, Afflictions in ${GLYPH.H}. A hazard is not fought. It sits above the room and changes it, and if you leave it there it takes what its plaque says. Any card of the same suit ends it, whatever its number: a Fighter breaks a Barrier, a Rogue disarms a Trap, a Mage dispels a Curse, a Cleric cures an Affliction. Low hazards turn up early and the 9s wait on the last floor.</p>
     <h3>Floors, omens and training</h3>
     <p>Each floor has one omen, a rule change shown above the room. On the stairs between floors you rest and heal ${G.cfg.floorRest}, your gold is banked, and you can spend it on training that you keep.</p>
+    <h3>Prestige</h3>
+    <p>Win a delve and a harder dungeon opens, up to Prestige ${PRESTIGE.length - 1}. Each tier adds one rule and pays more gold, and the first win at each leaves a mark worth ${MARK_HP} starting health for good. Pick your tier under Training.</p>
     <button class="btn go" data-act="begin"><b>${store.get(SEEN) ? 'Back to the room' : 'Enter the dungeon'}</b></button>
   </div></div>`;
 }
@@ -300,8 +319,9 @@ function endSheet(): string {
       <div><dt>Gold</dt><dd>${G.gold}</dd></div>
       <div><dt>Seed</dt><dd>${esc(G.seed)}</dd></div>
     </dl>
+    ${(G as Delve & { opened?: number }).opened ? `<p class="opened"><b>${PRESTIGE[(G as Delve & { opened?: number }).opened!]?.name ?? 'The last tier'} ${PRESTIGE[(G as Delve & { opened?: number }).opened!] ? 'is open' : 'is beaten'}.</b> You earned a mark: ${MARK_HP} more starting health, for good.</p>` : ''}
     <p class="bank">${G.gold} gold earned this delve. You have <b class="num">${meta.gold}</b> to spend on training.</p>
-    <div class="acts"><button class="btn go" data-act="new"><b>New delve</b></button><button class="btn" data-act="train"><b>Training</b></button><button class="btn" data-act="retry"><b>Same dungeon again</b></button></div>
+    <div class="acts"><button class="btn go" data-act="new"><b>New delve</b><span>${meta.tier ? PRESTIGE[meta.tier].name : 'Base dungeon'}</span></button><button class="btn" data-act="train"><b>Training and prestige</b></button><button class="btn" data-act="retry"><b>Same dungeon again</b></button></div>
   </div>`;
 }
 
@@ -314,7 +334,7 @@ function render() {
   const rings = Array.from({ length: G.maxHp }, (_, i) => `<i class="${i < G.hp ? '' : i < was ? 'lost now' : 'lost'}"></i>`).join('');
   const wounded = G.wounded.length ? `<span class="warn" title="${esc(G.wounded.map(allyName).join(', '))}"><b>${G.wounded.length}</b> wounded</span>` : '<span><b>0</b> wounded</span>';
   const head = `<header class="mast">
-    <h1>The Delve</h1>
+    <h1>The Delve</h1>${G.cfg.tier ? `<span class="rank-tag">Prestige ${G.cfg.tier}</span>` : ''}
     <div class="where"><span class="arches" aria-hidden="true">${arches}</span><span>Floor ${floorOf(G)}, room ${((G.room - 1) % G.cfg.floorRooms) + 1} of ${G.cfg.floorRooms}</span></div>
     <div class="tools"><button class="link" data-act="train">Training</button><button class="link" data-act="rules">Rules</button><button class="link" data-act="abandon">${abandon ? 'Tap again to restart' : 'New delve'}</button></div>
   </header>
@@ -349,7 +369,7 @@ function render() {
 const clearSel = () => { lead = null; joins = []; item = null; };
 const save = () => store.set(SAVE, JSON.stringify(G));
 const saveMeta = () => store.set(META, JSON.stringify(meta));
-function start(seed: string) { G = newDelve(seed, {}, meta.training); clearSel(); abandon = false; lastHp = G.hp; save(); }
+function start(seed: string, tier = meta.tier) { G = newDelve(seed, { tier, health: DEFAULTS.health + MARK_HP * meta.cleared }, meta.training); clearSel(); abandon = false; lastHp = G.hp; save(); }
 /** Gold earned so far is banked at each flight of stairs and when the delve ends. */
 function bank() {
   const g = G as Delve & { banked?: number };
@@ -408,14 +428,15 @@ function onClick(e: Event) {
   else if (act === 'train') modal = 'train';
   else if (act === 'close-x') modal = null;
   else if (act === 'buy') { const k = t.dataset.key as TrainKey, price = TRAINING[k].cost[meta.training[k]]; if (price !== undefined && meta.gold >= price) { meta.gold -= price; meta.training[k]++; saveMeta(); if (!G.over) train(G, k); } }
-  else if (act === 'wipe') { if (abandon) { meta = { gold: 0, training: { ...NO_TRAINING } }; saveMeta(); } else { abandon = true; render(); return; } }
+  else if (act === 'wipe') { if (abandon) { meta = { gold: 0, training: { ...NO_TRAINING }, tier: 0, cleared: 0 }; saveMeta(); } else { abandon = true; render(); return; } }
   else if (act === 'hazard') tapHazard(t.dataset.key as HazKey);
   else if (act === 'slip') { const free = G.allies.filter(x => !heldBy(G, x)); leave(G, carryRoom(G) && free.length ? [...free].sort((x, y) => y.v - x.v)[0].id : null, true); clearSel(); }
   else if (act === 'begin') { store.set(SEEN, '1'); modal = null; }
   else if (act === 'rules') modal = 'rules';
   else if (act === 'abandon') { if (abandon) start(randomSeed()); else abandon = true; render(); return; }
   else if (act === 'new') start(randomSeed());
-  else if (act === 'retry') start(G.seed);
+  else if (act === 'retry') start(G.seed, G.cfg.tier);
+  else if (act === 'tier') { const n = Number(t.dataset.n); if (n >= 0 && n <= topTier()) { meta.tier = n; saveMeta(); } }
   else if (act === 'ally') tapAlly(id);
   else if (act === 'mon') tapMon(id);
   else if (act === 'settle') settle(G, t.dataset.take as 'damage' | 'wound');
@@ -432,6 +453,9 @@ function onClick(e: Event) {
   // A new floor opens with the stairs: gold is banked and training is offered.
   if (!G.over && floorOf(G) !== floorWas && G.room > 1 && (act === 'leave' || act === 'carry' || act === 'slip')) { bank(); modal = 'floor'; }
   if (G.over) bank();
+  // Winning at your highest open tier opens the next and leaves a mark.
+  const won = G as Delve & { opened?: number };
+  if (G.over === 'won' && won.opened === undefined && G.cfg.tier >= meta.cleared && meta.cleared < PRESTIGE.length) { meta.cleared = G.cfg.tier + 1; won.opened = meta.cleared; meta.tier = topTier(); saveMeta(); }
   save();
   render();
 }
@@ -449,7 +473,7 @@ export function boot() {
     const raw = store.get(SAVE);
     const g = raw ? (JSON.parse(raw) as Delve) : null;
     const m = store.get(META);
-    if (m) { const j = JSON.parse(m) as typeof meta; if (j && typeof j.gold === 'number' && j.training) meta = { gold: j.gold, training: { ...NO_TRAINING, ...j.training } }; }
+    if (m) { const j = JSON.parse(m) as typeof meta; if (j && typeof j.gold === 'number' && j.training) meta = { gold: j.gold, training: { ...NO_TRAINING, ...j.training }, tier: Number(j.tier) || 0, cleared: Number(j.cleared) || 0 }; }
     if (g && g.cfg && Array.isArray(g.dungeon) && g.stats && Array.isArray(g.plan) && Array.isArray(g.hazards) && g.training) { G = g; lastHp = G.hp; } else start(randomSeed());
   } catch { start(randomSeed()); }
   if (!store.get(SEEN)) modal = 'rules';
