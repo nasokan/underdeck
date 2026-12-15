@@ -5,6 +5,10 @@
   "suit": "H",
   "faction": "Undead",
   "rank": "6",
+  "ranks": [
+    "6",
+    "8"
+  ],
   "value": 6,
   "band": "threat",
   "type": "Undead",

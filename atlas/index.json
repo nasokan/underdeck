@@ -1919,6 +1919,10 @@
    "suit": "S",
    "faction": "Beasts",
    "rank": "2",
+   "ranks": [
+    "2",
+    "4"
+   ],
    "value": 2,
    "band": "hazard",
    "type": "Beast",
@@ -2010,13 +2014,13 @@
    "value": 4,
    "band": "hazard",
    "type": "Beast",
-   "stock": true,
+   "stock": false,
    "answeredBy": "Fighter",
    "rules": "An ally who falls short against it misses the next room.",
    "prize": "Silk. One item guards for 1 more.",
    "flavour": "Patient in a way warm things are not.",
    "status": "provisional",
-   "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Its place at this rank is a proposal Nish has not confirmed.",
+   "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
    "art": {
     "subject": "a hound-sized spider descending on a thread above a web strung with husks",
     "image": "atlas/art/dungeon/beasts/04-giant-spider.png",
@@ -2064,6 +2068,10 @@
    "suit": "S",
    "faction": "Beasts",
    "rank": "6",
+   "ranks": [
+    "6",
+    "8"
+   ],
    "value": 6,
    "band": "threat",
    "type": "Beast",
@@ -2124,13 +2132,13 @@
    "value": 8,
    "band": "threat",
    "type": "Beast",
-   "stock": true,
+   "stock": false,
    "answeredBy": "Fighter",
    "rules": "Left unbeaten, it returns next room at full value.",
    "prize": "The troll's hoard. 9 gold.",
    "flavour": "Hit it again. Then again. Then run.",
    "status": "provisional",
-   "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Its place at this rank is a proposal Nish has not confirmed.",
+   "basis": "From the first dungeon pass, kept as an alternate face for this slot. Not reviewed by Nish.",
    "art": {
     "subject": "a hunched long-armed troll with mossy hide dragging a tree-limb club under a low arch",
     "image": "atlas/art/dungeon/beasts/09-troll.png",
@@ -2340,6 +2348,10 @@
    "suit": "C",
    "faction": "Bandits",
    "rank": "2",
+   "ranks": [
+    "2",
+    "4"
+   ],
    "value": 2,
    "band": "hazard",
    "type": "Bandit",
@@ -2392,31 +2404,6 @@
    "file": "atlas/cards/hazard/traps/01-tripwire.json"
   },
   {
-   "id": "d-C4-ruffian",
-   "name": "Ruffian",
-   "deck": "dungeon",
-   "suit": "C",
-   "faction": "Bandits",
-   "rank": "4",
-   "value": 4,
-   "band": "hazard",
-   "type": "Bandit",
-   "stock": true,
-   "answeredBy": "Rogue",
-   "rules": "Face down.",
-   "prize": "Gold equal to its value.",
-   "flavour": "Hired by the hour and worth about that.",
-   "status": "provisional",
-   "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
-   "art": {
-    "subject": "a thick-set ruffian in a patched jerkin tapping a cudgel against one palm, blocking a narrow passage",
-    "image": "atlas/art/dungeon/bandits/04-ruffian.png",
-    "hasImage": false,
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it. Subject: a thick-set ruffian in a patched jerkin tapping a cudgel against one palm, blocking a narrow passage. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
-   },
-   "file": "atlas/cards/dungeon/bandits/04-ruffian.json"
-  },
-  {
    "id": "h-C3-snare",
    "name": "Snare",
    "deck": "dungeon",
@@ -2453,6 +2440,10 @@
    "suit": "C",
    "faction": "Bandits",
    "rank": "6",
+   "ranks": [
+    "6",
+    "8"
+   ],
    "value": 6,
    "band": "threat",
    "type": "Bandit",
@@ -2533,31 +2524,6 @@
    "rank": "7",
    "artBand": "common",
    "file": "atlas/cards/hazard/traps/04-dart-wall.json"
-  },
-  {
-   "id": "d-C8-brigand",
-   "name": "Brigand",
-   "deck": "dungeon",
-   "suit": "C",
-   "faction": "Bandits",
-   "rank": "8",
-   "value": 8,
-   "band": "threat",
-   "type": "Bandit",
-   "stock": true,
-   "answeredBy": "Rogue",
-   "rules": "Face down. Counts 2 more if another Bandit is in the room.",
-   "prize": "A full purse. 6 gold.",
-   "flavour": "The road is his, and so is whatever comes down it.",
-   "status": "provisional",
-   "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
-   "art": {
-    "subject": "a weathered brigand in a mail shirt and scarf with a drawn sword and a round shield, one boot up on a fallen milestone",
-    "image": "atlas/art/dungeon/bandits/08-brigand.png",
-    "hasImage": false,
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. One creature or mechanism filling most of the frame, caught in the moment before it acts. Subject: a weathered brigand in a mail shirt and scarf with a drawn sword and a round shield, one boot up on a fallen milestone. Accent colour: dark Prussian blue, exactly #294f73, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
-   },
-   "file": "atlas/cards/dungeon/bandits/08-brigand.json"
   },
   {
    "id": "h-C5-false-floor",
@@ -2736,6 +2702,10 @@
    "suit": "D",
    "faction": "Vermin",
    "rank": "2",
+   "ranks": [
+    "2",
+    "4"
+   ],
    "value": 2,
    "band": "hazard",
    "type": "Vermin",
@@ -2756,6 +2726,36 @@
    },
    "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal.",
    "file": "atlas/cards/dungeon/vermin/02-05-rat-swarm.json"
+  },
+  {
+   "id": "d-D2-5-roach-tide",
+   "name": "Roach Tide",
+   "deck": "dungeon",
+   "suit": "D",
+   "faction": "Vermin",
+   "rank": "2",
+   "ranks": [
+    "2",
+    "4"
+   ],
+   "value": 2,
+   "band": "hazard",
+   "type": "Vermin",
+   "stock": false,
+   "answeredBy": "Mage",
+   "rules": "Pack.",
+   "prize": "Gold equal to its value.",
+   "flavour": "Turn the stone over and the floor leaves.",
+   "status": "provisional",
+   "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+   "art": {
+    "subject": "a glistening carpet of roaches pouring out from under a lifted flagstone",
+    "image": "atlas/art/dungeon/vermin/02-05-roach-tide.png",
+    "hasImage": true,
+    "thumb": "art/dungeon/vermin/02-05-roach-tide.jpg",
+    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it. Subject: a glistening carpet of roaches pouring out from under a lifted flagstone. Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
+   },
+   "file": "atlas/cards/dungeon/vermin/02-05-roach-tide.json"
   },
   {
    "id": "h-D1-hex",
@@ -2818,32 +2818,6 @@
    "file": "atlas/cards/hazard/curses/03-binding-rune.json"
   },
   {
-   "id": "d-D4-roach-tide",
-   "name": "Roach Tide",
-   "deck": "dungeon",
-   "suit": "D",
-   "faction": "Vermin",
-   "rank": "4",
-   "value": 4,
-   "band": "hazard",
-   "type": "Vermin",
-   "stock": true,
-   "answeredBy": "Mage",
-   "rules": "Pack.",
-   "prize": "Gold equal to its value.",
-   "flavour": "Turn the stone over and the floor leaves.",
-   "status": "provisional",
-   "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Nish asked to keep this one for future cards. Its place at this rank is a proposal Nish has not confirmed.",
-   "art": {
-    "subject": "a glistening carpet of roaches pouring out from under a lifted flagstone",
-    "image": "atlas/art/dungeon/vermin/02-05-roach-tide.png",
-    "hasImage": true,
-    "thumb": "art/dungeon/vermin/02-05-roach-tide.jpg",
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it. Subject: a glistening carpet of roaches pouring out from under a lifted flagstone. Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
-   },
-   "file": "atlas/cards/dungeon/vermin/02-05-roach-tide.json"
-  },
-  {
    "id": "h-D4-whispers",
    "name": "Whispers",
    "deck": "dungeon",
@@ -2880,6 +2854,10 @@
    "suit": "D",
    "faction": "Vermin",
    "rank": "6",
+   "ranks": [
+    "6",
+    "8"
+   ],
    "value": 6,
    "band": "threat",
    "type": "Vermin",
@@ -2900,6 +2878,36 @@
    },
    "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal.",
    "file": "atlas/cards/dungeon/vermin/06-09-bat-cloud.json"
+  },
+  {
+   "id": "d-D6-9-locust-cloud",
+   "name": "Locust Cloud",
+   "deck": "dungeon",
+   "suit": "D",
+   "faction": "Vermin",
+   "rank": "6",
+   "ranks": [
+    "6",
+    "8"
+   ],
+   "value": 6,
+   "band": "threat",
+   "type": "Vermin",
+   "stock": false,
+   "answeredBy": "Mage",
+   "rules": "Pack.",
+   "prize": "Gold equal to its value.",
+   "flavour": "It eats the torchlight first.",
+   "status": "provisional",
+   "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+   "art": {
+    "subject": "a dense cloud of locusts stripping a hanging banner to threads",
+    "image": "atlas/art/dungeon/vermin/06-09-locust-cloud.png",
+    "hasImage": true,
+    "thumb": "art/dungeon/vermin/06-09-locust-cloud.jpg",
+    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. One creature or mechanism filling most of the frame, caught in the moment before it acts. Subject: a dense cloud of locusts stripping a hanging banner to threads. Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
+   },
+   "file": "atlas/cards/dungeon/vermin/06-09-locust-cloud.json"
   },
   {
    "id": "h-D2-darkness",
@@ -2930,32 +2938,6 @@
    "rank": "7",
    "artBand": "common",
    "file": "atlas/cards/hazard/curses/02-darkness.json"
-  },
-  {
-   "id": "d-D8-locust-cloud",
-   "name": "Locust Cloud",
-   "deck": "dungeon",
-   "suit": "D",
-   "faction": "Vermin",
-   "rank": "8",
-   "value": 8,
-   "band": "threat",
-   "type": "Vermin",
-   "stock": true,
-   "answeredBy": "Mage",
-   "rules": "Pack.",
-   "prize": "Gold equal to its value.",
-   "flavour": "It eats the torchlight first.",
-   "status": "provisional",
-   "basis": "Promoted from an alternate face on December 15 so every dungeon card has its own face and picture. Nish asked to keep this one for future cards. Its place at this rank is a proposal Nish has not confirmed.",
-   "art": {
-    "subject": "a dense cloud of locusts stripping a hanging banner to threads",
-    "image": "atlas/art/dungeon/vermin/06-09-locust-cloud.png",
-    "hasImage": true,
-    "thumb": "art/dungeon/vermin/06-09-locust-cloud.jpg",
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. One creature or mechanism filling most of the frame, caught in the moment before it acts. Subject: a dense cloud of locusts stripping a hanging banner to threads. Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
-   },
-   "file": "atlas/cards/dungeon/vermin/06-09-locust-cloud.json"
   },
   {
    "id": "h-D5-black-seal",
@@ -3212,6 +3194,10 @@
    "suit": "H",
    "faction": "Undead",
    "rank": "2",
+   "ranks": [
+    "2",
+    "4"
+   ],
    "value": 2,
    "band": "hazard",
    "type": "Undead",
@@ -3261,31 +3247,6 @@
    "rank": "3",
    "artBand": "common",
    "file": "atlas/cards/hazard/afflictions/01-rot.json"
-  },
-  {
-   "id": "d-H4-zombie",
-   "name": "Zombie",
-   "deck": "dungeon",
-   "suit": "H",
-   "faction": "Undead",
-   "rank": "4",
-   "value": 4,
-   "band": "hazard",
-   "type": "Undead",
-   "stock": true,
-   "answeredBy": "Cleric",
-   "rules": "Left unbeaten, it follows you into the next room.",
-   "prize": "Grave goods worth its value in gold.",
-   "flavour": "Slow, and in no hurry at all.",
-   "status": "provisional",
-   "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
-   "art": {
-    "subject": "a shambling corpse in a torn burial shroud with arms half raised and head lolling, dragging one foot",
-    "image": "atlas/art/dungeon/undead/04-zombie.png",
-    "hasImage": false,
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. A small find or hazard, seen close and low, as you would notice it by torchlight just before stepping on it. Subject: a shambling corpse in a torn burial shroud with arms half raised and head lolling, dragging one foot. Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
-   },
-   "file": "atlas/cards/dungeon/undead/04-zombie.json"
   },
   {
    "id": "h-H3-blight",
@@ -3354,6 +3315,10 @@
    "suit": "H",
    "faction": "Undead",
    "rank": "6",
+   "ranks": [
+    "6",
+    "8"
+   ],
    "value": 6,
    "band": "threat",
    "type": "Undead",
@@ -3403,31 +3368,6 @@
    "rank": "7",
    "artBand": "common",
    "file": "atlas/cards/hazard/afflictions/02-fever.json"
-  },
-  {
-   "id": "d-H8-wight",
-   "name": "Wight",
-   "deck": "dungeon",
-   "suit": "H",
-   "faction": "Undead",
-   "rank": "8",
-   "value": 8,
-   "band": "threat",
-   "type": "Undead",
-   "stock": true,
-   "answeredBy": "Cleric",
-   "rules": "An ally it wounds cannot be restored on this floor.",
-   "prize": "A grave ring worth 7 gold.",
-   "flavour": "It guards what it was buried with. That now includes you.",
-   "status": "provisional",
-   "basis": "New on December 15 so every dungeon card has its own face and picture. The name and rule are proposals Nish has not seen.",
-   "art": {
-    "subject": "a gaunt long-haired dead warrior in corroded mail rising from a stone coffin with a pitted sword",
-    "image": "atlas/art/dungeon/undead/08-wight.png",
-    "hasImage": false,
-    "prompt": "Future medieval card illustration: medieval imagery remixed as contemporary graphic design. The subject is drawn like a figure from an illuminated manuscript, flat and stylised with firm contour, then laid out like a modern poster or fashion editorial: bold cropping, large flat colour fields, hard geometric shapes, strong asymmetry and generous empty space. One dominant subject and one large simple geometric field carry the composition. Leave roughly one third of the picture as uninterrupted quiet negative space; do not fill it with symbols. Create asymmetry through the crop and surrounding fields while respecting the subject placement for its rank band. Gritty print texture: restrained photocopy grain, rough halftone dots, worn ink, slight misregistration and scuffed paper, with clear silhouettes and readable flat fields. The setting is purely medieval sword and sorcery. Use at most one or two medieval motifs as subordinate graphic elements, chosen to suit this subject. An illuminated vine or ruled border may appear only as a short interrupted fragment along one edge, not a continuous ornamental column. A single tiny odd marginalia creature is optional only when there is room. Use chainmail texture only on actual armour. Do not repeat a checklist of suns, moons, eyes, hands, keys, swords and arches. A pointed arch is not the default background. Let the subject and empty geometric space dominate. The inverse of the player cards: a charcoal black ground (#11151a) with the subject predominantly in pale bone (#f1eadc), like a harsh photocopied negative of a manuscript image. Keep the subject silhouette clear with restrained grain. Any optional marginalia creature is small and sinister. Dark blue accent shapes should have clear bone separation where they meet the black ground. One creature or mechanism filling most of the frame, caught in the moment before it acts. Subject: a gaunt long-haired dead warrior in corroded mail rising from a stone coffin with a pitted sword. Accent colour: vermilion red, exactly #c8372b, the only chromatic ink besides black and bone. Use it for one restrained flat geometric field and at most one threat detail, keeping the bone subject clearly separate from the dark ground. No additional accent colours. Portrait card illustration, 5:7 aspect ratio. One clear subject with a strong silhouette that reads at thumbnail size. Reserve the upper-left 30 percent of the picture width by 32 percent of its height as uninterrupted flat deck ground: pale bone on player cards, charcoal black on dungeon cards. This is a mandatory empty number-and-suit zone. Keep all subjects, accent fields, border fragments, rays, spores, emblems and conspicuous texture outside it; large-figure rank bands do not override it. Keep the upper-right badge strip quiet as well. The layout will add crisp real typography later. Do not draw any numbers, letters or playing-card suit symbols in the illustration. No complete frame around the picture. No legible text, letters, numbers, captions, logos, signatures or watermarks. No full frame, continuous ornamental border, crowded iconography or decorative symbol wallpaper. No science fiction, modern machinery, modern technology or modern objects; simple medieval locks, hinges, springs and mechanical traps are allowed. No photorealism, 3D rendering, soft airbrushed gradients, painterly fantasy realism or anime styling. No sepia wash, purple, gold, yellow, green, cyan or bright electric blue. No colour beyond the black and bone neutrals and the single assigned accent. No gore."
-   },
-   "file": "atlas/cards/dungeon/undead/08-wight.json"
   },
   {
    "id": "h-H5-wasting",

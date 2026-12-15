@@ -18,6 +18,5 @@ Claude's ideas that Nish has not confirmed. Anything built on these is marked pr
 - **Hazard numbers** (health lost, values needed), which the Delve build may tune, and floors of three rooms with five allies dealt, which that build is trying.
 - **The hazard card look:** the dungeon's black ground plus one diagonal accent band, and never a creature or a person, so a hazard reads differently from a monster. A pinned-notice or stamped look when answered is another idea.
 - **A hazard's number is its bite if you leave it,** so the 9s are the nasty ones. The delve build may reword hazard rules to fit.
-- **The dungeon 4s and 8s** (December 15), so no two cards share a face: Giant Spider 4 and Troll 8 for Beasts, Ruffian 4 and Brigand 8 for Bandits, Roach Tide 4 and Locust Cloud 8 for Vermin, Zombie 4 and Wight 8 for Undead. Ruffian, Brigand, Zombie and Wight are new names.
 
 Back to [Home](Home.md).

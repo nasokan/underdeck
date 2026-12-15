@@ -16,14 +16,14 @@ Proposed bands: 2 to 5 items, 6 to 10 people, Jack to King heroes, Ace a legenda
 A slot can hold more than one face. The atlas has the stock 52 plus alternates, for example a Berserker in the Knight's slot.
 
 ## Dungeon deck
-One monster type per suit, all named by Nish. Every card has its own face; the 4s and 8s are proposals from December 15.
+One monster type per suit, all named by Nish. A low or mid monster covers two ranks.
 
 | Suit | Type | Weak to | Trait | Ladder |
 |---|---|---|---|---|
-| ♠ | Beasts | Fighters | Single big hitters | Wild Boar 2, Giant Spider 4, Dire Wolf 6, Troll 8, then Cave Bear, Basilisk, Manticore, Wyrm, The Elder Beast (not reviewed) |
-| ♣ | Bandits | Rogues | Face down | Petty Thief 2, Ruffian 4, Cutthroat 6, Brigand 8, Highwayman 10, Knave, Poisoner, Bandit King, The Robber Baron (approved) |
-| ♦ | Vermin | Mages | Pack | Rat Swarm 2, Roach Tide 4, Bat Cloud 6, Locust Cloud 8, Spider Brood 10, Imp Gang, The Brood Mother, The Rat King, The Plague (approved) |
-| ♥ | Undead | Clerics, whose heals and wards hurt them | Rise | Skeleton 2, Zombie 4, Ghoul 6, Wight 8, Wraith 10, Revenant, Banshee, Lich, Bone King (not reviewed) |
+| ♠ | Beasts | Fighters | Single big hitters | Wild Boar 2 and 4, Dire Wolf 6 and 8, then Cave Bear, Basilisk, Manticore, Wyrm, The Elder Beast (not reviewed) |
+| ♣ | Bandits | Rogues | Face down | Petty Thief 2 and 4, Cutthroat 6 and 8, Highwayman 10, Knave, Poisoner, Bandit King, The Robber Baron (approved) |
+| ♦ | Vermin | Mages | Pack | Rat Swarm 2 and 4, Bat Cloud 6 and 8, Spider Brood 10, Imp Gang, The Brood Mother, The Rat King, The Plague (approved) |
+| ♥ | Undead | Clerics, whose heals and wards hurt them | Rise | Skeleton 2 and 4, Ghoul 6 and 8, Wraith 10, Revenant, Banshee, Lich, Bone King (not reviewed) |
 
 Bandit rank names must not cross over with Rogue card names.
 You have your own health, starting at 20 (tentative). Party health, how cards are used up, and Jokers are open.
@@ -34,13 +34,11 @@ Since December 14 hazards are dungeon cards with a suit and number, so the dunge
 
 | Rank | ♠ Beasts and Barriers | ♣ Bandits and Traps | ♦ Vermin and Curses | ♥ Undead and Afflictions |
 |---|---|---|---|---|
-| 2 | Wild Boar | Petty Thief | Rat Swarm | Skeleton |
+| 2, 4 | Wild Boar | Petty Thief | Rat Swarm | Skeleton |
 | 3 | Portcullis | Tripwire | Hex | Rot |
-| 4 | Giant Spider | Ruffian | Roach Tide | Zombie |
 | 5 | Cave-in | Snare | Whispers | Blight |
-| 6 | Dire Wolf | Cutthroat | Bat Cloud | Ghoul |
+| 6, 8 | Dire Wolf | Cutthroat | Bat Cloud | Ghoul |
 | 7 | Barricade | Spike Pit | Darkness | Fever |
-| 8 | Troll | Brigand | Locust Cloud | Wight |
 | 9 | The Sealed Gate | The False Floor | The Black Seal | The Wasting |
 | 10 to Ace | unchanged | unchanged | unchanged | unchanged |
 

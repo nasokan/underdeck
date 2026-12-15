@@ -5,6 +5,10 @@
   "suit": "D",
   "faction": "Vermin",
   "rank": "2",
+  "ranks": [
+    "2",
+    "4"
+  ],
   "value": 2,
   "band": "hazard",
   "type": "Vermin",
