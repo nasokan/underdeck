@@ -1,12 +1,11 @@
 {
   "id": "h-C1-tripwire",
   "name": "Tripwire",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "C",
   "faction": "Traps",
-  "order": 1,
-  "value": 1,
-  "band": "common",
+  "value": 3,
+  "band": "hazard",
   "type": "Trap",
   "stock": true,
   "answeredBy": "Rogue",
@@ -16,8 +15,11 @@
   "flavour": "Ankle height, hair thin, already too late.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Rogue card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a taut wire stretched ankle-high across a corridor to a small bell and a wooden peg"
-  }
+  },
+  "kind": "hazard",
+  "rank": "3",
+  "artBand": "common"
 }

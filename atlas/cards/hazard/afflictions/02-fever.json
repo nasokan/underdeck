@@ -1,12 +1,11 @@
 {
   "id": "h-H2-fever",
   "name": "Fever",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "H",
   "faction": "Afflictions",
-  "order": 2,
-  "value": 2,
-  "band": "common",
+  "value": 7,
+  "band": "threat",
   "type": "Affliction",
   "stock": true,
   "answeredBy": "Cleric",
@@ -16,8 +15,11 @@
   "flavour": "It starts as a chill and a bad idea.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Cleric card cures it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Cleric card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a damp abandoned bedroll and a guttering lamp with wavering lines of heat above them"
-  }
+  },
+  "kind": "hazard",
+  "rank": "7",
+  "artBand": "common"
 }

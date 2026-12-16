@@ -1,0 +1,22 @@
+{
+  "id": "d-H8-wight",
+  "name": "Wight",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Undead",
+  "rank": "8",
+  "value": 8,
+  "band": "threat",
+  "type": "Undead",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "An ally it wounds cannot be restored on this floor.",
+  "prize": "A grave ring worth 7 gold.",
+  "flavour": "It guards what it was buried with. That now includes you.",
+  "status": "provisional",
+  "basis": "Nish approved this face for this slot on December 15, so every dungeon card has its own face and picture. The rule and prize are a first proposal.",
+  "art": {
+    "subject": "a gaunt long-haired dead warrior in corroded mail rising from a stone coffin with a pitted sword"
+  },
+  "nameStatus": "decided"
+}

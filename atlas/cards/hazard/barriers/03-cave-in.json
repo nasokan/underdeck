@@ -1,12 +1,11 @@
 {
   "id": "h-S3-cave-in",
   "name": "Cave-in",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "S",
   "faction": "Barriers",
-  "order": 3,
-  "value": 3,
-  "band": "common",
+  "value": 5,
+  "band": "hazard",
   "type": "Barrier",
   "stock": true,
   "answeredBy": "Fighter",
@@ -16,8 +15,11 @@
   "flavour": "The roof had been thinking about it for years.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Fighter card breaks it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Fighter card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a corridor choked with fallen boulders and splintered roof beams, dust hanging, a dented helmet at the edge of the rubble"
-  }
+  },
+  "kind": "hazard",
+  "rank": "5",
+  "artBand": "common"
 }

@@ -1,12 +1,11 @@
 {
   "id": "h-C3-snare",
   "name": "Snare",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "C",
   "faction": "Traps",
-  "order": 3,
-  "value": 3,
-  "band": "common",
+  "value": 5,
+  "band": "hazard",
   "type": "Trap",
   "stock": true,
   "answeredBy": "Rogue",
@@ -16,8 +15,11 @@
   "flavour": "It was set for something smaller. It will make do.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Rogue card answers it. The delve build may tune the numbers.",
   "art": {
     "subject": "a rope noose laid in a loop on the floor and tied up to a bent springy pole with a counterweight"
-  }
+  },
+  "kind": "hazard",
+  "rank": "5",
+  "artBand": "common"
 }

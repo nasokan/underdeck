@@ -1,0 +1,22 @@
+{
+  "id": "d-C4-looter",
+  "name": "Looter",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Bandits",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Bandit",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "Face down. Left unbeaten, takes one prize from the room.",
+  "prize": "Gold equal to its value.",
+  "flavour": "First to the bodies, last to the fight.",
+  "status": "provisional",
+  "basis": "Nish chose the name Looter (December 15), in place of Ruffian. The rule and prize are a first proposal.",
+  "art": {
+    "subject": "a hunched scavenger in a ragged hood crouched over a fallen soldier's gear, stuffing a boot and a dented helmet into a bulging sack"
+  },
+  "nameStatus": "decided"
+}
