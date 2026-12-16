@@ -5,7 +5,7 @@ import { randomSeed } from '../rng';
 import { wallSvg } from './wall';
 import {
   Ally, CLASS, DEFAULTS, Delve, FAMILY, MARK_HP, PRESTIGE, HAZARDS, HazKey, Hazard, KIND, Monster, NO_TRAINING, OMENS, Suit, TRAINING, TrainKey, Training, answer, answers, canHeal, canJoin, canWound, carryRoom, exitToll, fight, flip, floorOf,
-  hazardCost, healFor, heldBy, leftText, isItem, isPerson, leave, naming, newDelve, canLead, omenAt, powerOf, preview, rank, restorable, riseAt, settle, shielded, sits, standing, strength, tend, train, tricks, useItem, worthOf,
+  hazardCost, healFor, heldBy, leftText, isItem, isPerson, leave, setAside, comboOf, comboWith, woundRoom, naming, newDelve, canLead, omenAt, powerOf, preview, rank, restorable, riseAt, settle, shielded, sits, standing, strength, tend, train, tricks, useItem, worthOf,
 } from './rules';
 
 const CARDS = cardsJson as Record<string, { name: string; flavour: string }>;
@@ -165,7 +165,7 @@ function hint(): string {
       return `${allyName(a)} is an item and cannot fight alone. ${uses.length ? `${uses.join(', or ').replace(/^./, c => c.toUpperCase())}.` : 'There is nothing for it to do here.'}`;
     }
     const free = G.allies.filter(x => x !== a && canJoin(x, G, a) && !joins.includes(x.id));
-    const more = free.some(x => !isItem(x) || !G.cfg.wield) ? ' Tap a Fighter card to add it.' : free.length && !joins.some(j => { const o = G.allies.find(x => x.id === j); return !!o && isItem(o); }) ? ' Tap an item to carry it.' : '';
+    const more = free.some(x => canLead(x, G.cfg) || !G.cfg.wield) ? ' Tap a Fighter card to add it.' : free.length && !joins.some(j => { const o = G.allies.find(x => x.id === j); return !!o && isItem(o); }) ? ' Tap an item to carry it.' : '';
     const other = !tricks(G) ? '' : isItem(a) ? (a.suit === 'S' ? '' : ' Or use its trick below.') : a.suit === 'H' ? ' Or heal in place of fighting.' : '';
     const blow = '';
     const mine = hz.find(h => HAZARDS[h.key].kind === a.suit);
@@ -191,7 +191,7 @@ function actions(): string {
     const p = G.pending;
     return `<div class="trade">
       <button class="btn hurt" data-act="settle" data-take="damage"><b>Take ${p.gap} damage</b><span>${p.gap >= G.hp ? 'This would kill you' : `You go to ${G.hp - p.gap} health. ${esc(allyName(p.lead))} is spent as usual`}</span></button>
-      <button class="btn" data-act="settle" data-take="wound"><b>${esc(allyName(p.lead))} takes the blow</b><span>Wounded. Out for the rest of the delve</span></button>
+      <button class="btn" data-act="settle" data-take="wound"><b>${esc(allyName(p.lead))} takes the blow</b><span>Wounded. ${G.cfg.woundLimit ? `That makes ${G.wounded.length + 1} of ${G.cfg.woundLimit}. At ${G.cfg.woundLimit} the party breaks` : 'Out for the rest of the delve'}</span></button>
     </div>`;
   }
   const out: string[] = [];
@@ -207,13 +207,17 @@ function actions(): string {
       out.push(`<button class="btn" data-act="tend" data-what="restore"><b>Restore ${esc(allyName(w))}</b><span>Back with your spent cards</span></button>`);
     }
   }
+  if (a && G.cfg.keepHand && !heldBy(G, a)) out.push(`<button class="btn" data-act="aside"><b>Set ${esc(allyName(a))} aside</b><span>It joins your spent cards and you draw in its place next room</span></button>`);
   const known = G.monsters.filter(m => !m.hidden).reduce((n, m) => n + strength(G, m), 0) + hazardCost(G);
   const hidden = G.monsters.filter(m => m.hidden).length;
   const last = G.room >= G.cfg.rooms;
   const toll = exitToll(G);
   const danger = G.monsters.length > 0 || hazardCost(G) > 0;
-  const also = [toll.wounded.length ? `${toll.wounded.map(allyName).join(' and ')} would be wounded` : '', !last && toll.follows.length ? `${toll.follows.map(k => HAZARDS[k].name).join(' and ')} would follow you` : '', toll.goldLost ? `${toll.goldLost} gold stays behind the door` : ''].filter(Boolean).join('. ');
-  const quiet = last ? 'You made it out' : carryRoom(G) ? 'One unused card comes with you' : 'No card comes with you from this room';
+  const regroups = G.cfg.regroup && G.room % G.cfg.floorRooms !== 0 && G.monsters.length ? `${G.monsters.length === 1 ? 'What you leave' : 'Those you leave'} will wait with the Ace` : '';
+  const breaks = toll.wounded.length && woundRoom(G) <= toll.wounded.length ? 'The party would break' : '';
+  const also = [regroups, toll.wounded.length ? `${toll.wounded.map(allyName).join(' and ')} would be wounded` : '', breaks, !last && toll.follows.length ? `${toll.follows.map(k => HAZARDS[k].name).join(' and ')} would follow you` : '', toll.goldLost ? `${toll.goldLost} gold stays behind the door` : ''].filter(Boolean).join('. ');
+  const stays = G.allies.filter(x => !heldBy(G, x)).length;
+  const quiet = last ? 'You made it out' : !carryRoom(G) ? 'No card comes with you from this room' : G.cfg.keepHand ? (stays ? `You keep ${stays === 1 ? 'your card' : `your ${stays} cards`} and draw back to ${G.cfg.alliesPerRoom}` : `You draw ${G.cfg.alliesPerRoom} new cards`) : 'One unused card comes with you';
   const cost = (danger ? `Leaving now costs you ${known} health${hidden ? ` plus ${hidden > 1 ? `${hidden} hidden cards` : 'a hidden card'}` : ''}${known >= G.hp ? '. This would kill you' : ''}` : quiet) + (also ? `. ${also}` : '');
   const warn = danger || !!also;
   if (danger && G.slips > 0) out.push(`<button class="btn" data-act="slip"><b>Slip away</b><span>Leave and lose no health. ${G.slips} left this delve</span></button>`);
@@ -280,9 +284,9 @@ function rules(): string {
     <ol>
       <li>The dungeon is a full deck of 52 and you face every card of it. Your party is a full deck too. There are four floors: ${boss} rooms of four dungeon cards, then an Ace alone to close the floor. Low cards come first and the court cards wait at the bottom.</li>
       <li>Each room deals you ${G.cfg.alliesPerRoom} cards. Tap a character (6 to King), then tap a monster. If your number meets the monster's, the monster is beaten.</li>
-      <li>If you fall short, you choose: take the gap as damage, or the character takes the blow and is wounded for the rest of the delve.</li>
-      <li>A monster still standing when you leave hits you for its full number.</li>
-      <li>One unused card comes with you. When your deck runs out, your spent cards come back. Wounded cards do not.</li>
+      <li>If you fall short, you choose: take the gap as damage, or the character takes the blow and is wounded. ${G.cfg.woundLimit ? `At ${G.cfg.woundLimit} wounded cards the party breaks and the delve is over. A Cleric who restores a card frees a place.` : ''}</li>
+      <li>A monster still standing when you leave hits you for its full number${G.cfg.regroup ? ', and then goes to wait with the Ace that closes the floor. You face it again there' : ''}.</li>
+      <li>${G.cfg.keepHand ? `Cards you do not play stay in your hand, and you draw back up to ${G.cfg.alliesPerRoom} in the next room. Tap a card and set it aside if you would sooner draw a new one.` : 'One unused card comes with you.'} When your deck runs out, your spent cards come back. Wounded cards do not.</li>
     </ol>
     <h3>Items need a character</h3>
     <p>The 2 to 5 and the Ace of each suit are items. An item cannot fight alone. ${G.cfg.wield ? `Tap a character and then an item, and the character carries it into the fight and adds its number. One item a fight.` : ''} An item can also end a hazard of its own suit, or do the small trick written on it. If a character carrying an item falls short, the character can take the blow.</p>
@@ -377,10 +381,12 @@ function render() {
   const arches = Array.from({ length: G.cfg.rooms }, (_, i) => `<i class="${i + 1 < G.room || G.over === 'won' ? 'done' : i + 1 === G.room ? 'now' : ''}${i && i % G.cfg.floorRooms === 0 ? ' stair' : ''}${(i + 1) % G.cfg.floorRooms === 0 ? ' ace' : ''}"></i>`).join('');
   // Health is a row of mail rings. Rings lost on this turn break with a flash.
   const rings = Array.from({ length: G.maxHp }, (_, i) => `<i class="${i < G.hp ? '' : i < was ? 'lost now' : 'lost'}"></i>`).join('');
-  const wounded = G.wounded.length ? `<span class="warn" title="${esc(G.wounded.map(allyName).join(', '))}"><b>${G.wounded.length}</b> wounded</span>` : '<span><b>0</b> wounded</span>';
+  const lim = G.cfg.woundLimit ? ` of ${G.cfg.woundLimit}` : '';
+  const waitN = G.cfg.regroup && G.room % G.cfg.floorRooms !== 0 ? (G.waiting ?? []).length : 0;
+  const wounded = (G.wounded.length ? `<span class="warn" title="${esc(G.wounded.map(allyName).join(', '))}"><b>${G.wounded.length}</b>${lim} wounded</span>` : `<span><b>0</b>${lim} wounded</span>`) + (waitN ? `<span class="warn" title="${esc((G.waiting ?? []).map(monName).join(', '))}"><b>${waitN}</b> with the Ace</span>` : '');
   const head = `<header class="mast">
     <h1>The Delve</h1><span class="rank-tag">${G.cfg.tier ? `Prestige ${G.cfg.tier}` : '52 against 52'}</span>
-    <div class="where"><span class="arches" aria-hidden="true">${arches}</span><span>Floor ${floorOf(G)}, ${G.room % G.cfg.floorRooms === 0 ? 'the Ace' : `room ${((G.room - 1) % G.cfg.floorRooms) + 1} of ${G.cfg.floorRooms - 1}`}</span></div>
+    <div class="where"><span class="arches" aria-hidden="true">${arches}</span><span>Floor ${floorOf(G)}, ${G.room % G.cfg.floorRooms === 0 ? (G.monsters.length > 1 ? 'the Ace and those you left' : 'the Ace') : `room ${((G.room - 1) % G.cfg.floorRooms) + 1} of ${G.cfg.floorRooms - 1}`}</span></div>
     <div class="tools"><button class="link" data-act="count">Decks</button><button class="link" data-act="train">Training</button><button class="link" data-act="rules">Rules</button><button class="link" data-act="abandon">${abandon ? 'Tap again to restart' : 'New delve'}</button></div>
   </header>
   <div class="life${G.hp < was ? ' hit' : ''}">
@@ -411,7 +417,9 @@ function render() {
 const clearSel = () => { lead = null; joins = []; item = null; };
 const save = () => store.set(SAVE, JSON.stringify(G));
 const saveMeta = () => store.set(META, JSON.stringify(meta));
-function start(seed: string, tier = meta.tier) { G = newDelve(seed, { tier, health: DEFAULTS.health + MARK_HP * meta.cleared }, meta.training); clearSel(); abandon = false; lastHp = G.hp; save(); }
+/** Rules under test are switched on by a key in the browser's storage, never by default. */
+const trial = () => { const t = store.get('underdeck-fulldelve-trial') ?? ''; return { pairs: t.includes('pairs') ? 1 : 0, runs: t.includes('runs') ? 1 : 0 }; };
+function start(seed: string, tier = meta.tier) { G = newDelve(seed, { tier, health: DEFAULTS.health + MARK_HP * meta.cleared, ...trial() }, meta.training); clearSel(); abandon = false; lastHp = G.hp; save(); }
 /** Gold earned so far is banked at each flight of stairs and when the delve ends. */
 function bank() {
   const g = G as Delve & { banked?: number };
@@ -429,6 +437,10 @@ function tapAlly(id: number) {
   if (joins.includes(id)) { joins = joins.filter(j => j !== id); return; }
   item = null;
   const l = G.allies.find(x => x.id === lead);
+  const js = joins.map(j => G.allies.find(x => x.id === j)).filter((x): x is Ally => !!x);
+  if (l && comboWith(G, a, l, js.filter(j => comboWith(G, j, l, [])))) { // a pair or a run in the making (rules under test)
+    if (!comboOf(G, l, [...js, a]) && !(G.cfg.runs && js.length < 1 && a.suit === l.suit)) { /* not a combo yet and not a first step of a run: fall through */ } else { joins.push(id); return; }
+  }
   if (l && a.suit === 'S' && !canJoin(a, G, l) && sits(G, 'gate')) { joins.push(id); return; } // a second Fighter for the Sealed Gate
   if (l && canJoin(a, G, l)) {
     // One character carries one item: a second item takes the first one's place.
@@ -455,7 +467,11 @@ function tapMon(id: number) {
   if (!canLead(a, G.cfg)) { nudge = `${allyName(a)} is an item and cannot fight alone. Tap a character to carry it, then the monster.`; return; }
   if (m.hidden && a.suit === 'C' && isPerson(a) && flip(G, a.id, m.id)) return; // the Rogue stays picked and can still fight
   fight(G, a.id, m.id, joins);
-  if (G.pending && !canWound(G)) settle(G, 'damage'); // an item cannot take the blow, so there is no choice to offer
+  const pend = G.pending as { lead: Ally; gap: number } | null;
+  if (pend && !canWound(G)) { // no choice to offer: an item cannot take the blow, and one more wound would break the party
+    if (isPerson(pend.lead)) nudge = `${allyName(pend.lead)} fell ${pend.gap} short and you took it. One more wounded card would break the party.`;
+    settle(G, 'damage');
+  }
   clearSel();
 }
 
@@ -480,11 +496,12 @@ function onClick(e: Event) {
   if (act === 'close') { if (e.target !== t) return; modal = null; }
   else if (act === 'train') modal = 'train';
   else if (act === 'count') modal = 'count';
+  else if (act === 'aside') { if (lead !== null) setAside(G, lead); clearSel(); }
   else if (act === 'close-x') modal = null;
   else if (act === 'buy') { const k = t.dataset.key as TrainKey, price = TRAINING[k].cost[meta.training[k]]; if (price !== undefined && meta.gold >= price) { meta.gold -= price; meta.training[k]++; saveMeta(); if (!G.over) train(G, k); } }
   else if (act === 'wipe') { if (abandon) { meta = { gold: 0, training: { ...NO_TRAINING }, tier: 0, cleared: 0 }; saveMeta(); } else { abandon = true; render(); return; } }
   else if (act === 'hazard') tapHazard(t.dataset.key as HazKey);
-  else if (act === 'slip') { const free = G.allies.filter(x => !heldBy(G, x)); leave(G, carryRoom(G) && free.length ? [...free].sort((x, y) => y.v - x.v)[0].id : null, true); clearSel(); }
+  else if (act === 'slip') { const free = G.allies.filter(x => !heldBy(G, x)); leave(G, G.cfg.keepHand ? null : carryRoom(G) && free.length ? [...free].sort((x, y) => y.v - x.v)[0].id : null, true); clearSel(); }
   else if (act === 'begin') { store.set(SEEN, '1'); modal = null; }
   else if (act === 'rules') modal = 'rules';
   else if (act === 'abandon') { if (abandon) start(randomSeed()); else abandon = true; render(); return; }
@@ -500,7 +517,8 @@ function onClick(e: Event) {
   else if (act === 'aim') { const id2 = lead; clearSel(); item = id2; }
   else if (act === 'leave') {
     const free = G.allies.filter(x => !heldBy(G, x));
-    if (free.length > 1 && G.room < G.cfg.rooms && carryRoom(G) > 0) modal = 'carry';
+    if (G.cfg.keepHand) { leave(G, null); clearSel(); }
+    else if (free.length > 1 && G.room < G.cfg.rooms && carryRoom(G) > 0) modal = 'carry';
     else { leave(G, free[0]?.id ?? null); clearSel(); }
   } else if (act === 'carry') { leave(G, id); clearSel(); modal = null; }
   abandon = false;

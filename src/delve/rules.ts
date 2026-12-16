@@ -104,6 +104,11 @@ export interface Cfg {
   full: number;            // 1: the whole 52 against the whole 52. Every dungeon card is dealt once and your party is your whole deck
   spread: number;          // full deck: how far ranks drift between floors. 0 deals strict bands (2 to 4, 5 to 7, 8 to 10, Jack to King)
   bossBonus: number[];     // full deck: what the Ace that closes each floor counts on top of 14
+  pairs: number;           // under test, off: two of your cards of one rank fight one monster together with their sum, whatever their class
+  runs: number;            // under test, off: three in a row in one suit, played together, fight every monster in the room with their sum
+  woundLimit: number;      // Nish: the party breaks when this many cards are wounded at once (0: no limit). A Cleric restoring one frees a place
+  regroup: number;         // Nish: 1, a monster left standing hits you and then waits with the floor's Ace
+  keepHand: number;        // Nish: 1, cards you do not play stay in your hand and you draw back up to alliesPerRoom
   goldDiv: number;         // gold is divided by this: the full deck has about three times the cards to beat, and training prices are unchanged
   aceLeads: number;        // 1: an Ace fights alone like a character and is not carried
   wieldMax: number;        // most items one character carries into a fight
@@ -116,7 +121,7 @@ export const DEFAULTS: Cfg = {
   packBonus: 1, beastBonus: 0, riseDivisor: 2, reshuffleCost: 0, mageCap: 99, healCap: 99,
   tiers: [3, 3], itemsLead: 0, carry: 1, itemsWound: 0,
   floorRooms: 4, hazardsByFloor: [0.34, 1, 1.3], hazardMax: 9, cardsByFloor: [4, 4, 4, 4], hazardBite: 1, hazardRanks: [[3], [3, 5], [5, 7, 9]], floorRest: 5, tier: 0, monsterBonus: 0, goldPct: 100,
-  full: 1, spread: 0, bossBonus: [0, 2, 4, 6], wield: 1, wieldMax: 1, aceLeads: 1, goldDiv: 3,
+  full: 1, spread: 0, bossBonus: [0, 2, 4, 6], wield: 1, wieldMax: 1, aceLeads: 1, goldDiv: 3, woundLimit: 5, regroup: 1, keepHand: 1, pairs: 0, runs: 0,
 };
 
 /** Prestige: winning at your highest tier opens the next. Each tier keeps every rule of the tiers below it and adds one. */
@@ -138,7 +143,7 @@ export function prestigeCfg(tier: number): Partial<Cfg> {
 export const MARK_HP = 1;
 
 /** The earlier Delve's shape (nine rooms, a 20-card party, items fight alone), kept so its rules stay tested. */
-export const CLASSIC: Partial<Cfg> = { full: 0, goldDiv: 1, wield: 0, itemsLead: 1, aceLeads: 0, alliesPerRoom: 5, rooms: 9, floorRooms: 3, monstersPerRoom: 3, hazardMax: 3, cardsByFloor: [3, 3, 4] };
+export const CLASSIC: Partial<Cfg> = { full: 0, goldDiv: 1, woundLimit: 0, regroup: 0, keepHand: 0, wield: 0, itemsLead: 1, aceLeads: 0, alliesPerRoom: 5, rooms: 9, floorRooms: 3, monstersPerRoom: 3, hazardMax: 3, cardsByFloor: [3, 3, 4] };
 
 export interface Pending { leadId: number; lead: Ally; gap: number }
 export interface Stats { dmg: Record<Suit, number>; wounds: number; healed: number; reshuffles: number; clean: number; rose: number; leftover: number; dealt?: number; idle?: number; idleItems?: number; idleRooms?: number; shortRooms?: number; cantLead?: number; answered?: number; endured?: number; hazardDmg?: number; slipped?: number; followed?: number }
@@ -155,6 +160,7 @@ export interface Delve {
   deck: Ally[]; discard: Ally[]; wounded: Ally[];
   dungeon: Monster[][];
   allies: Ally[]; monsters: Monster[];
+  waiting: Monster[];          // monsters left standing on this floor, regrouped with its Ace
   flipped: number[];           // Rogues who have used their flip this room
   pending: Pending | null;     // a fight fell short and waits on the trade
   over: null | 'won' | 'dead';
@@ -333,7 +339,7 @@ export function newDelve(seed: string, cfg: Partial<Cfg> = {}, training: Trainin
     seed, cfg: c, hp: maxHp, maxHp, room: 0, gold: 0,
     plan: hz.plan, hazards: [], trail: [], scarred: [], omens, training: { ...training }, slips: training.footwork,
     deck: shuffle(mkRng(seed, 'delve-deck'), buildParty(seed, c)), discard: [], wounded: [],
-    dungeon: whole ? whole.dungeon : buildDungeon(seed, c, hz.base), allies: [], monsters: [], flipped: [], pending: null,
+    dungeon: whole ? whole.dungeon : buildDungeon(seed, c, hz.base), allies: [], monsters: [], waiting: [], flipped: [], pending: null,
     over: null, cause: '', log: [], shuffles: 0,
     stats: { dmg: { S: 0, C: 0, D: 0, H: 0 }, wounds: 0, healed: 0, reshuffles: 0, clean: 0, rose: 0, leftover: 0 },
   };
@@ -352,6 +358,8 @@ function deal(g: Delve, carry: Ally[]) {
   g.room++;
   if (g.room > 1 && (g.room - 1) % g.cfg.floorRooms === 0 && g.cfg.floorRest) { const n = Math.min(g.cfg.floorRest, g.maxHp - g.hp); g.hp += n; if (n) g.log.push(`You rest on the stairs and heal ${n}.`); }
   g.monsters = g.dungeon[g.room - 1].map(m => ({ ...m }));
+  // Everything left standing on this floor is waiting with its Ace.
+  if (g.cfg.regroup && g.room % g.cfg.floorRooms === 0 && g.waiting?.length) { g.monsters.push(...g.waiting); g.log.push(`${g.waiting.length === 1 ? 'One monster you left behind stands' : `${g.waiting.length} monsters you left behind stand`} with the Ace.`); g.waiting = []; }
   // Hazards that followed you in come first, then the room's own, up to the most a room holds.
   const came = g.trail.map(key => ({ key, done: false, came: true } as Hazard));
   const fresh = (g.plan[g.room - 1] ?? []).filter(k => !g.trail.includes(k)).map(key => ({ key, done: false } as Hazard));
@@ -400,6 +408,7 @@ function wound(g: Delve, a: Ally, why: string) {
   g.wounded.push(a); g.stats.wounds++;
   if (sits(g, 'weeping')) g.scarred.push(a.id);
   g.log.push(why);
+  if (g.cfg.woundLimit && g.wounded.length >= g.cfg.woundLimit && !g.over) { g.over = 'dead'; g.cause = `The party broke in room ${g.room}: ${g.cfg.woundLimit} cards wounded.`; g.pending = null; }
 }
 /** A played card goes to the spent pile, unless a Spike Pit is waiting for the first card played. */
 function retire(g: Delve, a: Ally) {
@@ -416,6 +425,26 @@ export function targetsOf(g: Delve, lead: Ally, m: Monster): Monster[] {
 }
 
 export const canLead = (a: Ally, cfg?: Cfg) => isPerson(a) || !!cfg?.itemsLead || (!!cfg?.aceLeads && a.v === 14);
+/** A pair or a run among the cards sent into a fight, if those rules are on. Any class and any item can be part of one. */
+export function comboOf(g: Delve, lead: Ally, joins: Ally[]): 'pair' | 'run' | null {
+  if (g.cfg.pairs && joins.length === 1 && joins[0].v === lead.v) return 'pair';
+  if (g.cfg.runs && joins.length === 2) {
+    const c = [lead, ...joins].sort((a, b) => a.v - b.v);
+    if (c.every(x => x.suit === lead.suit) && c[1].v === c[0].v + 1 && c[2].v === c[1].v + 1) return 'run';
+  }
+  return null;
+}
+/** Whether tapping `a` could build toward a pair or a run with the cards already picked. */
+export function comboWith(g: Delve, a: Ally, lead: Ally, joins: Ally[]): boolean {
+  if (!canAct(g, a)) return false;
+  if (g.cfg.pairs && !joins.length && a.v === lead.v) return true;
+  if (g.cfg.runs && joins.length < 2 && a.suit === lead.suit && joins.every(j => j.suit === lead.suit)) {
+    const vs = [lead, ...joins, a].map(x => x.v).sort((x, y) => x - y);
+    return new Set(vs).size === vs.length && vs[vs.length - 1] - vs[0] <= 2;
+  }
+  return false;
+}
+
 /** Whether a card can add its number to a fight led by `lead`. A Fighter joins any fight. With `wield`, an item joins a fight led by a character, one item a fight. */
 export function canJoin(a: Ally, g?: Delve, lead?: Ally): boolean {
   if (g && !canAct(g, a)) return false;
@@ -428,11 +457,14 @@ export interface Preview { power: number; targets: { m: Monster; str: number | n
 /** What a fight would do. Strength and gap are null for a face-down Bandit: the player commits blind. */
 export function preview(g: Delve, leadId: number, monsterId: number, joinIds: number[]): Preview | null {
   const lead = ally(g, leadId), m = mon(g, monsterId);
-  if (!lead || !m || !canLead(lead, g.cfg) || !canAct(g, lead) || shielded(g, m)) return null;
-  const joins = [...new Set(joinIds)].map(id => ally(g, id)).filter((a): a is Ally => !!a && a !== lead && canJoin(a, g, lead));
-  if (!joinsOk(g, lead, joins)) return null;
+  if (!lead || !m || !canAct(g, lead) || shielded(g, m)) return null;
+  const all = [...new Set(joinIds)].map(id => ally(g, id)).filter((a): a is Ally => !!a && a !== lead && canAct(g, a));
+  const combo = comboOf(g, lead, all);
+  if (!combo && !canLead(lead, g.cfg)) return null;
+  const joins = combo ? all : all.filter(a => canJoin(a, g, lead));
+  if (!combo && !joinsOk(g, lead, joins)) return null;
   const power = powerOf(g, lead) + joins.reduce((n, a) => n + powerOf(g, a), 0);
-  const targets = targetsOf(g, lead, m).map(t => {
+  const targets = (combo === 'run' ? [m, ...g.monsters.filter(o => o !== m && !shielded(g, o))] : targetsOf(g, lead, m)).map(t => {
     const str = t.hidden ? null : strength(g, t);
     return { m: t, str, gap: str === null ? null : Math.max(0, str - power), rises: t.suit === 'H' && !t.risen && !(lead.suit === 'H' && tricks(g)) };
   });
@@ -443,11 +475,12 @@ export function preview(g: Delve, leadId: number, monsterId: number, joinIds: nu
 export function fight(g: Delve, leadId: number, monsterId: number, joinIds: number[] = []): boolean {
   if (!open(g)) return false;
   const lead = ally(g, leadId), m = mon(g, monsterId);
-  if (!lead || !m || !canLead(lead, g.cfg) || !canAct(g, lead) || shielded(g, m)) return false;
+  if (!lead || !m || !canAct(g, lead) || shielded(g, m)) return false;
   const joins = [...new Set(joinIds)].map(id => ally(g, id));
-  if (!joinsOk(g, lead, joins)) return false;
+  const combo = joins.every(a => a && a !== lead && canAct(g, a)) ? comboOf(g, lead, joins as Ally[]) : null;
+  if (!combo && (!canLead(lead, g.cfg) || !joinsOk(g, lead, joins))) return false;
   const power = powerOf(g, lead) + joins.reduce((n, a) => n + powerOf(g, a!), 0);
-  const targets = targetsOf(g, lead, m);
+  const targets = combo === 'run' ? [m, ...g.monsters.filter(o => o !== m && !shielded(g, o))] : targetsOf(g, lead, m);
   const strs = targets.map(t => strength(g, t)); // taken together, before any of them falls
   let gap = 0;
   const risen: Monster[] = [];
@@ -464,7 +497,7 @@ export function fight(g: Delve, leadId: number, monsterId: number, joinIds: numb
   g.monsters.push(...risen);
   g.stats.rose += risen.length;
   joins.forEach(a => spend(g, a!));
-  const names = targets.length > 1 ? `${targets.length} Vermin` : naming.mon(m);
+  const names = combo === 'run' ? `${targets.length === 1 ? naming.mon(m) : `all ${targets.length} monsters`} with a run` : targets.length > 1 ? `${targets.length} Vermin` : naming.mon(m);
   if (gap > 0) {
     g.allies = g.allies.filter(x => x !== lead);
     g.pending = { leadId: lead.id, lead, gap };
@@ -481,8 +514,10 @@ export function fight(g: Delve, leadId: number, monsterId: number, joinIds: numb
   return true;
 }
 
-/** Whether the pending ally may take the blow. An item cannot, unless the knob allows it. */
-export const canWound = (g: Delve) => !!g.pending && (isPerson(g.pending.lead) || !!g.cfg.itemsWound);
+/** Wounded places still free before the party breaks. */
+export const woundRoom = (g: Delve) => (g.cfg.woundLimit ? g.cfg.woundLimit - g.wounded.length : 99);
+/** Whether the pending ally may take the blow. An item cannot, and nobody takes the blow that would break the party. */
+export const canWound = (g: Delve) => !!g.pending && (isPerson(g.pending.lead) || !!g.cfg.itemsWound) && woundRoom(g) > 1;
 
 /** The trade Nish decided: take the gap as damage, or the ally takes the blow and is wounded for the delve. */
 export function settle(g: Delve, take: 'damage' | 'wound'): boolean {
@@ -626,6 +661,8 @@ export function leave(g: Delve, carryId: number | number[] | null = null, slip =
     hurt(g, strs[i], m, `Killed in room ${g.room} by ${naming.mon(m)}, left standing.`);
   });
   if (g.over) return true;
+  // Whatever still stands goes to wait with this floor's Ace, face up and as it is now. From the Ace's own room there is nowhere to go.
+  if (g.cfg.regroup && g.room % g.cfg.floorRooms !== 0) g.waiting = [...(g.waiting ?? []), ...g.monsters.map(m => ({ ...m, hidden: false, fog: false }))];
   g.monsters = [];
   const room = carryRoom(g);
   const toll = exitToll(g);
@@ -633,7 +670,8 @@ export function leave(g: Delve, carryId: number | number[] | null = null, slip =
   for (const a of toll.wounded) { g.allies = g.allies.filter(x => x !== a); wound(g, a, `${cap(naming.ally(a))} was left behind and is wounded.`); }
   g.trail = toll.follows;
   g.stats.followed = (g.stats.followed ?? 0) + toll.follows.length;
-  const ids = (carryId === null ? [] : Array.isArray(carryId) ? carryId : [carryId]).slice(0, room);
+  // With a kept hand every free card stays unless a list says which to keep.
+  const ids = (carryId === null ? (g.cfg.keepHand && room ? g.allies.map(a => a.id) : []) : Array.isArray(carryId) ? carryId : [carryId]).slice(0, room);
   const carry = ids.map(id => ally(g, id)).filter((a): a is Ally => !!a && !heldIds.includes(a.id));
   // Cards that sat out the whole room: neither played nor brought along.
   const idle = g.allies.filter(a => !carry.includes(a));
@@ -647,6 +685,17 @@ export function leave(g: Delve, carryId: number | number[] | null = null, slip =
   return true;
 }
 
+/** Set a card from your hand aside: it joins your spent cards and comes back when the deck turns over. Only with a kept hand, where it makes room to draw. */
+export function setAside(g: Delve, id: number): boolean {
+  if (!open(g) || !g.cfg.keepHand) return false;
+  const a = ally(g, id);
+  if (!a || !canAct(g, a)) return false;
+  g.allies = g.allies.filter(x => x !== a);
+  g.discard.push(a);
+  g.log.push(`${cap(naming.ally(a))} was set aside.`);
+  return true;
+}
+
 /** Training bought in the middle of a delve starts at once. */
 export function train(g: Delve, key: TrainKey): boolean {
   if (g.training[key] >= TRAINING[key].max) return false;
@@ -657,6 +706,6 @@ export function train(g: Delve, key: TrainKey): boolean {
 }
 
 /** How many unused cards may come along from this room. */
-export const carryRoom = (g: Delve) => (omenAt(g)?.key === 'toll' || sits(g, 'portcullis') || sits(g, 'falsefloor') ? 0 : g.cfg.carry);
+export const carryRoom = (g: Delve) => (omenAt(g)?.key === 'toll' || sits(g, 'portcullis') || sits(g, 'falsefloor') ? 0 : g.cfg.keepHand ? 99 : g.cfg.carry);
 
 export type { Rng };

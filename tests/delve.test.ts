@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Ally, CLASSIC, Delve, canJoin, isItem, Monster, HAZARDS, NO_TRAINING, PRESTIGE, prestigeCfg, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
+import { Ally, CLASSIC, Delve, canJoin, isItem, setAside, Monster, HAZARDS, NO_TRAINING, PRESTIGE, prestigeCfg, answer, fight, flip, hazardCost, leave, newDelve, preview, settle, strength, tend, useItem } from '../src/delve/rules';
 import { choose, playOut } from '../scripts/delve-policy';
 
 const A = (id: number, suit: Ally['suit'], v: number): Ally => ({ id, suit, v });
@@ -398,5 +398,59 @@ describe('card pictures', () => {
     }
     // a dealt hazard is named in the atlas as the dungeon card of its suit and rank
     for (const h of Object.values(HAZARDS)) if (h.v) expect(cards[`d-${h.kind}-${h.v}`].name).toBe(h.name);
+  });
+});
+
+describe('wound limit, regrouping and the kept hand', () => {
+  const room = (allies: Ally[], monsters: Monster[]) => { const g = newDelve('TEST'); g.allies = allies; g.monsters = monsters; g.flipped = []; g.hazards = []; g.omens = []; g.trail = []; return g; };
+
+  it('the party breaks at five wounded cards, and nobody may choose the wound that would break it', () => {
+    const g = room([A(1, 'C', 6), A(2, 'C', 7)], [M(101, 'S', 10, false), M(102, 'S', 10, false)]);
+    g.wounded = [A(60, 'S', 6), A(61, 'S', 7), A(62, 'S', 8)];
+    fight(g, 1, 101);
+    expect(settle(g, 'wound')).toBe(true);
+    expect(g.over).toBeNull();
+    fight(g, 2, 102);
+    expect(settle(g, 'wound')).toBe(false); // it would be the fifth
+    expect(settle(g, 'damage')).toBe(true);
+    expect(g.hp).toBe(17);
+    const h = room([A(1, 'H', 9)], []);
+    h.wounded = [A(60, 'S', 6), A(61, 'S', 7), A(62, 'S', 8), A(63, 'S', 9)];
+    expect(tend(h, 1, 'restore')).toBe(true); // a Cleric frees a place
+    expect(h.wounded).toHaveLength(3);
+  });
+
+  it('a forced fifth wound breaks the party', () => {
+    const g = room([A(1, 'C', 6), A(2, 'D', 7)], []);
+    g.wounded = [A(60, 'S', 6), A(61, 'S', 7), A(62, 'S', 8), A(63, 'S', 9)];
+    g.hazards = [{ key: 'cavein', done: false, held: 1 }];
+    leave(g);
+    expect(g.over).toBe('dead');
+    expect(g.cause).toMatch(/party broke/);
+  });
+
+  it('a monster left standing hits you and then waits with the floor Ace', () => {
+    const g = room([A(1, 'C', 9)], [M(101, 'S', 4, false), M(102, 'H', 3, false)]);
+    fight(g, 1, 101);
+    leave(g);
+    expect(g.hp).toBe(17);
+    expect(g.waiting.map(m => m.id)).toEqual([102]);
+    g.hp = 500; leave(g); leave(g); // rooms two and three, then the Ace
+    expect(g.room).toBe(4);
+    expect(g.monsters.some(m => m.id === 102)).toBe(true);
+    expect(g.monsters.some(m => m.v === 14)).toBe(true);
+    expect(g.waiting.filter(m => m.id === 102)).toHaveLength(0);
+  });
+
+  it('unplayed cards stay in the hand, the hand draws back to six, and a card can be set aside', () => {
+    const g = newDelve('K1');
+    g.monsters = []; g.hazards = []; g.omens = [];
+    const hand = g.allies.map(a => a.id);
+    expect(setAside(g, hand[0])).toBe(true);
+    expect(g.discard.map(a => a.id)).toContain(hand[0]);
+    leave(g);
+    expect(g.allies).toHaveLength(6);
+    for (const id of hand.slice(1)) expect(g.allies.map(a => a.id)).toContain(id);
+    expect(g.allies.map(a => a.id)).not.toContain(hand[0]);
   });
 });

@@ -10,6 +10,23 @@
 ## Every dungeon card has its own face (December 16)
 Nish approved eight new faces so no monster repeats: Giant Spider and Troll (4 and 8 of Beasts), Looter and Brigand (Bandits), Roach Tide and Locust Cloud (Vermin), Zombie and Wight (Undead). Names and pictures come from the atlas. In this game they are plain monsters of their type: the one-line rules the atlas gives them are a first pass Nish has not reviewed, so none is built and the balance numbers below are unchanged.
 
+## Wound limit, regrouping and the kept hand (December 16)
+Nish's answers to the playtest proposals: wound limit "sounds good"; forcing hazards no ("leave it to make hazards annoying"); carrying two items no; leftover monsters "should hit you and regroup with the floor's ace"; "yeah we can do the keep your hand draw to six". Built:
+- **Wound limit** (`woundLimit` 5). At five wounded cards the party breaks and the delve ends. A Cleric restoring a card frees a place. Claude's reading: the wound that would be the fifth is never offered (you take the gap); a wound a hazard forces can still be the fifth.
+- **Regroup** (`regroup` 1). A monster left standing hits you in full, then waits face up, as it is, with the Ace that closes the floor. Left standing in the Ace's own room it only hits.
+- **Kept hand** (`keepHand` 1). Cards you do not play stay; you draw back up to six. Portcullis, the False Floor and the Toll Gate now empty the hand. Claude's addition: any card can be **set aside** to the spent pile (`setAside`), because a kept hand clogged with items: the planner won 65% keeping items and 83% setting every unused item aside.
+
+| | Planner (400) | Careless (1,200) |
+|---|---|---|
+| Before these three | 76% | 6% |
+| **Now** | **83%** | **4.5%** |
+| Wound limit off | 51% in a short run (the planner over-wounds without the limit pricing) | 2% |
+| Kept hand off | 75% | 2% |
+
+Deaths are still on floor four. About 2.5 wounds a delve, so the limit of five is seldom hit by a careful player; it is what stops the free kills on the last floor.
+
+**Pairs and runs, under test, off by default** (`pairs`, `runs`; in the browser set the storage key `underdeck-fulldelve-trial` to `pairs,runs` and start a new delve). A pair is two cards of one rank fighting one monster with their sum, any class, items included. A run is three in a row in one suit fighting every monster in the room with their sum. Planner, 150 delves each: pairs 92%, runs 84%, both 95% (base 83%). Pairs are a plain power boost of about nine points; runs almost never come up because the planner does not hold cards for them. Not approved to ship. Trump and mirrors are not built.
+
 ## The rules as built
 | | The Delve (live) | 52 against 52 |
 |---|---|---|

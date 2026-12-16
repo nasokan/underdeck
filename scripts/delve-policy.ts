@@ -35,7 +35,7 @@ function view(g: Delve): Delve {
 function clone(g: Delve): Delve {
   return {
     ...g, allies: [...g.allies], monsters: g.monsters.map(m => ({ ...m })), wounded: [...g.wounded], discard: [...g.discard],
-    flipped: [...g.flipped], hazards: g.hazards.map(h => ({ ...h })), scarred: [...g.scarred], trail: [...g.trail], pending: g.pending ? { ...g.pending } : null, log: [], stats: { ...g.stats, dmg: { ...g.stats.dmg } },
+    flipped: [...g.flipped], waiting: [...(g.waiting ?? [])], hazards: g.hazards.map(h => ({ ...h })), scarred: [...g.scarred], trail: [...g.trail], pending: g.pending ? { ...g.pending } : null, log: [], stats: { ...g.stats, dmg: { ...g.stats.dmg } },
   };
 }
 
@@ -44,7 +44,10 @@ const subsets = <T>(a: T[]): T[][] => a.reduce<T[][]>((acc, x) => acc.concat(acc
 function carryOf(g: Delve): Ally[] {
   // Carry the cards most worth having next room: people over items, then value.
   const gone = exitToll(g).wounded;
-  return g.allies.filter(a => !heldBy(g, a) && !gone.includes(a)).sort((a, b) => worth(b) - worth(a)).slice(0, carryRoom(g));
+  const free = g.allies.filter(a => !heldBy(g, a) && !gone.includes(a)).sort((a, b) => worth(b) - worth(a));
+  // With a kept hand it holds on to its characters and sets every item it did not use aside to draw fresh cards.
+  if (g.cfg.keepHand) { return free.filter(a => canLead(a, g.cfg)).slice(0, carryRoom(g)); } // keeping no items at all won most often (83% against 65% keeping two)
+  return free.slice(0, carryRoom(g));
 }
 const worth = (a: Ally) => (isPerson(a) ? a.v : a.v === 14 ? 12 : a.v * 0.6);
 
@@ -58,9 +61,13 @@ function leaveScore(g: Delve, start: Delve, slip = false): number {
     + (g.room < g.cfg.rooms ? toll.follows.length * 3 : 0) + toll.goldLost * 0.01;
   const restored = start.wounded.filter(w => !g.wounded.includes(w)).reduce((n, w) => n + 0.45 * w.v * left, 0);
   const c = carryOf(g);
+  // Each wounded place used is dearer than the last, and monsters sent to the Ace must be faced again.
+  const slots = g.cfg.woundLimit ? [...g.wounded, ...toll.wounded].length : 0;
+  const crowd = g.cfg.woundLimit ? (slots >= g.cfg.woundLimit ? 1e6 : slots * slots * 0.8) - start.wounded.length * start.wounded.length * 0.8 : 0;
+  const later = g.cfg.regroup && g.room % g.cfg.floorRooms !== 0 ? g.monsters.reduce((n, m) => n + strength(g, m), 0) * 0.5 : 0;
   // Health is worth a little more when low, so the bot heals before it is desperate.
   const safety = hp >= 10 ? 0 : -(10 - hp) * 0.6;
-  return hp + safety - wounds + restored + (g.room < g.cfg.rooms ? c.reduce((n, a) => n + worth(a), 0) * 0.25 : 0) + g.gold * 0.01;
+  return hp + safety - crowd - later - wounds + restored + (g.room < g.cfg.rooms ? c.reduce((n, a) => n + worth(a), 0) * 0.25 : 0) + g.gold * 0.01;
 }
 
 function moves(g: Delve): Act[] {
@@ -83,6 +90,17 @@ function moves(g: Delve): Act[] {
         out.push({ t: 'fight', lead: lead.id, mon: m.id, joins: js.map(j => j.id) });
       }
     }
+  }
+  // Pairs and runs, when those rules are on.
+  const hand = g.allies.filter(a => canAct(g, a)), open = g.monsters.filter(m => !shielded(g, m));
+  if (g.cfg.pairs) for (let i = 0; i < hand.length; i++) for (let j = i + 1; j < hand.length; j++) if (hand[i].v === hand[j].v) {
+    const [l, o] = isPerson(hand[i]) || !isPerson(hand[j]) ? [hand[i], hand[j]] : [hand[j], hand[i]];
+    for (const m of open) out.push({ t: 'fight', lead: l.id, mon: m.id, joins: [o.id] });
+    if (isPerson(l) && isPerson(o) && l.suit !== o.suit) for (const m of open) out.push({ t: 'fight', lead: o.id, mon: m.id, joins: [l.id] }); // the other class leads
+  }
+  if (g.cfg.runs && open.length) for (const a of hand) {
+    const b = hand.find(x => x.suit === a.suit && x.v === a.v + 1), c = hand.find(x => x.suit === a.suit && x.v === a.v + 2);
+    if (b && c) for (const l of [a, b, c]) if (isPerson(l) || l === a) out.push({ t: 'fight', lead: l.id, mon: open[0].id, joins: [a, b, c].filter(x => x !== l).map(x => x.id) });
   }
   for (const h of standing(g)) {
     const mine = g.allies.filter(a => a.suit === HAZARDS[h.key].kind && canAct(g, a)).sort((a, b) => a.v - b.v);
