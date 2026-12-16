@@ -7,6 +7,9 @@
 - "lets have the hazard cards appear in the same row as the others. Its like each room in a dungeon has some hazards and some monsters you need to tackle with your party."
 - "to make it harder let's not let the low card items attack anymore unless used by a character suit?? Maybe they still serve a purpose against hazards though?"
 
+## Every dungeon card has its own face (December 16)
+Nish approved eight new faces so no monster repeats: Giant Spider and Troll (4 and 8 of Beasts), Looter and Brigand (Bandits), Roach Tide and Locust Cloud (Vermin), Zombie and Wight (Undead). Names and pictures come from the atlas. In this game they are plain monsters of their type: the one-line rules the atlas gives them are a first pass Nish has not reviewed, so none is built and the balance numbers below are unchanged.
+
 ## The rules as built
 | | The Delve (live) | 52 against 52 |
 |---|---|---|

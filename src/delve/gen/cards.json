@@ -212,32 +212,32 @@
   "flavour": "It does not turn. It was never going to turn."
  },
  "d-S-3": {
-  "name": "Wild Boar",
-  "flavour": "It does not turn. It was never going to turn."
+  "name": "Portcullis",
+  "flavour": "It came down fast and it is not going back up."
  },
  "d-S-4": {
-  "name": "Wild Boar",
-  "flavour": "It does not turn. It was never going to turn."
+  "name": "Giant Spider",
+  "flavour": "Patient in a way warm things are not."
  },
  "d-S-5": {
-  "name": "Wild Boar",
-  "flavour": "It does not turn. It was never going to turn."
+  "name": "Cave-in",
+  "flavour": "The roof had been thinking about it for years."
  },
  "d-S-6": {
   "name": "Dire Wolf",
   "flavour": "Hunger with a good memory."
  },
  "d-S-7": {
-  "name": "Dire Wolf",
-  "flavour": "Hunger with a good memory."
+  "name": "Barricade",
+  "flavour": "Somebody on the other side did not want company."
  },
  "d-S-8": {
-  "name": "Dire Wolf",
-  "flavour": "Hunger with a good memory."
+  "name": "Troll",
+  "flavour": "Hit it again. Then again. Then run."
  },
  "d-S-9": {
-  "name": "Dire Wolf",
-  "flavour": "Hunger with a good memory."
+  "name": "The Sealed Gate",
+  "flavour": "It was shut by people who meant it."
  },
  "d-S-10": {
   "name": "Cave Bear",
@@ -264,32 +264,32 @@
   "flavour": "Fast hands, slow wits."
  },
  "d-C-3": {
-  "name": "Petty Thief",
-  "flavour": "Fast hands, slow wits."
+  "name": "Tripwire",
+  "flavour": "Ankle height, hair thin, already too late."
  },
  "d-C-4": {
-  "name": "Petty Thief",
-  "flavour": "Fast hands, slow wits."
+  "name": "Looter",
+  "flavour": "First to the bodies, last to the fight."
  },
  "d-C-5": {
-  "name": "Petty Thief",
-  "flavour": "Fast hands, slow wits."
+  "name": "Snare",
+  "flavour": "It was set for something smaller. It will make do."
  },
  "d-C-6": {
   "name": "Cutthroat",
   "flavour": "Smiles first. That is the warning."
  },
  "d-C-7": {
-  "name": "Cutthroat",
-  "flavour": "Smiles first. That is the warning."
+  "name": "Spike Pit",
+  "flavour": "The floor was only ever a suggestion."
  },
  "d-C-8": {
-  "name": "Cutthroat",
-  "flavour": "Smiles first. That is the warning."
+  "name": "Brigand",
+  "flavour": "The road is his, and so is whatever comes down it."
  },
  "d-C-9": {
-  "name": "Cutthroat",
-  "flavour": "Smiles first. That is the warning."
+  "name": "The False Floor",
+  "flavour": "Solid all the way across, right up until it is not."
  },
  "d-C-10": {
   "name": "Highwayman",
@@ -316,32 +316,32 @@
   "flavour": "You smell it before you see it."
  },
  "d-D-3": {
-  "name": "Rat Swarm",
-  "flavour": "You smell it before you see it."
+  "name": "Hex",
+  "flavour": "Somebody down here knows your name."
  },
  "d-D-4": {
-  "name": "Rat Swarm",
-  "flavour": "You smell it before you see it."
+  "name": "Roach Tide",
+  "flavour": "Turn the stone over and the floor leaves."
  },
  "d-D-5": {
-  "name": "Rat Swarm",
-  "flavour": "You smell it before you see it."
+  "name": "Whispers",
+  "flavour": "It only says what your best already suspects."
  },
  "d-D-6": {
   "name": "Bat Cloud",
   "flavour": "The ceiling takes offence all at once."
  },
  "d-D-7": {
-  "name": "Bat Cloud",
-  "flavour": "The ceiling takes offence all at once."
+  "name": "Darkness",
+  "flavour": "The torch did not go out. It was put out."
  },
  "d-D-8": {
-  "name": "Bat Cloud",
-  "flavour": "The ceiling takes offence all at once."
+  "name": "Locust Cloud",
+  "flavour": "It eats the torchlight first."
  },
  "d-D-9": {
-  "name": "Bat Cloud",
-  "flavour": "The ceiling takes offence all at once."
+  "name": "The Black Seal",
+  "flavour": "Whatever it closes, it closes completely."
  },
  "d-D-10": {
   "name": "Spider Brood",
@@ -368,32 +368,32 @@
   "flavour": "It lies down between rooms out of habit."
  },
  "d-H-3": {
-  "name": "Skeleton",
-  "flavour": "It lies down between rooms out of habit."
+  "name": "Rot",
+  "flavour": "The bread went first. Then the bandages."
  },
  "d-H-4": {
-  "name": "Skeleton",
-  "flavour": "It lies down between rooms out of habit."
+  "name": "Zombie",
+  "flavour": "Slow, and in no hurry at all."
  },
  "d-H-5": {
-  "name": "Skeleton",
-  "flavour": "It lies down between rooms out of habit."
+  "name": "Blight",
+  "flavour": "Nothing grows here. Things get up instead."
  },
  "d-H-6": {
   "name": "Ghoul",
   "flavour": "It remembers being hungry and nothing else."
  },
  "d-H-7": {
-  "name": "Ghoul",
-  "flavour": "It remembers being hungry and nothing else."
+  "name": "Fever",
+  "flavour": "It starts as a chill and a bad idea."
  },
  "d-H-8": {
-  "name": "Ghoul",
-  "flavour": "It remembers being hungry and nothing else."
+  "name": "Wight",
+  "flavour": "It guards what it was buried with. That now includes you."
  },
  "d-H-9": {
-  "name": "Ghoul",
-  "flavour": "It remembers being hungry and nothing else."
+  "name": "The Wasting",
+  "flavour": "It takes a little, and then it takes the habit of taking."
  },
  "d-H-10": {
   "name": "Wraith",
