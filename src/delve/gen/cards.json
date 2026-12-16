@@ -211,33 +211,17 @@
   "name": "Wild Boar",
   "flavour": "It does not turn. It was never going to turn."
  },
- "d-S-3": {
-  "name": "Wild Boar",
-  "flavour": "It does not turn. It was never going to turn."
- },
  "d-S-4": {
-  "name": "Wild Boar",
-  "flavour": "It does not turn. It was never going to turn."
- },
- "d-S-5": {
-  "name": "Wild Boar",
-  "flavour": "It does not turn. It was never going to turn."
+  "name": "Giant Spider",
+  "flavour": "Patient in a way warm things are not."
  },
  "d-S-6": {
   "name": "Dire Wolf",
   "flavour": "Hunger with a good memory."
  },
- "d-S-7": {
-  "name": "Dire Wolf",
-  "flavour": "Hunger with a good memory."
- },
  "d-S-8": {
-  "name": "Dire Wolf",
-  "flavour": "Hunger with a good memory."
- },
- "d-S-9": {
-  "name": "Dire Wolf",
-  "flavour": "Hunger with a good memory."
+  "name": "Troll",
+  "flavour": "Hit it again. Then again. Then run."
  },
  "d-S-10": {
   "name": "Cave Bear",
@@ -263,33 +247,17 @@
   "name": "Petty Thief",
   "flavour": "Fast hands, slow wits."
  },
- "d-C-3": {
-  "name": "Petty Thief",
-  "flavour": "Fast hands, slow wits."
- },
  "d-C-4": {
-  "name": "Petty Thief",
-  "flavour": "Fast hands, slow wits."
- },
- "d-C-5": {
-  "name": "Petty Thief",
-  "flavour": "Fast hands, slow wits."
+  "name": "Looter",
+  "flavour": "First to the bodies, last to the fight."
  },
  "d-C-6": {
   "name": "Cutthroat",
   "flavour": "Smiles first. That is the warning."
  },
- "d-C-7": {
-  "name": "Cutthroat",
-  "flavour": "Smiles first. That is the warning."
- },
  "d-C-8": {
-  "name": "Cutthroat",
-  "flavour": "Smiles first. That is the warning."
- },
- "d-C-9": {
-  "name": "Cutthroat",
-  "flavour": "Smiles first. That is the warning."
+  "name": "Brigand",
+  "flavour": "The road is his, and so is whatever comes down it."
  },
  "d-C-10": {
   "name": "Highwayman",
@@ -315,33 +283,17 @@
   "name": "Rat Swarm",
   "flavour": "You smell it before you see it."
  },
- "d-D-3": {
-  "name": "Rat Swarm",
-  "flavour": "You smell it before you see it."
- },
  "d-D-4": {
-  "name": "Rat Swarm",
-  "flavour": "You smell it before you see it."
- },
- "d-D-5": {
-  "name": "Rat Swarm",
-  "flavour": "You smell it before you see it."
+  "name": "Roach Tide",
+  "flavour": "Turn the stone over and the floor leaves."
  },
  "d-D-6": {
   "name": "Bat Cloud",
   "flavour": "The ceiling takes offence all at once."
  },
- "d-D-7": {
-  "name": "Bat Cloud",
-  "flavour": "The ceiling takes offence all at once."
- },
  "d-D-8": {
-  "name": "Bat Cloud",
-  "flavour": "The ceiling takes offence all at once."
- },
- "d-D-9": {
-  "name": "Bat Cloud",
-  "flavour": "The ceiling takes offence all at once."
+  "name": "Locust Cloud",
+  "flavour": "It eats the torchlight first."
  },
  "d-D-10": {
   "name": "Spider Brood",
@@ -367,33 +319,17 @@
   "name": "Skeleton",
   "flavour": "It lies down between rooms out of habit."
  },
- "d-H-3": {
-  "name": "Skeleton",
-  "flavour": "It lies down between rooms out of habit."
- },
  "d-H-4": {
-  "name": "Skeleton",
-  "flavour": "It lies down between rooms out of habit."
- },
- "d-H-5": {
-  "name": "Skeleton",
-  "flavour": "It lies down between rooms out of habit."
+  "name": "Zombie",
+  "flavour": "Slow, and in no hurry at all."
  },
  "d-H-6": {
   "name": "Ghoul",
   "flavour": "It remembers being hungry and nothing else."
  },
- "d-H-7": {
-  "name": "Ghoul",
-  "flavour": "It remembers being hungry and nothing else."
- },
  "d-H-8": {
-  "name": "Ghoul",
-  "flavour": "It remembers being hungry and nothing else."
- },
- "d-H-9": {
-  "name": "Ghoul",
-  "flavour": "It remembers being hungry and nothing else."
+  "name": "Wight",
+  "flavour": "It guards what it was buried with. That now includes you."
  },
  "d-H-10": {
   "name": "Wraith",

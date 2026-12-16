@@ -8,13 +8,13 @@ from PIL import Image
 index = json.loads(Path('atlas/index.json').read_text())
 cards, art = {}, {}
 for c in index['cards']:
-    if c.get('stock') is False or c.get('shelved'):
-        continue
-    if c['deck'] == 'hazard':
-        # Hazards are keyed by family and place in it; their art appears here once the atlas has it.
+    if c['id'].startswith('h-'):
+        # Hazards keep their family and place in it as the key (h-S1 is the Barricade), whatever rank they hold in the deck.
         img = Path(c['art']['image']) if c['art'].get('hasImage') else None
         if img and img.exists():
-            art[f"h-{c['suit']}{c['order']}"] = str(img)
+            art[c['id'][:4]] = str(img)
+        continue
+    if c.get('stock') is False or c.get('shelved'):
         continue
     deck = 'p' if c['deck'] == 'player' else 'd'
     values = [{'J': 11, 'Q': 12, 'K': 13, 'A': 14}.get(r) or int(r) for r in c.get('ranks') or [c['rank']]]
