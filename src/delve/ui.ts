@@ -74,6 +74,9 @@ const hazArt = (k: HazKey) => { const d = HAZARDS[k]; return d.v ? `d-${d.kind}-
 /** The cards picked right now, lead first. */
 const picked = () => [lead, ...joins, item].filter((x): x is number => x !== null).map(id => G.allies.find(a => a.id === id)).filter((a): a is Ally => !!a);
 
+/** The corner always shows the card's rank as a deck prints it (J, Q, K, A). What the card counts for right now sits beside it on a small sticker: always for a court card or an Ace, and for a number card only when something has changed it. */
+const sticker = (word: string, now: number, face: number) => `<span class="pow${now > face ? ' up' : now < face ? ' down' : ''}"><i>${word}</i><b>${now}</b></span>`;
+
 function allyCard(a: Ally, extra = '', act = 'ally'): string {
   const held = G && !G.over && act === 'ally' ? heldBy(G, a) : undefined;
   const tag = held ? HELD[held.key] ?? 'Held' : a.id === lead ? (canLead(a, G.cfg) ? 'Leads' : 'Ready') : joins.includes(a.id) ? `${isItem(a) && G.cfg.wield ? 'Carried' : 'Joins'} +${powerOf(G, a)}` : a.id === item ? 'Ready' : '';
@@ -81,7 +84,7 @@ function allyCard(a: Ally, extra = '', act = 'ally'): string {
   return `<button class="card ally s-${a.suit}${cls}${artClass(`p-${a.suit}-${a.v}`)} ${extra}" data-act="${act}" data-id="${a.id}" aria-pressed="${tag && !held ? 'true' : 'false'}" aria-label="${esc(`${allyName(a)}, ${CLASS[a.suit]} ${rank(a.v)}. ${allyCaption(a)}`)}">
     <span class="art"><span class="big">${GLYPH[a.suit]}</span></span>
     <span class="idx"><b>${rank(a.v)}</b><i>${GLYPH[a.suit]}</i></span>
-    ${G && !G.over && powerOf(G, a) !== a.v && act === 'ally' ? `<span class="mod ${powerOf(G, a) > a.v ? 'up' : 'down'}">fights as ${powerOf(G, a)}</span>` : ''}
+    ${G && !G.over && act === 'ally' && (a.v >= 11 || powerOf(G, a) !== a.v) ? sticker('fights', powerOf(G, a), a.v) : ''}
     ${tag ? `<span class="tag">${tag}</span>` : ''}
     <span class="foot"><span class="nm">${esc(allyName(a))}</span><span class="cap">${allyCaption(a)}</span></span>
   </button>`;
@@ -101,7 +104,8 @@ function monCard(m: Monster, chip: string): string {
   if (shielded(G, m) && !chip) chip = '<span class="chip">Behind the Barricade</span>';
   return `<button class="card mon s-${m.suit}${m.risen ? ' risen' : ''}${shielded(G, m) ? ' walled' : ''}${artClass(`d-${m.suit}-${face}`)}" data-act="mon" data-id="${m.id}" aria-label="${esc(`${monName(m)}, counts ${s}. ${monCaption(m)}`)}">
     <span class="art"><span class="big">${KIND[m.suit][0]}</span></span>
-    <span class="idx"><b>${s}</b><i>${GLYPH[m.suit]}</i></span>
+    <span class="idx"><b>${rank(face)}</b><i>${GLYPH[m.suit]}</i></span>
+    ${face >= 11 || s !== face ? sticker('counts', s, face) : ''}
     ${chip}
     <span class="foot"><span class="nm">${esc(monName(m))}</span><span class="cap">${monCaption(m)}</span></span>
   </button>`;

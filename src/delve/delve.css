@@ -338,3 +338,14 @@ p { margin: 0; }
   .row.mons > .card, .row.mons > .slot { flex-shrink: 0; }
   .ledger { flex-wrap: wrap; }
 }
+
+/* The power sticker: a small paper label pressed on beside the rank, a little crooked, like a price tag. */
+.pow { position: absolute; left: 3cqw; top: 43cqw; rotate: -7deg; display: grid; justify-items: center; padding: 1.6cqw 4cqw 2.2cqw; color: var(--ink); line-height: 1; z-index: 1; isolation: isolate; }
+.pow::before { content: ''; position: absolute; inset: 0; background: var(--bone); border: max(1.5px, 1cqw) solid var(--ink); filter: url(#ink2); z-index: -1; }
+.pow i { font-style: normal; font-weight: 700; font-size: max(5.6cqw, 9px); }
+.pow b { font-family: var(--index); font-size: max(13cqw, 15px); letter-spacing: -.03em; }
+.mon .pow.up, .ally .pow.down { color: #fff; }
+.mon .pow.up::before, .ally .pow.down::before { background: var(--red); border-color: var(--bone); }
+.ally .pow.up { color: #fff; }
+.ally .pow.up::before { background: var(--blue); border-color: var(--bone); }
+.mon .pow.down::before { background: var(--mute); }
