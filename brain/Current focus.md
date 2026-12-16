@@ -1,6 +1,6 @@
 # Current focus
 
-Updated December 13, 2026.
+Updated December 15, 2026.
 
 Nish and Claude are in a question and answer design session on the dungeon, the most developed mode. It is aiming at three things:
 
@@ -10,7 +10,7 @@ Nish and Claude are in a question and answer design session on the dungeon, the 
 
 Also in motion: card art. An outside agent (Codex) makes the pictures from the atlas prompts. Its brief is [AGENTS.md](../AGENTS.md).
 
-Newest: a hazard deck of 20 cards is approved and in the atlas, waiting for art. The delve build is adding hazards, floors of three rooms and five allies dealt.
+Newest: every card in both decks now has its own face. Four new dungeon faces need pictures from Codex: Looter, Brigand, Zombie and Wight. A variant that deals all 52 dungeon cards once each ("52 against 52", draft pull request 14) is why repeats showed.
 
 Open questions with Nish:
 - Party health: is there any, beside your own 20?

@@ -1,14 +1,13 @@
 {
   "id": "h-C4-dart-wall",
   "name": "Dart Wall",
-  "deck": "hazard",
+  "deck": "dungeon",
   "suit": "C",
   "faction": "Traps",
-  "order": 4,
-  "value": 4,
-  "band": "common",
+  "value": 7,
+  "band": "threat",
   "type": "Trap",
-  "stock": true,
+  "stock": false,
   "answeredBy": "Rogue",
   "rules": "While it sits: Nothing. It waits. If you leave it: Lose 4 health.",
   "whileItSits": "Nothing. It waits.",
@@ -16,8 +15,11 @@
   "flavour": "The holes are the only warning, and they are small.",
   "status": "provisional",
   "nameStatus": "decided",
-  "basis": "Nish approved the hazard deck on December 13 (\"yeah this works lets build it\"). Barricade is Nish's own pick. Any Rogue card disarms it. The Delve build may tune the numbers.",
+  "basis": "Benched on December 14 as a swap face for later, like the roach card. Only four hazards fit each suit. Its rank here is a placeholder.",
   "art": {
     "subject": "a stone wall pierced by rows of small holes with a few darts caught in flight, one raised floor plate below"
-  }
+  },
+  "kind": "hazard",
+  "rank": "7",
+  "artBand": "common"
 }

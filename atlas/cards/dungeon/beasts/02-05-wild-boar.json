@@ -5,12 +5,6 @@
   "suit": "S",
   "faction": "Beasts",
   "rank": "2",
-  "ranks": [
-    "2",
-    "3",
-    "4",
-    "5"
-  ],
   "value": 2,
   "band": "hazard",
   "type": "Beast",
