@@ -1,0 +1,22 @@
+{
+  "id": "d-D5-mirror-of-doubts",
+  "name": "Mirror of Doubts",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "5",
+  "value": 5,
+  "band": "hazard",
+  "type": "Hex",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Left alone: your strongest ally cannot answer this room.",
+  "prize": "A shard. An item that scouts 2.",
+  "flavour": "It shows you as you fear you are.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a tall standing mirror in a carved frame, the reflection showing a slightly wrong empty room"
+  },
+  "shelved": true
+}

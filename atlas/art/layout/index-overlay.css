@@ -1,0 +1,54 @@
+/* Card-art integration proof. All lengths scale from the full card width. */
+.ud-card {
+  position: relative;
+  width: var(--card-width, 250px);
+  aspect-ratio: 5 / 7;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  --index-ground: #f1eadc;
+  --index-ink: var(--accent);
+  background: var(--index-ground);
+}
+.ud-card[data-deck="dungeon"] {
+  --index-ground: #11151a;
+  --index-ink: #f1eadc;
+}
+.ud-card > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ud-index-ground {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 0;
+  width: 30%;
+  height: 32%;
+  background: var(--index-ground);
+}
+.ud-index {
+  position: absolute;
+  z-index: 2;
+  left: 5cqw;
+  top: 5cqw;
+  width: 24cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--index-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.ud-rank { display: block; font-size: 20cqw; letter-spacing: -.035em; }
+.ud-suit { display: block; font-size: 18cqw; font-style: normal; font-variant-emoji: text; }
+.ud-index-guide {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto auto 0;
+  width: 30%;
+  height: 32%;
+  outline: 1px dashed var(--index-ink);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+body:has(#show-zones:checked) .ud-index-guide { display: block; }

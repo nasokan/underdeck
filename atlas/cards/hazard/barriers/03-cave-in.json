@@ -1,0 +1,25 @@
+{
+  "id": "h-S3-cave-in",
+  "name": "Cave-in",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Barriers",
+  "value": 5,
+  "band": "hazard",
+  "type": "Barrier",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "While it sits: One dealt ally is buried and cannot act. If you leave it: That ally is wounded.",
+  "whileItSits": "One dealt ally is buried and cannot act.",
+  "ifLeft": "That ally is wounded.",
+  "flavour": "The roof had been thinking about it for years.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Fighter card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "a corridor choked with fallen boulders and splintered roof beams, dust hanging, a dented helmet at the edge of the rubble"
+  },
+  "kind": "hazard",
+  "rank": "5",
+  "artBand": "common"
+}

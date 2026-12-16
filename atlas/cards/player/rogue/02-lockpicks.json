@@ -1,0 +1,25 @@
+{
+  "id": "p-C2-lockpicks",
+  "name": "Lockpicks",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "2",
+  "value": 2,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "fight"
+  ],
+  "rules": "Fights alone for 2. An item cannot take the blow: if it falls short, you take the gap.",
+  "flavour": "Six bent wires and a great deal of patience.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a leather roll of slender lockpicks and a tension bar, unrolled on a tabletop"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Play. Flip every face-down Bandit in the room."
+}

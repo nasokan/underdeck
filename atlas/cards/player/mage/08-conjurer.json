@@ -1,0 +1,24 @@
+{
+  "id": "p-D8-conjurer",
+  "name": "Conjurer",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "8",
+  "value": 8,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "burn"
+  ],
+  "rules": "Fights for 8. Burn. Calls up a helper that fights one monster for 4 this room.",
+  "flavour": "What he summons is real enough to bleed for him.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a robed conjurer with arms raised, a rough figure of smoke and stone forming from a circle at his feet"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

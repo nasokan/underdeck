@@ -1,0 +1,22 @@
+{
+  "id": "d-SK-bull-of-the-deep",
+  "name": "The Bull of the Deep",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "K",
+  "value": 13,
+  "band": "lord",
+  "type": "Lord of Beasts",
+  "stock": false,
+  "answeredBy": "Fighter",
+  "rules": "You cannot leave the room until he is answered.",
+  "prize": "A hero from your deck joins.",
+  "flavour": "He has never once been lost down here.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a towering bull-headed giant with a great double axe filling a stone corridor"
+  },
+  "shelved": true
+}

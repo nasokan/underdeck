@@ -1,0 +1,25 @@
+{
+  "id": "h-H2-fever",
+  "name": "Fever",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "value": 7,
+  "band": "threat",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "While it sits: Lose 1 health when the room ends. If you leave it: It follows you until cured.",
+  "whileItSits": "Lose 1 health when the room ends.",
+  "ifLeft": "It follows you until cured.",
+  "flavour": "It starts as a chill and a bad idea.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Cleric card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "a damp abandoned bedroll and a guttering lamp with wavering lines of heat above them"
+  },
+  "kind": "hazard",
+  "rank": "7",
+  "artBand": "common"
+}

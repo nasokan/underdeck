@@ -1,0 +1,24 @@
+{
+  "id": "p-H3-holy-water",
+  "name": "Holy Water",
+  "deck": "player",
+  "suit": "H",
+  "faction": "Cleric",
+  "rank": "3",
+  "value": 3,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "fight"
+  ],
+  "rules": "Fights alone for 3. An item cannot take the blow: if it falls short, you take the gap.",
+  "flavour": "Blessed at dawn, needed by dusk.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a small stoppered glass flask of clear water with a plain cord, standing in a shaft of light"
+  },
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Play. An Undead counts 6 less this room, or any other monster 3 less."
+}

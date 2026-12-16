@@ -1,0 +1,22 @@
+{
+  "id": "d-H5-restless-bones",
+  "name": "Restless Bones",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "5",
+  "value": 5,
+  "band": "hazard",
+  "type": "Affliction",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "3 harm. Rises again next room unless a Cleric answered it.",
+  "prize": "Grave goods worth 4 gold.",
+  "flavour": "It lies down between rooms out of habit.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a skeleton in rotted mail pulling itself up from a shallow grave with a rusted sword"
+  },
+  "shelved": true
+}

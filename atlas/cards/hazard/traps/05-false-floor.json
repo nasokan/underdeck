@@ -1,0 +1,25 @@
+{
+  "id": "h-C5-false-floor",
+  "name": "The False Floor",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps",
+  "value": 9,
+  "band": "threat",
+  "type": "Trap",
+  "stock": true,
+  "answeredBy": "Rogue",
+  "rules": "While it sits: Nothing. It waits. If you leave it: Lose the ally you carry over.",
+  "whileItSits": "Nothing. It waits.",
+  "ifLeft": "Lose the ally you carry over.",
+  "flavour": "Solid all the way across, right up until it is not.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Rogue card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "a floor of flagstones tilting open on a hidden hinge over a black drop, one loose stone falling"
+  },
+  "kind": "hazard",
+  "rank": "9",
+  "artBand": "rare"
+}

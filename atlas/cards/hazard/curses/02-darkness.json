@@ -1,0 +1,25 @@
+{
+  "id": "h-D2-darkness",
+  "name": "Darkness",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Curses",
+  "value": 7,
+  "band": "threat",
+  "type": "Curse",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "While it sits: Monsters are face down. If you leave it: The next room starts face down.",
+  "whileItSits": "Monsters are face down.",
+  "ifLeft": "The next room starts face down.",
+  "flavour": "The torch did not go out. It was put out.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Mage card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "a snuffed torch in a wall bracket trailing smoke, the corridor beyond it swallowed in solid black"
+  },
+  "kind": "hazard",
+  "rank": "7",
+  "artBand": "common"
+}

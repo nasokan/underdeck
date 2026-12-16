@@ -1,0 +1,24 @@
+{
+  "id": "p-SQ-marshal",
+  "name": "The Marshal",
+  "deck": "player",
+  "suit": "S",
+  "faction": "Fighter",
+  "rank": "Q",
+  "value": 12,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "join"
+  ],
+  "rules": "Fights for 12. Join. Once a room, another Fighter can join two fights.",
+  "flavour": "She does not raise her voice. She does not need to.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a commanding woman in ornate plate with a fur-collared cloak, a baton of office in one gauntlet, a helm under her arm"
+  },
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

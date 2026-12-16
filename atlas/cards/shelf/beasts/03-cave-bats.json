@@ -1,0 +1,22 @@
+{
+  "id": "d-S3-cave-bats",
+  "name": "Cave Bats",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "3",
+  "value": 3,
+  "band": "hazard",
+  "type": "Beast",
+  "stock": false,
+  "answeredBy": "Fighter",
+  "rules": "Left alone: your next scout fails.",
+  "prize": "2 gold.",
+  "flavour": "The ceiling takes offence all at once.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a burst of bats pouring from a crack in a cave roof"
+  },
+  "shelved": true
+}

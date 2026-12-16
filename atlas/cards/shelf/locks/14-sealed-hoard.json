@@ -1,0 +1,22 @@
+{
+  "id": "d-CA-sealed-hoard",
+  "name": "The Sealed Hoard",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "No harm. Needs three answers in one room.",
+  "prize": "A legendary relic and 20 gold.",
+  "flavour": "Seven locks, and behind them the reason for the other six.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a colossal treasury door with seven different locks in a ring, a thin line of light at its seam, straight rays behind it"
+  },
+  "shelved": true
+}

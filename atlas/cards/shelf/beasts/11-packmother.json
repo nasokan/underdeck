@@ -1,0 +1,22 @@
+{
+  "id": "d-SJ-packmother",
+  "name": "The Packmother",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "J",
+  "value": 11,
+  "band": "lord",
+  "type": "Lord of Beasts",
+  "stock": false,
+  "answeredBy": "Fighter",
+  "rules": "While she stands, every Beast in the room counts 2 more.",
+  "prize": "An ally of your choice from your deck joins.",
+  "flavour": "Every howl in the deep is hers by descent.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "an enormous scarred she-wolf on a rock with smaller wolves ringed below her"
+  },
+  "shelved": true
+}

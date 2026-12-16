@@ -1,0 +1,22 @@
+{
+  "id": "d-SA-old-wyrm",
+  "name": "The Old Wyrm",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Beasts",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": false,
+  "answeredBy": "Fighter",
+  "rules": "10 harm to the party each turn. Needs answers from two classes.",
+  "prize": "The hoard. Choose a legendary relic.",
+  "flavour": "It was asleep when the dungeon was dug around it.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "an ancient wingless dragon coiled around a mound of treasure, one eye open, straight rays behind it"
+  },
+  "shelved": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "p-C4-grapnel",
+  "name": "Grapnel",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "fight"
+  ],
+  "rules": "Fights alone for 4. An item cannot take the blow: if it falls short, you take the gap.",
+  "flavour": "Over is usually safer than through.",
+  "status": "provisional",
+  "basis": "Nish said the name Grapnel is fine (December 12). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a three-pronged grappling hook with a coil of knotted rope"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Play. Skip one monster. You do not take its prize."
+}

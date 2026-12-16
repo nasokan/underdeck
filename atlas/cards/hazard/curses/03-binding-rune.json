@@ -1,0 +1,25 @@
+{
+  "id": "h-D3-binding-rune",
+  "name": "Binding Rune",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Curses",
+  "value": 3,
+  "band": "hazard",
+  "type": "Curse",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "While it sits: Monsters are 1 stronger. If you leave it: Lose 2 health.",
+  "whileItSits": "Monsters are 1 stronger.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "It holds something up, or holds something in.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Benched on December 14 as a swap face for later, like the roach card. Only four hazards fit each suit. Its rank here is a placeholder.",
+  "art": {
+    "subject": "a ring of abstract angular marks cut into a floor slab around an iron ring bolt, chains leading away from it"
+  },
+  "kind": "hazard",
+  "rank": "3",
+  "artBand": "common"
+}

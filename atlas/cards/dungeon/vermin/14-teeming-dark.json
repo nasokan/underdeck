@@ -1,0 +1,21 @@
+{
+  "id": "d-DA-teeming-dark",
+  "name": "The Teeming Dark",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "A",
+  "value": 14,
+  "band": "legend",
+  "type": "Legend",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Pack.",
+  "prize": "Choose a legendary relic.",
+  "flavour": "The dark here has legs.",
+  "status": "provisional",
+  "basis": "An idea Nish asked to keep for future cards. Rules are a stub.",
+  "art": {
+    "subject": "a doorway of pure black filled with countless small eyes and feelers"
+  }
+}

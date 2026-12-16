@@ -1,0 +1,22 @@
+{
+  "id": "d-D6-warding-circle",
+  "name": "Warding Circle",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "6",
+  "value": 6,
+  "band": "threat",
+  "type": "Hex",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Answers against the card beside it count half.",
+  "prize": "Chalk and salt worth 5 gold.",
+  "flavour": "Whoever drew it did not expect to come back.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a ring of marks and candles burning on a floor around an empty centre"
+  },
+  "shelved": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "d-C5-iron-chest",
+  "name": "Iron Chest",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "5",
+  "value": 5,
+  "band": "hazard",
+  "type": "Lock",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "No harm.",
+  "prize": "Draw an item from your deck.",
+  "flavour": "Heavier than it should be, which is promising.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a squat iron-bound chest with a heavy padlock, sitting alone in an alcove"
+  },
+  "shelved": true
+}

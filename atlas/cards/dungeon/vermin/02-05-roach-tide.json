@@ -1,0 +1,22 @@
+{
+  "id": "d-D4-roach-tide",
+  "name": "Roach Tide",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Vermin",
+  "rank": "4",
+  "value": 4,
+  "band": "hazard",
+  "type": "Vermin",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "Pack.",
+  "prize": "Gold equal to its value.",
+  "flavour": "Turn the stone over and the floor leaves.",
+  "status": "provisional",
+  "basis": "Nish approved this face for this slot on December 15, so every dungeon card has its own face and picture. The rule and prize are a first proposal.",
+  "art": {
+    "subject": "a glistening carpet of roaches pouring out from under a lifted flagstone"
+  },
+  "nameStatus": "decided"
+}

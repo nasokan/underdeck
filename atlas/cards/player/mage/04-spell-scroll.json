@@ -1,0 +1,24 @@
+{
+  "id": "p-D4-spell-scroll",
+  "name": "Spell Scroll",
+  "deck": "player",
+  "suit": "D",
+  "faction": "Mage",
+  "rank": "4",
+  "value": 4,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "fight"
+  ],
+  "rules": "Fights alone for 4. An item cannot take the blow: if it falls short, you take the gap.",
+  "flavour": "Read it once, clearly, and stand back.",
+  "status": "provisional",
+  "basis": "Suit as class is decided. This face, its band and its rules text are a first proposal.",
+  "art": {
+    "subject": "a rolled parchment scroll with a broken ribbon, one corner curling and smouldering"
+  },
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Play. Every Vermin in the room counts 4 less this room."
+}

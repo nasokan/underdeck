@@ -1,0 +1,22 @@
+{
+  "id": "d-D9-bound-flame",
+  "name": "Bound Flame",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Hexes",
+  "rank": "9",
+  "value": 9,
+  "band": "threat",
+  "type": "Hex",
+  "stock": false,
+  "answeredBy": "Mage",
+  "rules": "Burns one of your items each turn.",
+  "prize": "An ember. An item that burns for 6.",
+  "flavour": "Chained for a century and not grateful.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a man-shaped column of fire held by chains to four floor rings, straining"
+  },
+  "shelved": true
+}

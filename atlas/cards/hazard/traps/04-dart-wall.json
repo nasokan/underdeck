@@ -1,0 +1,25 @@
+{
+  "id": "h-C4-dart-wall",
+  "name": "Dart Wall",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps",
+  "value": 7,
+  "band": "threat",
+  "type": "Trap",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "While it sits: Nothing. It waits. If you leave it: Lose 4 health.",
+  "whileItSits": "Nothing. It waits.",
+  "ifLeft": "Lose 4 health.",
+  "flavour": "The holes are the only warning, and they are small.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Benched on December 14 as a swap face for later, like the roach card. Only four hazards fit each suit. Its rank here is a placeholder.",
+  "art": {
+    "subject": "a stone wall pierced by rows of small holes with a few darts caught in flight, one raised floor plate below"
+  },
+  "kind": "hazard",
+  "rank": "7",
+  "artBand": "common"
+}

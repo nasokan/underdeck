@@ -1,0 +1,25 @@
+{
+  "id": "p-C3-caltrops",
+  "name": "Caltrops",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "3",
+  "value": 3,
+  "band": "item",
+  "type": "Item",
+  "stock": true,
+  "verbs": [
+    "fight"
+  ],
+  "rules": "Fights alone for 3. An item cannot take the blow: if it falls short, you take the gap.",
+  "flavour": "Nothing gives chase with a nail in its foot.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a scattered handful of four-pointed iron caltrops spilling from a small cloth pouch"
+  },
+  "nameStatus": "decided",
+  "rulesBasis": "Nish decided items fight alone at their own value (December 13). This is the wording the delve build uses. The earlier equip or play effect is kept in previousRules as an idea, not a rule.",
+  "previousRules": "Play. One monster counts 3 less this room."
+}

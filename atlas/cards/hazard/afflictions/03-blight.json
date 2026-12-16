@@ -1,0 +1,25 @@
+{
+  "id": "h-H3-blight",
+  "name": "Blight",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "value": 5,
+  "band": "hazard",
+  "type": "Affliction",
+  "stock": true,
+  "answeredBy": "Cleric",
+  "rules": "While it sits: Undead here rise at full value. If you leave it: Lose 2 health.",
+  "whileItSits": "Undead here rise at full value.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "Nothing grows here. Things get up instead.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Cleric card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "withered black roots and dead vines crawling over a leaning row of grave markers"
+  },
+  "kind": "hazard",
+  "rank": "5",
+  "artBand": "common"
+}

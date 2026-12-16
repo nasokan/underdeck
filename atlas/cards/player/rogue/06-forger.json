@@ -1,0 +1,26 @@
+{
+  "id": "p-C6-forger",
+  "name": "Forger",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "6",
+  "value": 6,
+  "band": "person",
+  "type": "Person",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "scout"
+  ],
+  "rules": "Fights for 6. Scout. Takes the prize from one monster of 6 or less without fighting it.",
+  "flavour": "The seal is perfect. That is how you know.",
+  "status": "provisional",
+  "basis": "Nish approved the Rogue names as listed (December 12: \"the rest works for me\"). Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a careful forger at a slanted desk with wax seals, a quill and a half-copied key, checking the work against a candle"
+  },
+  "formerly": "Cutpurse",
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

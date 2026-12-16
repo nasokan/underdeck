@@ -1,0 +1,25 @@
+{
+  "id": "h-S2-portcullis",
+  "name": "Portcullis",
+  "deck": "dungeon",
+  "suit": "S",
+  "faction": "Barriers",
+  "value": 3,
+  "band": "hazard",
+  "type": "Barrier",
+  "stock": true,
+  "answeredBy": "Fighter",
+  "rules": "While it sits: No ally carries over from this room. If you leave it: Lose 2 health.",
+  "whileItSits": "No ally carries over from this room.",
+  "ifLeft": "Lose 2 health.",
+  "flavour": "It came down fast and it is not going back up.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Fighter card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "a heavy iron portcullis dropped shut across an archway, its spikes biting into the floor"
+  },
+  "kind": "hazard",
+  "rank": "3",
+  "artBand": "common"
+}

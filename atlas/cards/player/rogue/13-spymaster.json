@@ -1,0 +1,26 @@
+{
+  "id": "p-CK-spymaster",
+  "name": "The Spymaster",
+  "deck": "player",
+  "suit": "C",
+  "faction": "Rogue",
+  "rank": "K",
+  "value": 13,
+  "band": "hero",
+  "type": "Hero",
+  "stock": true,
+  "verbs": [
+    "fight",
+    "scout"
+  ],
+  "rules": "Fights for 13. Scout. Every Rogue in the room fights Bandits for 2 more.",
+  "flavour": "Nothing happens in this city that he did not hear first.",
+  "status": "provisional",
+  "basis": "The name is decided by Nish (December 12), chosen to stay clear of the Bandit ranks. Rules text and numbers are still a first proposal.",
+  "art": {
+    "subject": "a heavyset shrewd man in rich dark robes seated on a plain chair, ringed fingers steepled, shadowed attendants behind"
+  },
+  "formerly": "The Guildmaster",
+  "nameStatus": "decided",
+  "rulesBasis": "Rewritten December 12 to the room-deal rules and the class abilities Nish accepted subject to balance testing. The twist on each card is a first proposal."
+}

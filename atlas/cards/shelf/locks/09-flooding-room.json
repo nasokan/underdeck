@@ -1,0 +1,22 @@
+{
+  "id": "d-C9-flooding-room",
+  "name": "Flooding Room",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "9",
+  "value": 9,
+  "band": "threat",
+  "type": "Trap",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "Each turn it is left, every other dungeon card here counts 1 more.",
+  "prize": "The drain. 6 gold and a hazard's prize.",
+  "flavour": "The door closed first. Then the sound started.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a sealed stone chamber with water pouring from carved spouts, a wheel valve high on the wall"
+  },
+  "shelved": true
+}

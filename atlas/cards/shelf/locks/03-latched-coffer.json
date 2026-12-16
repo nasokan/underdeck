@@ -1,0 +1,22 @@
+{
+  "id": "d-C3-latched-coffer",
+  "name": "Latched Coffer",
+  "deck": "dungeon",
+  "suit": "C",
+  "faction": "Traps and Locks",
+  "rank": "3",
+  "value": 3,
+  "band": "hazard",
+  "type": "Lock",
+  "stock": false,
+  "answeredBy": "Rogue",
+  "rules": "No harm. Stays shut if you leave it.",
+  "prize": "3 gold.",
+  "flavour": "Somebody's savings, some time ago.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a small wooden coffer with a simple iron latch on a dusty shelf"
+  },
+  "shelved": true
+}

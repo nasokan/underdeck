@@ -1,0 +1,25 @@
+{
+  "id": "h-D5-black-seal",
+  "name": "The Black Seal",
+  "deck": "dungeon",
+  "suit": "D",
+  "faction": "Curses",
+  "value": 9,
+  "band": "threat",
+  "type": "Curse",
+  "stock": true,
+  "answeredBy": "Mage",
+  "rules": "While it sits: Class abilities are switched off. If you leave it: It follows you to the next room.",
+  "whileItSits": "Class abilities are switched off.",
+  "ifLeft": "It follows you to the next room.",
+  "flavour": "Whatever it closes, it closes completely.",
+  "status": "provisional",
+  "nameStatus": "decided",
+  "basis": "Nish approved the hazard deck on December 13 and, on December 14, folding hazards into the dungeon deck at the odd low ranks so every card has a suit and number. Any Mage card answers it. The delve build may tune the numbers.",
+  "art": {
+    "subject": "a great disc of black wax pressed with an abstract knot pattern sealing a stone slab, cracks radiating from it"
+  },
+  "kind": "hazard",
+  "rank": "9",
+  "artBand": "rare"
+}

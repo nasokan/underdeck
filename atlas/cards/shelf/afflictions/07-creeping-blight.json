@@ -1,0 +1,22 @@
+{
+  "id": "d-H7-creeping-blight",
+  "name": "Creeping Blight",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "7",
+  "value": 7,
+  "band": "threat",
+  "type": "Affliction",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "Spoils one of your items each room it is left.",
+  "prize": "Clean ground. Mend 4.",
+  "flavour": "Everything it touches gives up.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a spreading stain of rot and withered roots crawling across a wall and over a dropped pack"
+  },
+  "shelved": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "d-H6-ghoul",
+  "name": "Ghoul",
+  "deck": "dungeon",
+  "suit": "H",
+  "faction": "Afflictions",
+  "rank": "6",
+  "value": 6,
+  "band": "threat",
+  "type": "Affliction",
+  "stock": false,
+  "answeredBy": "Cleric",
+  "rules": "4 harm. The ally it harms cannot be mended this room.",
+  "prize": "5 gold.",
+  "flavour": "It remembers being hungry and nothing else.",
+  "status": "provisional",
+  "basis": "Shelved. From the first dungeon pass (Beasts, Traps and Locks, Hexes, Afflictions), replaced by the four monster types. Kept for future cards.",
+  "art": {
+    "subject": "a hunched hairless corpse-eater with long claws crouched over an open tomb"
+  },
+  "shelved": true
+}
