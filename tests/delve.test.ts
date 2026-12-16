@@ -386,3 +386,17 @@ describe('the full deck: 52 against 52', () => {
     if (!a.allies.some(c => c.suit === 'C' && c.v >= 6 && c.v <= 13)) expect(choose(a)).toEqual(choose(b));
   });
 });
+
+describe('card pictures', () => {
+  it('every one of the 104 cards, hazards included, has a name and a picture in the generated assets', async () => {
+    const art = (await import('../src/delve/gen/art.json')).default as { of: Record<string, string>; img: Record<string, string> };
+    const cards = (await import('../src/delve/gen/cards.json')).default as Record<string, { name: string }>;
+    for (const deck of ['p', 'd']) for (const s of ['S', 'C', 'D', 'H']) for (let v = 2; v <= 14; v++) {
+      const key = `${deck}-${s}-${v}`;
+      expect(cards[key]?.name, key).toBeTruthy();
+      expect(art.img[art.of[key]], key).toBeTruthy();
+    }
+    // a dealt hazard is named in the atlas as the dungeon card of its suit and rank
+    for (const h of Object.values(HAZARDS)) if (h.v) expect(cards[`d-${h.kind}-${h.v}`].name).toBe(h.name);
+  });
+});

@@ -69,8 +69,8 @@ function monCaption(m: Monster): string {
 
 const HELD: Partial<Record<HazKey, string>> = { cavein: 'Buried', snare: 'Snared', whispers: 'Spellbound' };
 const theHaz = (k: HazKey) => `the ${HAZARDS[k].name.replace(/^The /, '')}`;
-/** A hazard's art key: its family and place in it, as the atlas numbers them. */
-const hazArt = (k: HazKey) => { const d = HAZARDS[k]; return `h-${d.kind}${(Object.keys(HAZARDS) as HazKey[]).filter(o => HAZARDS[o].kind === d.kind).indexOf(k) + 1}`; };
+/** A hazard's art key. The atlas files a dealt hazard as a dungeon card under its suit and rank; a benched one has no rank and no picture in the game. */
+const hazArt = (k: HazKey) => { const d = HAZARDS[k]; return d.v ? `d-${d.kind}-${d.v}` : `h-${d.kind}${(Object.keys(HAZARDS) as HazKey[]).filter(o => HAZARDS[o].kind === d.kind).indexOf(k) + 1}`; };
 /** The cards picked right now, lead first. */
 const picked = () => [lead, ...joins, item].filter((x): x is number => x !== null).map(id => G.allies.find(a => a.id === id)).filter((a): a is Ally => !!a);
 
